@@ -1,5 +1,5 @@
-// Vercel Serverless Function (CommonJS — works without package.json)
-// Multimodal AI Emergency Detector (Text + Photo) using Google Gemini API
+// Vercel Serverless Function (CommonJS)
+// Multimodal AI Emergency Detector (Text + Photo) with Auto Model Discovery
 
 module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
@@ -66,8 +66,28 @@ Scoring guide:
       }
     }
 
-    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
-    let lastError = 'Unknown Gemini API error';
+    // 1. Auto-discover active Flash models for this API key, with safe defaults
+    let models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+    try {
+      const listResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+      if (listResp.ok) {
+        const listData = await listResp.json();
+        const available = (listData.models || [])
+          .filter(m =>
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes('generateContent') &&
+            /gemini/i.test(m.name) &&
+            /flash/i.test(m.name) &&
+            !/tts|image-generation|embedding|audio|live/i.test(m.name)
+          )
+          .map(m => m.name.replace(/^models\//, ''));
+        if (available.length) {
+          models = [...new Set([...models, ...available])].slice(0, 5);
+        }
+      }
+    } catch (_) {}
+
+    const errors = [];
 
     for (const model of models) {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -85,7 +105,7 @@ Scoring guide:
 
       if (!response.ok) {
         const errText = await response.text();
-        lastError = `${model} HTTP ${response.status}: ${errText.slice(0, 140)}`;
+        errors.push(`${model} (${response.status}): ${errText.slice(0, 90)}`);
         continue;
       }
 
@@ -112,7 +132,7 @@ Scoring guide:
       });
     }
 
-    return res.status(200).json({ fallback: true, reason: lastError });
+    return res.status(200).json({ fallback: true, reason: errors.join(' | ').slice(0, 220) || 'No active Gemini model responded' });
   } catch (err) {
     return res.status(200).json({ fallback: true, reason: err.message || 'Analysis error' });
   }
