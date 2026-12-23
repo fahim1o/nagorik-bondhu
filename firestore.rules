@@ -1,0 +1,157 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+    }
+
+    function isSuperAdmin() {
+      return isAdmin()
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'super_admin';
+    }
+
+    match /admins/{uid} {
+      allow read: if isOwner(uid) || isSuperAdmin();
+      allow write: if false;
+    }
+
+    match /users_private/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid) || isSuperAdmin();
+      allow delete: if isSuperAdmin();
+    }
+
+    match /leaderboard/{uid} {
+      allow read: if true;
+      allow create: if isOwner(uid)
+        && request.resource.data.points is int
+        && request.resource.data.points >= 0
+        && request.resource.data.points <= 150
+        && request.resource.data.monthlyPoints is int
+        && request.resource.data.monthlyPoints <= 150;
+      allow update: if isAdmin()
+        || (isOwner(uid)
+            && request.resource.data.points is int
+            && request.resource.data.points >= resource.data.points
+            && request.resource.data.points - resource.data.points <= 150)
+        || (isSignedIn()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['kudos', 'points', 'monthlyPoints', 'updatedAt'])
+            && request.resource.data.kudos == resource.data.kudos + 1
+            && request.resource.data.points == resource.data.points + 5
+            && request.resource.data.monthlyPoints == resource.data.monthlyPoints + 5);
+      allow delete: if isSuperAdmin();
+    }
+
+    match /complaints/{complaintId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'Submitted'
+        && request.resource.data.draft is string
+        && request.resource.data.draft.size() >= 10
+        && request.resource.data.draft.size() <= 5000;
+      allow update, delete: if isAdmin();
+    }
+
+    match /public_stats/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /city_tickets/{ticketId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.step == 1
+        && request.resource.data.location is string
+        && request.resource.data.location.size() >= 3;
+      allow update, delete: if isAdmin();
+    }
+
+    match /hazards/{hazardId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'Open'
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3;
+      allow update: if isAdmin()
+        || (isSignedIn()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['upvotes', 'upvotedBy'])
+            && request.resource.data.upvotes == resource.data.upvotes + 1);
+      allow delete: if isAdmin();
+    }
+
+    match /donors/{donorId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.verified == false;
+      allow update: if isAdmin()
+        || (isSignedIn()
+            && resource.data.ownerId == request.auth.uid
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['verified', 'ownerId']));
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+    }
+
+    match /projects/{projectId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (isSignedIn()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ratingSum', 'ratingCount', 'ratedBy'])
+            && request.resource.data.ratingCount == resource.data.ratingCount + 1
+            && request.resource.data.ratingSum >= resource.data.ratingSum + 1
+            && request.resource.data.ratingSum <= resource.data.ratingSum + 5);
+    }
+
+    match /sanitation/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /digging_permits/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /budget_poll/{pollId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (isSignedIn()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['votes'])
+            && request.resource.data.votes == resource.data.votes + 1);
+    }
+
+    match /activities/{actId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.bn is string
+        && request.resource.data.bn.size() <= 300;
+      allow update, delete: if isAdmin();
+    }
+
+    match /audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.actorUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /nagorikbondhu/{docId} {
+      allow read, write: if isSuperAdmin();
+    }
+  }
+}
