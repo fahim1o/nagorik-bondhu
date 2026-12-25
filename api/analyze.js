@@ -1,18 +1,52 @@
-// Vercel Serverless Function (CommonJS) — Ultra-Fast Multimodal AI Emergency Detector (v18)
-async function callGemini(apiKey, model, parts, maxOutputTokens, temperature, timeoutMs = 7500) {
+// Vercel Serverless Function (CommonJS) — Auto-Discovering Multimodal AI Detector (v19)
+let cachedWorkingModel = null;
+
+async function getCandidateModels(apiKey) {
+  const candidates = [];
+  if (cachedWorkingModel) candidates.push(cachedWorkingModel);
+  candidates.push('gemini-flash-latest');
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
+      { signal: controller.signal }
+    );
+    clearTimeout(timer);
+    if (resp.ok) {
+      const data = await resp.json();
+      const discovered = (data.models || [])
+        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+        .map(m => String(m.name || '').replace(/^models\//, ''))
+        .filter(name => /^gemini-/i.test(name) && /flash/i.test(name) && !/tts|image|audio|embedding|live|vision|robotics|computer/i.test(name));
+
+      // Sort newest/best flash models first (e.g., gemini-3 / gemini-2.5 / latest)
+      discovered.sort((a, b) => {
+        const score = (n) => {
+          if (n === 'gemini-flash-latest') return 100;
+          if (/gemini-3/i.test(n) && !/lite/i.test(n)) return 90;
+          if (/gemini-3.*lite/i.test(n)) return 85;
+          if (/gemini-2\.5-flash$/i.test(n)) return 70;
+          if (/flash/i.test(n) && !/lite/i.test(n)) return 60;
+          return 50;
+        };
+        return score(b) - score(a);
+      });
+
+      for (const m of discovered) {
+        if (!candidates.includes(m)) candidates.push(m);
+      }
+    }
+  } catch (_) {}
+
+  return candidates.slice(0, 4);
+}
+
+async function callGemini(apiKey, model, parts, maxOutputTokens, temperature, timeoutMs = 8000) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
-
-  const genConfig = {
-    temperature,
-    maxOutputTokens,
-    responseMimeType: 'application/json'
-  };
-  // Disable slow thinking on 2.5 models so Vercel responds in ~1-2 seconds!
-  if (/2\.5/.test(model)) {
-    genConfig.thinkingConfig = { thinkingBudget: 0 };
-  }
 
   try {
     const response = await fetch(endpoint, {
@@ -20,7 +54,11 @@ async function callGemini(apiKey, model, parts, maxOutputTokens, temperature, ti
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ parts }],
-        generationConfig: genConfig
+        generationConfig: {
+          temperature,
+          maxOutputTokens,
+          responseMimeType: 'application/json'
+        }
       }),
       signal: controller.signal
     });
@@ -30,7 +68,7 @@ async function callGemini(apiKey, model, parts, maxOutputTokens, temperature, ti
       let msg = '';
       try {
         const errBody = await response.json();
-        msg = errBody?.error?.message ? `: ${String(errBody.error.message).slice(0, 80)}` : '';
+        msg = errBody?.error?.message ? `: ${String(errBody.error.message).slice(0, 90)}` : '';
       } catch (_) {}
       return { ok: false, status: response.status, error: `${model} (${response.status}${msg})` };
     }
@@ -41,6 +79,7 @@ async function callGemini(apiKey, model, parts, maxOutputTokens, temperature, ti
     const jsonMatch = rawText.match(/\{[\s\S]*\}/);
     if (!jsonMatch) return { ok: false, status: 200, error: `${model} (no JSON)` };
     try {
+      cachedWorkingModel = model;
       return { ok: true, model, parsed: JSON.parse(jsonMatch[0]) };
     } catch (_) {
       return { ok: false, status: 200, error: `${model} (bad JSON)` };
@@ -50,6 +89,7 @@ async function callGemini(apiKey, model, parts, maxOutputTokens, temperature, ti
     return { ok: false, status: 408, error: `${model} (${err.name === 'AbortError' ? 'timeout' : err.message})` };
   }
 }
+
 
 module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
@@ -74,7 +114,7 @@ VISUAL & TEXT SEVERITY RULES:
 - Clogged/overflowing drain, waterlogged/flooded street, large garbage pile blocking road/drain, major pothole -> "High" (score 68-84)
 - Moderate garbage/waste, mosquito breeding, broken streetlight, minor road damage -> "Medium" (score 42-65)
 - Minor cosmetic issue -> "Low" (score 15-39)
-If a photo is provided, prioritize what is ACTUALLY visible in the photo even if the text is empty or short.
+If a photo is provided, prioritize what is ACTUALLY visible in the photo even if the text is empty or generic.
 
 Context: District=${district || 'Dhaka'}, Area=${area || 'Unknown'}, Category=${category}, Text="${String(text).slice(0, 800)}"
 Return ONLY valid JSON:
@@ -95,11 +135,11 @@ Return ONLY valid JSON:
       if (match) parts.push({ inline_data: { mime_type: match[1], data: match[2] } });
     }
 
-    const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+    const models = await getCandidateModels(apiKey);
     const errors = [];
 
     for (const model of models) {
-      const r = await callGemini(apiKey, model, parts, 500, 0.15, 7500);
+      const r = await callGemini(apiKey, model, parts, 900, 0.15, 8000);
       if (r.ok) {
         const parsed = r.parsed;
         const allowed = ['Critical', 'High', 'Medium', 'Low'];
