@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" fill="none">
+  <rect width="400" height="200" fill="#FEF2F2"/>
+  <circle cx="200" cy="100" r="82" fill="#DC2626" opacity="0.08"/>
+  <circle cx="200" cy="100" r="58" fill="#DC2626" opacity="0.15"/>
+  <circle cx="200" cy="100" r="38" fill="#DC2626"/>
+  <!-- Siren / Alert Icon inside circle -->
+  <rect x="195" y="76" width="10" height="28" rx="5" fill="#FFFFFF"/>
+  <circle cx="200" cy="117" r="6" fill="#FFFFFF"/>
+  <!-- Signal arcs -->
+  <path d="M148 76 C140 88 140 112 148 124" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+  <path d="M252 76 C260 88 260 112 252 124" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+  <path d="M132 64 C120 84 120 116 132 136" stroke="#FCA5A5" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M268 64 C280 84 280 116 268 136" stroke="#FCA5A5" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

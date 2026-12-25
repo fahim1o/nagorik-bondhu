@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" fill="none">
+  <rect width="400" height="200" fill="#ECFDF5"/>
+  <path d="M0 40 H400 M0 80 H400 M0 120 H400 M0 160 H400 M80 0 V200 M160 0 V200 M240 0 V200 M320 0 V200" stroke="#A7F3D0" stroke-width="1"/>
+  <!-- House Silhouette -->
+  <polygon points="200,36 124,96 276,96" fill="#047857"/>
+  <rect x="142" y="96" width="116" height="72" rx="6" fill="#FFFFFF" stroke="#047857" stroke-width="3"/>
+  <rect x="184" y="122" width="32" height="46" rx="4" fill="#10B981"/>
+  <rect x="154" y="114" width="20" height="20" rx="3" fill="#D1FAE5"/>
+  <rect x="226" y="114" width="20" height="20" rx="3" fill="#D1FAE5"/>
+  <!-- Ruler -->
+  <rect x="284" y="64" width="32" height="104" rx="6" fill="#F59E0B"/>
+  <line x1="284" y1="84" x2="298" y2="84" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="284" y1="104" x2="302" y2="104" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="284" y1="124" x2="298" y2="124" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="284" y1="144" x2="302" y2="144" stroke="#FFFFFF" stroke-width="2.5"/>
+</svg>

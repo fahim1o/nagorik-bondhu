@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="200" fill="url(#bg3)"/>
+  <!-- Stylized Map Roads -->
+  <path d="M0 140 Q110 110 200 130 T400 95" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+  <path d="M90 0 Q125 95 110 200" stroke="#FFFFFF" stroke-width="14"/>
+  <path d="M275 0 Q260 100 305 200" stroke="#FFFFFF" stroke-width="14"/>
+  <path d="M0 60 Q180 75 400 45" stroke="#FFFFFF" stroke-width="10" opacity="0.8"/>
+  <!-- Green Park Zone -->
+  <rect x="135" y="72" width="110" height="48" rx="14" fill="#A7F3D0" opacity="0.7"/>
+  <!-- Radar Pulse -->
+  <circle cx="200" cy="108" r="46" fill="#047857" opacity="0.1"/>
+  <circle cx="200" cy="108" r="28" fill="#047857" opacity="0.18"/>
+  <!-- Main Center Pin -->
+  <path d="M200 52 C180 52 164 68 164 88 C164 114 200 144 200 144 C200 144 236 114 236 88 C236 68 220 52 200 52 Z" fill="#047857"/>
+  <circle cx="200" cy="87" r="13" fill="#FFFFFF"/>
+  <circle cx="200" cy="87" r="6" fill="#10B981"/>
+  <!-- Secondary Alert Pin -->
+  <path d="M108 82 C97 82 88 91 88 102 C88 117 108 134 108 134 C108 134 128 117 128 102 C128 91 119 82 108 82 Z" fill="#DC2626"/>
+  <circle cx="108" cy="101" r="6" fill="#FFFFFF"/>
+  <!-- Third Pin -->
+  <path d="M294 64 C284 64 276 72 276 82 C276 95 294 110 294 110 C294 110 312 95 312 82 C312 72 304 64 294 64 Z" fill="#D97706"/>
+  <circle cx="294" cy="81" r="5" fill="#FFFFFF"/>
+</svg>

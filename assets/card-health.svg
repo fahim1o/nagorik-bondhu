@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF2F2"/>
+      <stop offset="100%" stop-color="#FFE4E6"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="200" fill="url(#bg4)"/>
+  <circle cx="200" cy="102" r="76" fill="#EF4444" opacity="0.09"/>
+  <path d="M16 118 H118 L136 82 L154 142 L172 96 L184 118 H384" stroke="#FCA5A5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 32 C200 32 150 94 150 126 C150 153.6 172.4 176 200 176 C227.6 176 250 153.6 250 126 C250 94 200 32 200 32 Z" fill="#DC2626"/>
+  <path d="M178 126 C178 140 186 150 197 154" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+  <rect x="193" y="102" width="14" height="44" rx="4" fill="#FFFFFF"/>
+  <rect x="178" y="117" width="44" height="14" rx="4" fill="#FFFFFF"/>
+  <!-- Small floating heart badge -->
+  <circle cx="294" cy="64" r="20" fill="#FFFFFF" stroke="#FECACA" stroke-width="2"/>
+  <path d="M294 73 C294 73 283 66 283 60 C283 56.5 285.8 54 289 54 C291.2 54 293 55.2 294 57 C295 55.2 296.8 54 299 54 C302.2 54 305 56.5 305 60 C305 66 294 73 294 73 Z" fill="#DC2626"/>
+  <!-- Small verified shield badge -->
+  <circle cx="104" cy="64" r="18" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="2"/>
+  <path d="M97 64 L102 69 L112 59" stroke="#047857" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

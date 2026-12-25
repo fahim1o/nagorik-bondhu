@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" fill="none">
+  <rect width="400" height="200" fill="#FEFCE8"/>
+  <rect x="104" y="130" width="60" height="46" rx="8" fill="#CBD5E1"/>
+  <rect x="170" y="106" width="60" height="70" rx="8" fill="#047857"/>
+  <rect x="236" y="142" width="60" height="34" rx="8" fill="#E2E8F0"/>
+  <!-- Medal dots on podium -->
+  <circle cx="134" cy="153" r="10" fill="#94A3B8"/>
+  <circle cx="200" cy="140" r="13" fill="#FBBF24"/>
+  <circle cx="266" cy="159" r="9" fill="#CBD5E1"/>
+  <!-- Golden Trophy -->
+  <path d="M174 34 H226 V64 C226 78 214 90 200 90 C186 90 174 78 174 64 V34 Z" fill="#F59E0B"/>
+  <rect x="194" y="90" width="12" height="14" fill="#D97706"/>
+  <rect x="182" y="100" width="36" height="8" rx="4" fill="#B45309"/>
+  <path d="M174 44 H162 C162 60 168 68 174 70" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M226 44 H238 C238 60 232 68 226 70" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="114" cy="56" r="7" fill="#10B981"/>
+  <circle cx="290" cy="52" r="9" fill="#F59E0B" opacity="0.85"/>
+  <circle cx="312" cy="84" r="5" fill="#DC2626" opacity="0.75"/>
+</svg>

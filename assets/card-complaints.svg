@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0FDF4"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="200" fill="url(#bg2)"/>
+  <circle cx="95" cy="105" r="72" fill="#10B981" opacity="0.1"/>
+  <circle cx="315" cy="85" r="56" fill="#F59E0B" opacity="0.12"/>
+  <!-- Report Document Card -->
+  <rect x="128" y="28" width="144" height="148" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <rect x="148" y="48" width="64" height="10" rx="5" fill="#047857"/>
+  <rect x="148" y="68" width="104" height="7" rx="3.5" fill="#CBD5E1"/>
+  <rect x="148" y="83" width="88" height="7" rx="3.5" fill="#CBD5E1"/>
+  <!-- Photo preview box inside report -->
+  <rect x="148" y="102" width="104" height="54" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <path d="M158 146 L184 122 L204 138 L220 126 L242 146 Z" fill="#10B981" opacity="0.7"/>
+  <circle cx="228" cy="116" r="6" fill="#F59E0B"/>
+  <!-- Verified Badge -->
+  <circle cx="272" cy="54" r="24" fill="#047857"/>
+  <circle cx="272" cy="54" r="19" fill="#10B981"/>
+  <path d="M263 54 L270 61 L282 47" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floating Tag -->
+  <rect x="54" y="118" width="90" height="32" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="72" cy="134" r="6" fill="#F59E0B"/>
+  <rect x="85" y="130" width="46" height="8" rx="4" fill="#64748B"/>
+</svg>
