@@ -19,8 +19,27 @@
 </head>
 <body class="text-slate-900 dark:text-slate-100 antialiased selection:bg-emerald-200 dark:selection:bg-emerald-900">
 
+  <!-- OFFICIAL BANGLADESH GOVTECH UTILITY STRIP (msw.gov.bd inspired) -->
+  <div class="bg-[#022c22] text-emerald-50 text-[11px] sm:text-xs border-b border-emerald-900/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 truncate">
+        <span class="inline-block w-2 h-2 rounded-full bg-red-500 ring-2 ring-emerald-400/60 shrink-0"></span>
+        <span class="font-semibold tracking-wide truncate">বাংলাদেশ জাতীয় নাগরিক সেবা পোর্টাল · স্মার্ট বাংলাদেশ</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-3 font-mono text-[11px] text-emerald-200 shrink-0">
+        <a href="tel:999" class="hover:text-white transition">🚨 ৯৯৯</a>
+        <span>·</span>
+        <a href="tel:333" class="hover:text-white transition">📞 ৩৩৩</a>
+        <span>·</span>
+        <a href="tel:106" class="hover:text-white transition">⚖️ দুদক ১০৬</a>
+        <span>·</span>
+        <a href="tel:16121" class="hover:text-white transition">🛒 ১৬১২১</a>
+      </div>
+    </div>
+  </div>
+
   <!-- TOP HEADER (Clean 4-item navigation) -->
-  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b-2 border-civic-primary/80 dark:border-emerald-700/70 shadow-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
       <button onclick="App.switchTab('home')" class="flex items-center gap-2.5 text-left group">
@@ -68,36 +87,80 @@
 
     <!-- ===================== TAB 1: HOME ===================== -->
     <section id="tab-home" class="tab-panel space-y-8">
-      <!-- Clean Hero with Universal Search & Emergency SOS -->
-      <div class="hero-surface rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-card">
-        <div class="max-w-3xl mx-auto text-center space-y-4">
-          <span data-i18n="heroBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-civic-primary/20 text-civic-primary dark:text-emerald-300 text-xs font-bold">১২ সিটি কর্পোরেশন · ৬৪ জেলা</span>
-          <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">বাংলাদেশের সকল নাগরিক সেবা, এখন এক প্ল্যাটফর্মে</h1>
-          <p data-i18n="heroSub" class="text-sm sm:text-base text-slate-600 dark:text-slate-400">জরুরি সাহায্য, অভিযোগ দাখিল, সিটি টিকিট, সরকারি ফি ও রক্তদাতা খুঁজুন সহজেই।</p>
-
-          <!-- Universal Search Bar -->
-          <div class="relative max-w-2xl mx-auto pt-2 text-left">
-            <div class="flex items-center bg-slate-50 dark:bg-slate-950 border-2 border-slate-200 dark:border-slate-700 focus-within:border-civic-primary rounded-2xl px-4 py-2.5 shadow-sm transition">
-              <span class="text-slate-400 mr-2.5 text-lg">🔍</span>
-              <input id="heroSearchInput" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="খুঁজুন: পাসপোর্ট ফি, ৯৯৯, জিডি, রক্তদাতা, ভাড়া, ম্যাপ..." class="w-full bg-transparent text-sm sm:text-base focus:outline-none placeholder:text-slate-400" />
-            </div>
-            <div id="heroSearchResults" class="hidden absolute left-0 right-0 top-full mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl overflow-hidden z-30"></div>
+      <!-- National Portal Inspired Hero Carousel (msw.gov.bd + bangladesh.gov.bd style) -->
+      <div class="space-y-3">
+        <div id="heroCarouselWrap" class="hero-carousel rounded-3xl border border-emerald-900/20 dark:border-slate-800 p-6 sm:p-10 shadow-xl">
+          <!-- Auto-Fading Real Bangladesh Background Slides -->
+          <div id="heroSlidesLayer" class="hero-slides-layer" aria-hidden="true">
+            <img src="/assets/card-cityhub.jpg" onerror="this.src='/assets/hero-banner.png'" alt="বাংলাদেশ জেলা প্রশাসন ও ঐতিহ্যবাহী স্থাপনা" class="hero-slide is-active" data-caption="🏛️ জেলা প্রশাসন ও ঐতিহ্যবাহী স্থাপনা · নাগরিক সেবা পোর্টাল" />
+            <img src="/assets/card-map.jpg" onerror="this.src='/assets/hero-banner.png'" alt="আধুনিক ঢাকা ও স্মার্ট অবকাঠামো" class="hero-slide" data-caption="🌆 আধুনিক ঢাকা · স্মার্ট বাংলাদেশ অবকাঠামো" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/National_Parliament_of_Bangladesh_%28Jatiya_Sangsad_Bhaban%29.jpg/1280px-National_Parliament_of_Bangladesh_%28Jatiya_Sangsad_Bhaban%29.jpg" onerror="this.src='/assets/hero-banner.png'" alt="জাতীয় সংসদ ভবন" class="hero-slide" data-caption="🏛️ জাতীয় সংসদ ভবন · বাংলাদেশ জাতীয় তথ্য বাতায়ন" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Padma_Multipurpose_Bridge.jpg/1280px-Padma_Multipurpose_Bridge.jpg" onerror="this.src='/assets/hero-banner.png'" alt="পদ্মা বহুমুখী সেতু" class="hero-slide" data-caption="🌉 পদ্মা বহুমুখী সেতু · সংযুক্ত বাংলাদেশ" />
+            <img src="/assets/hero-banner.png" alt="জাতীয় স্মৃতিসৌধ ও স্মার্ট বাংলাদেশ" class="hero-slide" data-caption="🇧🇩 জাতীয় স্মৃতিসৌধ · স্মার্ট বাংলাদেশ নাগরিক সেবা" />
           </div>
+          <!-- Optimal Contrast Scrim Overlay -->
+          <div class="hero-scrim" aria-hidden="true"></div>
 
-          <!-- Primary Action Buttons -->
-          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-            <button onclick="App.openSosModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-civic-crimson hover:bg-red-800 text-white text-sm font-bold shadow-sm transition">
-              <span>🚨</span><span data-i18n="sosBtn">জরুরি SOS / ৯৯৯</span>
-            </button>
-            <button onclick="App.switchTab('complaints')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-sm font-bold shadow-sm transition">
-              <span>📝</span><span data-i18n="quickComplaint">অভিযোগ দাখিল</span>
-            </button>
-            <button onclick="App.switchTab('cityhub')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold transition">
-              <span>🏙️</span><span data-i18n="quickCity">সিটি ও জেলা হাব</span>
-            </button>
-            <button onclick="App.switchTab('health')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold transition">
-              <span>🩸</span><span data-i18n="quickBlood">রক্তদাতা</span>
-            </button>
+          <!-- Foreground Content -->
+          <div class="relative z-10 max-w-3xl mx-auto text-center space-y-4">
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <span data-i18n="heroBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 border border-civic-primary/30 text-civic-primary dark:text-emerald-300 text-xs font-bold shadow-xs">১২ সিটি কর্পোরেশন · ৬৪ জেলা</span>
+              <span id="heroSlideCaption" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-xs">🏛️ জেলা প্রশাসন ও ঐতিহ্যবাহী স্থাপনা · নাগরিক সেবা পোর্টাল</span>
+            </div>
+
+            <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] leading-snug">বাংলাদেশের সকল নাগরিক সেবা, এখন এক প্ল্যাটফর্মে</h1>
+            <p data-i18n="heroSub" class="text-sm sm:text-base text-emerald-50/95 font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)]">জরুরি সাহায্য, অভিযোগ দাখিল, সিটি টিকিট, সরকারি ফি ও রক্তদাতা খুঁজুন সহজেই।</p>
+
+            <!-- Universal Search Bar -->
+            <div class="relative max-w-2xl mx-auto pt-1 text-left">
+              <div class="flex items-center bg-white/95 dark:bg-slate-950/95 border-2 border-white/80 dark:border-slate-700 focus-within:border-emerald-400 rounded-2xl px-4 py-2.5 shadow-lg transition backdrop-blur-md">
+                <span class="text-slate-400 mr-2.5 text-lg">🔍</span>
+                <input id="heroSearchInput" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="খুঁজুন: পাসপোর্ট ফি, ৯৯৯, জিডি, রক্তদাতা, ভাড়া, ম্যাপ..." class="w-full bg-transparent text-sm sm:text-base text-slate-900 dark:text-white focus:outline-none placeholder:text-slate-400" />
+              </div>
+              <div id="heroSearchResults" class="hidden absolute left-0 right-0 top-full mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl overflow-hidden z-30"></div>
+            </div>
+
+            <!-- Primary Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+              <button onclick="App.openSosModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-civic-crimson hover:bg-red-800 text-white text-sm font-bold shadow-md transition">
+                <span>🚨</span><span data-i18n="sosBtn">জরুরি SOS / ৯৯৯</span>
+              </button>
+              <button onclick="App.switchTab('complaints')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-sm font-bold shadow-md border border-emerald-400/30 transition">
+                <span>📝</span><span data-i18n="quickComplaint">অভিযোগ দাখিল</span>
+              </button>
+              <button onclick="App.switchTab('cityhub')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/90 dark:bg-slate-900/90 hover:bg-white dark:hover:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm font-bold shadow-md transition">
+                <span>🏙️</span><span data-i18n="quickCity">সিটি ও জেলা হাব</span>
+              </button>
+              <button onclick="App.switchTab('health')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/90 dark:bg-slate-900/90 hover:bg-white dark:hover:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm font-bold shadow-md transition">
+                <span>🩸</span><span data-i18n="quickBlood">রক্তদাতা</span>
+              </button>
+            </div>
+
+            <!-- Carousel Controls (Prev · Dots · Next) -->
+            <div class="flex items-center justify-center gap-3 pt-2">
+              <button type="button" onclick="App.stepHeroSlide(-1)" aria-label="Previous slide" class="w-7 h-7 rounded-full bg-black/35 hover:bg-black/60 text-white text-xs font-bold flex items-center justify-center backdrop-blur-xs transition">‹</button>
+              <div id="heroSlideDots" class="flex items-center gap-1.5">
+                <button type="button" onclick="App.goHeroSlide(0)" class="hero-dot is-active" aria-label="Slide 1"></button>
+                <button type="button" onclick="App.goHeroSlide(1)" class="hero-dot" aria-label="Slide 2"></button>
+                <button type="button" onclick="App.goHeroSlide(2)" class="hero-dot" aria-label="Slide 3"></button>
+                <button type="button" onclick="App.goHeroSlide(3)" class="hero-dot" aria-label="Slide 4"></button>
+                <button type="button" onclick="App.goHeroSlide(4)" class="hero-dot" aria-label="Slide 5"></button>
+              </div>
+              <button type="button" onclick="App.stepHeroSlide(1)" aria-label="Next slide" class="w-7 h-7 rounded-full bg-black/35 hover:bg-black/60 text-white text-xs font-bold flex items-center justify-center backdrop-blur-xs transition">›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Civic Notice / Update Strip (msw.gov.bd Notice Board vibe) -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-2.5 shadow-xs flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2.5 py-0.5 rounded-lg bg-civic-primary text-white font-bold shrink-0">📢 নোটিশ</span>
+            <p class="text-slate-700 dark:text-slate-300 font-medium truncate">অভিযোগ দাখিলের পর লাইভ ট্র্যাকিং ও সমাধানের Before/After ছবি এখন সরাসরি প্রোফাইলে দেখা যাবে।</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="App.switchTab('complaints')" class="font-bold text-civic-primary dark:text-emerald-400 hover:underline">🔍 অভিযোগ ট্র্যাক →</button>
+            <span class="text-slate-300 dark:text-slate-700">|</span>
+            <button onclick="App.switchTab('market')" class="font-bold text-civic-crimson dark:text-red-400 hover:underline">🛒 TCB বাজারদর →</button>
           </div>
         </div>
       </div>
