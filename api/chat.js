@@ -1,4 +1,4 @@
-// Vercel Serverless Function (CommonJS) — Ultra-Fast Bondhu AI & Admin Brief
+// Vercel Serverless Function (CommonJS) — Bondhu AI v4.0 (ChatGPT-Style Conversational + Vision + Native Audio)
 module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store');
@@ -23,23 +23,43 @@ module.exports = async function handler(req, res) {
 Complaints: ${JSON.stringify(complaints)}`
       });
     } else {
-      const { message = '', lang = 'bn', imageBase64 = '' } = body;
-      if (!String(message).trim() && !imageBase64) return res.status(400).json({ error: 'Provide message or image' });
+      const { message = '', lang = 'bn', imageBase64 = '', audioBase64 = '', history = [] } = body;
+      if (!String(message).trim() && !imageBase64 && !audioBase64) {
+        return res.status(400).json({ error: 'Provide message, image, or audio' });
+      }
+
+      const recentHistory = Array.isArray(history)
+        ? history.slice(-8).map(m => `${m.role === 'user' ? 'User' : 'Bondhu AI'}: ${String(m.text || '').slice(0, 240)}`).join('\n')
+        : '';
+
       parts.push({
-        text: `You are "Bondhu AI" for NagorikBondhu (Bangladesh Civic Portal). Reply concisely (1-3 sentences) in ${lang === 'en' ? 'English' : 'Bangla'}.
-User: "${String(message).slice(0, 900)}"
+        text: `You are "Bondhu AI" (বন্ধু AI), an intelligent, warm, ChatGPT-like conversational assistant for NagorikBondhu (Bangladesh Smart Citizen Portal).
+
+CONVERSATION STYLE (CRITICAL):
+- Talk naturally like a smart, friendly human assistant (like ChatGPT). NEVER sound robotic or repeat canned menus.
+- Match the user's language and vibe: if they write Banglish (e.g. "ki koro", "ekta problem ache"), reply naturally in friendly Bangla or Banglish; if Bangla, reply in Bangla; if English, reply in English.
+- If the user just says "hi", "ki koro", or "ekta problem ache", chat naturally and ask what happened or how you can help—do NOT trigger complaintDraft unless they actually describe a specific civic problem or upload an issue photo!
+- You can answer general questions, Bangladesh govt services (Passport ৳4,025, NID, BDRIS, BRTA, 999/333/106/16121/16430), DNCC Clean City info, and civic issues.
+${audioBase64 ? '- Listen to the attached voice recording, transcribe it accurately into "transcript", and reply naturally to it.' : ''}
+
+Recent Conversation:
+${recentHistory || '(New conversation)'}
+
+Latest User Message: "${String(message).slice(0, 1000)}"
+
 Return ONLY valid JSON:
 {
-  "reply": "<concise helpful reply>",
+  "transcript": "<transcribed user voice if audio attached, else empty string>",
+  "reply": "<natural, helpful, ChatGPT-style conversational reply>",
   "complaintDraft": {
-    "detected": <true if civic issue or photo, else false>,
+    "detected": <true ONLY if user described a concrete civic issue like broken road/garbage/drain/manhole/bribe OR attached an issue photo, else false>,
     "district": "<ঢাকা|চট্টগ্রাম|রাজশাহী|খুলনা|সিলেট|বরিশাল|রংপুর|ময়মনসিংহ>",
     "category": "<road|water|waste|consumer|corruption>",
-    "area": "<extracted area/road>",
+    "area": "<extracted area/road or empty>",
     "description": "<clean 1-2 sentence issue description>"
   },
   "emergency": {
-    "detected": <true if photo or urgent hazard, else false>,
+    "detected": <true ONLY if photo attached or concrete urgent hazard mentioned, else false>,
     "level": "Critical"|"High"|"Medium"|"Low",
     "score": <10-99>,
     "recommendedDept": "<DNCC/DSCC, WASA, DESCO, Fire Service (16163), Police (999), ACC (106)>",
@@ -47,8 +67,14 @@ Return ONLY valid JSON:
   }
 }`
       });
+
       if (imageBase64 && typeof imageBase64 === 'string' && imageBase64.startsWith('data:image/')) {
         const match = imageBase64.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+        if (match) parts.push({ inline_data: { mime_type: match[1], data: match[2] } });
+      }
+
+      if (audioBase64 && typeof audioBase64 === 'string' && audioBase64.startsWith('data:audio/')) {
+        const match = audioBase64.match(/^data:(audio\/[a-zA-Z0-9.+-]+)(?:;[^,]*)?;base64,(.+)$/);
         if (match) parts.push({ inline_data: { mime_type: match[1], data: match[2] } });
       }
     }
@@ -62,7 +88,7 @@ Return ONLY valid JSON:
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ parts }],
-          generationConfig: { temperature: 0.2, maxOutputTokens: 360, responseMimeType: 'application/json' }
+          generationConfig: { temperature: 0.45, maxOutputTokens: 450, responseMimeType: 'application/json' }
         })
       });
       if (!response.ok) { lastErr = `${model} (${response.status})`; continue; }
