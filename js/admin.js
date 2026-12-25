@@ -21,6 +21,7 @@ const AdminApp = {
 
   init() {
     this.applyTheme();
+    this.startLiveClock();
     if (!window.IS_FIREBASE_CONFIGURED || !window.fbAuth || !window.fbDb) {
       this.showGateError('Firebase configuration missing or SDK failed to load.');
       return;
@@ -203,6 +204,89 @@ const AdminApp = {
     this.renderAuditLogs();
   },
 
+  startLiveClock() {
+    const tick = () => {
+      const el = document.getElementById('admLiveClock');
+      if (el) el.textContent = new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+    };
+    tick();
+    setInterval(tick, 15000);
+  },
+
+  focusComplaint(id) {
+    this.switchSection('complaints');
+    const s = document.getElementById('admCompSearch');
+    const st = document.getElementById('admCompStatusFilter');
+    if (st) st.value = 'ALL';
+    if (s) s.value = id;
+    this.renderComplaints();
+  },
+
+  async generateAiBrief() {
+    const btn = document.getElementById('btnAiBrief');
+    const box = document.getElementById('admAiBriefBox');
+    const pending = this.data.complaints.filter(c => c.status === 'Submitted' || c.status === 'In Progress');
+    if (!pending.length) {
+      return this.toast('No active complaints to brief right now.', 'warn');
+    }
+    const prev = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Generating Brief...'; }
+
+    const renderBrief = (b, src) => {
+      const esc = Validator.escapeHtml;
+      if (!box) return;
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="font-extrabold text-civic-primary dark:text-emerald-300">✨ ${esc(src)} — Executive Operations Brief</p>
+          <button onclick="document.getElementById('admAiBriefBox').classList.add('hidden')" class="text-xs font-bold text-slate-400 hover:text-slate-700">✕</button>
+        </div>
+        <p class="font-semibold text-slate-800 dark:text-slate-100">${esc(b.headline || '')}</p>
+        <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+          <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800">📍 Highest Risk: ${esc(b.highestRiskZone || 'N/A')}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800">🏛️ Priority Dept: ${esc(b.priorityDepartment || 'N/A')}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300">🚨 Critical/High: ${Number(b.criticalCount || 0)}</span>
+        </div>
+        ${Array.isArray(b.actionPlan) && b.actionPlan.length ? `<ul class="list-disc pl-5 space-y-1 text-xs text-slate-700 dark:text-slate-300">${b.actionPlan.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}`;
+      box.classList.remove('hidden');
+    };
+
+    try {
+      const payload = pending.slice(0, 15).map(c => ({
+        id: c.id, district: c.district, area: c.area, dept: c.department, level: c.emergencyLevel || 'Medium', score: c.emergencyScore || 40
+      }));
+      const resp = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'admin_brief', complaints: payload })
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && !data.fallback && data.headline) {
+          renderBrief(data, 'Gemini AI');
+          return;
+        }
+      }
+    } catch (_) {}
+
+    // Instant smart local fallback brief
+    const topArea = pending[0] ? `${pending[0].area}, ${pending[0].district}` : 'Dhaka';
+    const topDept = pending[0]?.department || 'City Corporation / LGED';
+    const critCount = pending.filter(c => c.emergencyLevel === 'Critical' || c.emergencyLevel === 'High').length;
+    renderBrief({
+      headline: `${pending.length} active civic complaints require attention across ${new Set(pending.map(c => c.district)).size} district(s).`,
+      highestRiskZone: topArea,
+      priorityDepartment: topDept,
+      criticalCount: critCount,
+      actionPlan: [
+        `Prioritize ${topArea} (${pending[0]?.id || ''}) and dispatch field team immediately.`,
+        `Coordinate with ${topDept} to clear pending queue within 24h SLA.`,
+        `Verify unverified blood donors (${this.data.donors.filter(d => !d.verified).length}) and update citizen remarks.`
+      ]
+    }, 'Auto Command AI');
+
+    if (btn) { btn.disabled = false; btn.textContent = prev; }
+  },
+
   renderOverview() {
     const c = this.data.complaints;
     const t = this.data.tickets;
@@ -210,40 +294,113 @@ const AdminApp = {
     const d = this.data.donors;
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
 
-    set('admKpiTotalComp', c.length);
-    set('admKpiPendingComp', c.filter(x => x.status === 'Submitted').length);
-    set('admKpiResolvedComp', c.filter(x => x.status === 'Resolved').length);
-    set('admKpiOpenTickets', t.filter(x => (x.step || 1) < 4).length);
-    set('admKpiOpenHazards', h.filter(x => x.status !== 'Resolved').length);
-    set('admKpiPendingDonors', d.filter(x => !x.verified).length);
+    const pendingComp = c.filter(x => x.status === 'Submitted').length;
+    const resolvedComp = c.filter(x => x.status === 'Resolved').length;
+    const openTickets = t.filter(x => (x.step || 1) < 4).length;
+    const openHazards = h.filter(x => x.status !== 'Resolved').length;
+    const pendingDonors = d.filter(x => !x.verified).length;
+    const resRate = c.length ? Math.round((resolvedComp / c.length) * 100) : 0;
 
+    set('admKpiTotalComp', c.length);
+    set('admKpiPendingComp', pendingComp);
+    set('admKpiResolvedComp', resolvedComp);
+    set('admResolutionRate', resRate + '%');
+    const bar = document.getElementById('admResolutionBar');
+    if (bar) bar.style.width = resRate + '%';
+    set('admKpiOpenTickets', openTickets);
+    set('admKpiOpenHazards', openHazards);
+    set('admKpiPendingDonors', pendingDonors);
+
+    // Update Sidebar Live Badges
+    const setBadge = (id, count) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = count;
+      el.classList.toggle('hidden', count <= 0);
+    };
+    setBadge('navBadgeComp', pendingComp);
+    setBadge('navBadgeTkt', openTickets);
+    setBadge('navBadgeHaz', openHazards);
+    setBadge('navBadgeDonor', pendingDonors);
+
+    // Severity Breakdown Bars
+    const sevBox = document.getElementById('admSeverityBreakdown');
+    if (sevBox) {
+      const total = c.length || 1;
+      const levels = [
+        { key: 'Critical', label: '🚨 Critical', cls: 'bg-red-600' },
+        { key: 'High', label: '⚠️ High', cls: 'bg-orange-500' },
+        { key: 'Medium', label: '🟡 Medium', cls: 'bg-amber-400' },
+        { key: 'Low', label: '🟢 Low', cls: 'bg-emerald-500' }
+      ];
+      sevBox.innerHTML = levels.map(l => {
+        const cnt = c.filter(x => (x.emergencyLevel || 'Low') === l.key).length;
+        const pct = Math.round((cnt / total) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between font-semibold"><span>${l.label}</span><span class="font-mono">${cnt} (${pct}%)</span></div>
+            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full ${l.cls}" style="width:${pct}%"></div></div>
+          </div>`;
+      }).join('');
+    }
+
+    // Top Affected Districts Breakdown
+    const distBox = document.getElementById('admDistrictBreakdown');
+    if (distBox) {
+      const esc = Validator.escapeHtml;
+      const counts = {};
+      c.forEach(x => { const dist = x.district || 'Unknown'; counts[dist] = (counts[dist] || 0) + 1; });
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      const maxVal = sorted[0]?.[1] || 1;
+      distBox.innerHTML = sorted.length ? sorted.map(([dist, cnt]) => {
+        const pct = Math.round((cnt / maxVal) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between font-semibold"><span>${esc(dist)}</span><span class="font-mono">${cnt}</span></div>
+            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-civic-primary" style="width:${pct}%"></div></div>
+          </div>`;
+      }).join('') : '<p class="text-slate-400">No district data yet.</p>';
+    }
+
+    // Pending Queue with Direct Focus
     const recentBox = document.getElementById('admOverviewRecent');
     if (recentBox) {
       const esc = Validator.escapeHtml;
       const rankMap = { Critical: 4, High: 3, Medium: 2, Low: 1 };
       const pending = [...c.filter(x => x.status === 'Submitted')]
         .sort((a, b) => (rankMap[b.emergencyLevel] || 0) - (rankMap[a.emergencyLevel] || 0) || (b.emergencyScore || 0) - (a.emergencyScore || 0))
-        .slice(0, 5);
+        .slice(0, 6);
       recentBox.innerHTML = pending.length ? pending.map(x => `
         <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border ${x.emergencyLevel === 'Critical' ? 'border-red-400 dark:border-red-800' : 'border-slate-200 dark:border-slate-800'} flex flex-wrap items-center justify-between gap-2 text-sm">
           <div>
             <p class="font-bold">${esc(x.id)} · ${esc(x.area)}, ${esc(x.district)} ${x.emergencyLevel ? `<span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${x.emergencyLevel === 'Critical' ? 'bg-red-100 text-red-700' : x.emergencyLevel === 'High' ? 'bg-orange-100 text-orange-700' : 'bg-slate-200 text-slate-700'}">🤖 ${esc(x.emergencyLevel)} ${x.emergencyScore ? x.emergencyScore + '%' : ''}</span>` : ''}</p>
             <p class="text-xs text-slate-500">${esc(x.department)} · ${esc(x.authorName || 'Citizen')}</p>
           </div>
-          <button onclick="AdminApp.switchSection('complaints')" class="px-3 py-1.5 rounded-lg bg-civic-primary text-white text-xs font-bold">Review</button>
-        </div>`).join('') : '<p class="text-sm text-slate-500 py-4 text-center">No pending complaints in queue.</p>';
+          <div class="flex items-center gap-1.5">
+            <button onclick="AdminApp.quickActionComplaint('${esc(x.id)}', 'In Progress', 'ফিল্ড টিম পাঠানো হয়েছে, কাজ চলমান।')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">⚡ Dispatch</button>
+            <button onclick="AdminApp.focusComplaint('${esc(x.id)}')" class="px-3 py-1.5 rounded-lg bg-civic-primary hover:bg-civic-dark text-white text-xs font-bold">Review</button>
+          </div>
+        </div>`).join('') : '<p class="text-sm text-slate-500 py-4 text-center">🎉 All caught up! No pending complaints in queue.</p>';
     }
   },
 
   // --- COMPLAINTS MANAGEMENT ---
   renderComplaints() {
     const esc = Validator.escapeHtml;
+    const distSel = document.getElementById('admCompDistrictFilter');
+    const prevDist = distSel?.value || 'ALL';
+    if (distSel) {
+      const uniqDists = [...new Set(this.data.complaints.map(x => x.district).filter(Boolean))].sort();
+      distSel.innerHTML = '<option value="ALL">All Districts</option>' + uniqDists.map(d => `<option value="${esc(d)}" ${d === prevDist ? 'selected' : ''}>${esc(d)}</option>`).join('');
+    }
+    const distFilter = distSel?.value || 'ALL';
     const stFilter = document.getElementById('admCompStatusFilter')?.value || 'ALL';
     const sortMode = document.getElementById('admCompSort')?.value || 'AI_PRIORITY';
     const q = (document.getElementById('admCompSearch')?.value || '').toLowerCase().trim();
     const rankMap = { Critical: 4, High: 3, Medium: 2, Low: 1 };
     const list = this.data.complaints.filter(c =>
       (stFilter === 'ALL' || c.status === stFilter) &&
+      (distFilter === 'ALL' || c.district === distFilter) &&
       (!q || `${c.id} ${c.area} ${c.district} ${c.department} ${c.authorName || ''} ${c.emergencyLevel || ''}`.toLowerCase().includes(q))
     ).sort((a, b) => {
       if (sortMode === 'AI_PRIORITY') {
@@ -284,12 +441,33 @@ const AdminApp = {
         ${c.emergencyReason ? `<p class="text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 px-3 py-2 rounded-lg border border-amber-200 dark:border-amber-900">🤖 ${esc(c.emergencySource || 'AI')}: ${esc(c.emergencyReason)}</p>` : ''}
         <p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-950 p-3 rounded-lg whitespace-pre-line">${esc(c.draft)}</p>
         ${c.photoData ? `<div><img src="${c.photoData}" alt="Attached evidence" class="h-36 w-auto rounded-xl border border-slate-200 dark:border-slate-700 object-cover cursor-pointer" onclick="window.open(this.src, '_blank')" /></div>` : ''}
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span class="text-slate-400 font-semibold">Quick Action:</span>
+          <button type="button" onclick="AdminApp.quickActionComplaint('${esc(c.id)}', 'In Progress', 'ফিল্ড টিম পাঠানো হয়েছে, সংস্কার কাজ চলমান।')" class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 font-bold hover:bg-blue-100 transition">⚡ Dispatch Team</button>
+          <button type="button" onclick="AdminApp.quickActionComplaint('${esc(c.id)}', 'Resolved', 'সমস্যাটি সমাধান করা হয়েছে এবং ফিল্ড অফিসার দ্বারা যাচাইকৃত।')" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold hover:bg-emerald-100 transition">✅ Mark Resolved</button>
+        </div>
         <div class="flex flex-col sm:flex-row gap-2">
           <input id="rm-${esc(c.id)}" type="text" value="${esc(c.adminRemark || '')}" placeholder="Official remark visible to citizen..." class="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs" />
           <button onclick="AdminApp.saveComplaintUpdate('${esc(c.id)}')" class="px-4 py-2 rounded-lg bg-civic-primary hover:bg-civic-dark text-white text-xs font-bold shrink-0">Save Update</button>
           <button onclick="AdminApp.deleteDoc('complaints', '${esc(c.id)}')" class="px-3 py-2 rounded-lg border border-red-300 dark:border-red-900 text-civic-crimson text-xs font-bold shrink-0">Delete</button>
         </div>
       </div>`).join('') : '<p class="text-sm text-slate-500 py-8 text-center">No complaints matched.</p>';
+  },
+
+  async quickActionComplaint(id, status, remark) {
+    try {
+      await window.fbDb.collection('complaints').doc(id).update({
+        status,
+        adminRemark: remark,
+        updatedAt: new Date().toISOString(),
+        reviewedBy: this.profile.email
+      });
+      await this.logAudit('QUICK_UPDATE_COMPLAINT', 'complaints', id, `Status=${status}; Remark=${remark}`);
+      await this.syncPublicStats();
+      this.toast(`Complaint ${id} → ${status}`);
+    } catch (err) {
+      this.toast('Failed: ' + err.message, 'err');
+    }
   },
 
   async saveComplaintUpdate(id) {
