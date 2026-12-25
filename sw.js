@@ -5,6 +5,7 @@ const CORE_ASSETS = [
   '/manifest.json',
   '/css/style.css',
   '/assets/logo.png',
+  '/assets/hero-banner.png',
   '/js/tailwind-config.js',
   '/js/validator.js',
   '/js/data.js',
