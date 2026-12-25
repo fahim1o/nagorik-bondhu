@@ -152,7 +152,7 @@ Return ONLY valid JSON:
   "siteAction": "none"|"open_complaint_form"|"open_map"|"open_sos"|"open_cityhub"|"open_blood"|"open_fees"|"open_gd"|"open_land"|"open_commute",
   "complaintDraft": {
     "detected": <true if user wants to complain or describes a civic issue or attaches an issue photo, else false>,
-    "district": "<ঢাকা|চট্টগ্রাম|রাজশাহী|খুলনা|সিলেট|বরিশাল|রংপুর|ময়মনসিংহ>",
+    "district": "<exact Bangladesh district name in Bangla from the 64 districts, e.g. নোয়াখালী, কুমিল্লা, ঢাকা, চট্টগ্রাম, সিলেট, etc. Default ঢাকা only if no district is mentioned>",
     "category": "<road|water|waste|consumer|corruption>",
     "area": "<extracted area/road or empty>",
     "description": "<clean 1-2 sentence issue description>"

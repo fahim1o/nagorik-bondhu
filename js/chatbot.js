@@ -61,7 +61,7 @@ const Chatbot = {
         </div>
 
         <!-- Quick Prompts -->
-        <div id="bondhuQuickBar" class="px-3 py-2 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0"></div>
+        <div id="bondhuQuickBar" class="px-2.5 py-2 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5 shrink-0"></div>
 
         <!-- Messages -->
         <div id="bondhuMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 text-xs sm:text-sm bg-slate-50/50 dark:bg-slate-950/40"></div>
@@ -137,8 +137,8 @@ const Chatbot = {
 
     bar.innerHTML = items.map(it => {
       const cls = it.danger
-        ? 'shrink-0 px-2.5 py-1 rounded-full bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-civic-crimson dark:text-red-300 text-[11px] font-semibold'
-        : 'shrink-0 px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:border-civic-primary';
+        ? 'px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-civic-crimson dark:text-red-300 text-[10.5px] font-semibold hover:bg-red-100 transition'
+        : 'px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10.5px] font-semibold hover:border-civic-primary transition';
       const safeTxt = it.text.replace(/'/g, "\\'");
       return `<button type="button" onclick="Chatbot.sendQuick('${safeTxt}')" class="${cls}">${it.label}</button>`;
     }).join('');
@@ -900,6 +900,22 @@ const Chatbot = {
     }
   },
 
+  setDistrictSelect(distEl, rawDistrict) {
+    if (!distEl || !rawDistrict) return;
+    const norm = s => String(s || '').normalize('NFC').replace(/\u09AF\u09BC/g, 'য়').replace(/\u09A1\u09BC/g, 'ড়').replace(/\u09A2\u09BC/g, 'ঢ়').trim();
+    const target = norm(rawDistrict);
+    const match = Array.from(distEl.options).find(o => norm(o.value) === target || norm(o.textContent) === target);
+    if (match) {
+      distEl.value = match.value;
+    } else {
+      const opt = document.createElement('option');
+      opt.value = rawDistrict.trim();
+      opt.textContent = rawDistrict.trim();
+      distEl.appendChild(opt);
+      distEl.value = opt.value;
+    }
+  },
+
   executeSiteAction(action, draft, photo) {
     if (action === 'open_complaint_form') {
       App.switchTab('complaints');
@@ -908,7 +924,7 @@ const Chatbot = {
         const catEl = document.getElementById('compCategory');
         const areaEl = document.getElementById('compArea');
         const descEl = document.getElementById('compDesc');
-        if (distEl && draft.district && Array.from(distEl.options).some(o => o.value === draft.district)) distEl.value = draft.district;
+        if (distEl && draft.district) this.setDistrictSelect(distEl, draft.district);
         if (catEl && draft.category && Array.from(catEl.options).some(o => o.value === draft.category)) catEl.value = draft.category;
         if (areaEl && draft.area) areaEl.value = draft.area;
         if (descEl && draft.description) descEl.value = draft.description;
@@ -994,7 +1010,7 @@ const Chatbot = {
     const catEl = document.getElementById('compCategory');
     const areaEl = document.getElementById('compArea');
     const descEl = document.getElementById('compDesc');
-    if (distEl && d.district && Array.from(distEl.options).some(o => o.value === d.district)) distEl.value = d.district;
+    if (distEl && d.district) this.setDistrictSelect(distEl, d.district);
     if (catEl && d.category && Array.from(catEl.options).some(o => o.value === d.category)) catEl.value = d.category;
     if (areaEl && d.area) areaEl.value = d.area;
     if (descEl && d.description) descEl.value = d.description;
