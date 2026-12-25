@@ -1,73 +1,42 @@
-// Vercel Serverless Function (CommonJS — works without package.json)
-// Multimodal AI Emergency Detector (Text + Photo) using Google Gemini API
-
+// Vercel Serverless Function (CommonJS) — Ultra-Fast Multimodal AI Emergency Detector
 module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store');
-
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const apiKey = (process.env.GEMINI_API_KEY || '').trim();
-  if (!apiKey) {
-    return res.status(200).json({ fallback: true, reason: 'GEMINI_API_KEY missing in Vercel Environment Variables' });
-  }
+  if (!apiKey) return res.status(200).json({ fallback: true, reason: 'GEMINI_API_KEY missing' });
 
   try {
     let body = req.body || {};
     if (typeof body === 'string') {
       try { body = JSON.parse(body); } catch (_) { body = {}; }
     }
-
     const { text = '', category = 'road', district = '', area = '', imageBase64 = '' } = body;
+    if (!String(text).trim() && !imageBase64) return res.status(400).json({ error: 'Provide text or image' });
 
-    if (!String(text).trim() && !imageBase64) {
-      return res.status(400).json({ error: 'Provide complaint text or image' });
-    }
-
-    const prompt = `You are an emergency triage AI for NagorikBondhu, a Bangladesh Smart Citizen Service Portal.
-Carefully inspect the attached photo (if provided) and the citizen's complaint text to determine how urgent/emergency the situation is.
-
-Context:
-- District: ${district || 'Unknown'}
-- Area: ${area || 'Unknown'}
-- Category: ${category}
-- Complaint Description: "${String(text).slice(0, 1500)}"
-
-Return ONLY valid JSON with this exact schema:
+    const prompt = `Emergency triage AI for NagorikBondhu (Bangladesh Civic Portal).
+Inspect the photo (if provided) and text.
+Context: District=${district || 'Dhaka'}, Area=${area || 'Unknown'}, Category=${category}, Text="${String(text).slice(0, 900)}"
+Return ONLY valid JSON:
 {
-  "level": "Critical" | "High" | "Medium" | "Low",
-  "score": <integer from 10 to 99>,
-  "reasonBn": "<1-2 concise sentences in Bangla explaining the emergency level and specifically describing what is visible in the photo>",
-  "reasonEn": "<1-2 concise sentences in English explaining the emergency level and specifically describing what is visible in the photo>",
-  "recommendedDept": "<Most appropriate Bangladesh authority, e.g., Fire Service (16163), DNCC / DSCC, WASA, DESCO/DPDC, ACC (106), Police (999), LGED>",
-  "immediateActionBn": "<1 short practical safety or immediate action tip in Bangla>",
-  "immediateActionEn": "<1 short practical safety or immediate action tip in English>"
-}
-
-Scoring guide:
-- Critical (75-99): Immediate danger to human life/safety (fire, smoke, gas leak, fallen live electrical wire, collapsed road/bridge, open deep manhole, severe accident, major flood).
-- High (50-74): Serious civic hazard, severe waterlogging, big broken road/pothole, clogged/overflowing drain, bribery/corruption, dengue/health hazard, dark unsafe street.
-- Medium (30-49): Standard civic disruption (garbage pileup, broken streetlight, overcharging, footpath encroachment).
-- Low (10-29): Minor or general maintenance issue.`;
+  "level": "Critical"|"High"|"Medium"|"Low",
+  "score": <10-99>,
+  "reasonBn": "<1 concise Bangla sentence describing urgency & photo>",
+  "reasonEn": "<1 concise English sentence describing urgency & photo>",
+  "recommendedDept": "<DNCC/DSCC, WASA, DESCO, Fire Service (16163), Police (999), ACC (106), LGED>",
+  "immediateActionBn": "<1 short Bangla safety tip>",
+  "immediateActionEn": "<1 short English safety tip>"
+}`;
 
     const parts = [{ text: prompt }];
-
     if (imageBase64 && typeof imageBase64 === 'string' && imageBase64.startsWith('data:image/')) {
       const match = imageBase64.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-      if (match) {
-        parts.push({
-          inline_data: {
-            mime_type: match[1],
-            data: match[2]
-          }
-        });
-      }
+      if (match) parts.push({ inline_data: { mime_type: match[1], data: match[2] } });
     }
 
-    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
-    let lastError = 'Unknown Gemini API error';
+    const models = ['gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+    let lastErr = '';
 
     for (const model of models) {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -76,43 +45,29 @@ Scoring guide:
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ parts }],
-          generationConfig: {
-            temperature: 0.2,
-            responseMimeType: 'application/json'
-          }
+          generationConfig: { temperature: 0.15, maxOutputTokens: 320, responseMimeType: 'application/json' }
         })
       });
-
-      if (!response.ok) {
-        const errText = await response.text();
-        lastError = `${model} HTTP ${response.status}: ${errText.slice(0, 140)}`;
-        continue;
-      }
-
+      if (!response.ok) { lastErr = `${model} (${response.status})`; continue; }
       const data = await response.json();
       const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
       const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
       const parsed = JSON.parse(cleaned);
-
-      const allowedLevels = ['Critical', 'High', 'Medium', 'Low'];
-      const level = allowedLevels.includes(parsed.level) ? parsed.level : 'Medium';
-      const score = Math.max(10, Math.min(99, parseInt(parsed.score, 10) || 50));
-
+      const allowed = ['Critical', 'High', 'Medium', 'Low'];
       return res.status(200).json({
         fallback: false,
         source: 'Gemini AI',
         model,
-        level,
-        score,
-        reasonBn: String(parsed.reasonBn || '').slice(0, 280),
-        reasonEn: String(parsed.reasonEn || '').slice(0, 280),
+        level: allowed.includes(parsed.level) ? parsed.level : 'Medium',
+        score: Math.max(10, Math.min(99, parseInt(parsed.score, 10) || 50)),
+        reasonBn: String(parsed.reasonBn || '').slice(0, 260),
+        reasonEn: String(parsed.reasonEn || '').slice(0, 260),
         recommendedDept: String(parsed.recommendedDept || '').slice(0, 80),
-        immediateActionBn: String(parsed.immediateActionBn || '').slice(0, 200),
-        immediateActionEn: String(parsed.immediateActionEn || '').slice(0, 200)
+        immediateActionBn: String(parsed.immediateActionBn || '').slice(0, 180),
+        immediateActionEn: String(parsed.immediateActionEn || '').slice(0, 180)
       });
     }
-
-    return res.status(200).json({ fallback: true, reason: lastError });
+    return res.status(200).json({ fallback: true, reason: lastErr || 'Model unavailable' });
   } catch (err) {
     return res.status(200).json({ fallback: true, reason: err.message || 'Analysis error' });
   }
