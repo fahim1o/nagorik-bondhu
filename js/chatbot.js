@@ -9,6 +9,9 @@
 const Chatbot = {
   isOpen: false,
   isListening: false,
+  isSending: false,
+  _lastSentKey: '',
+  _lastSentAt: 0,
   recognition: null,
   mediaRecorder: null,
   mediaStream: null,
@@ -34,23 +37,23 @@ const Chatbot = {
     const root = document.createElement('div');
     root.id = 'bondhuChatRoot';
     root.innerHTML = `
-      <button id="bondhuChatFab" onclick="Chatbot.toggle()" aria-label="Open Bondhu AI Assistant"
+      <button id="bondhuChatFab" onclick="Chatbot.toggle()" aria-label="Open Nagorik AI Assistant"
         class="fixed bottom-20 lg:bottom-6 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-full bg-civic-primary hover:bg-civic-dark text-white font-bold text-sm shadow-xl border-2 border-white/20 transition transform hover:scale-105">
         <span class="relative flex h-2.5 w-2.5">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-200"></span>
         </span>
         <span>🤖</span>
-        <span id="bondhuFabLabel">বন্ধু AI</span>
+        <span id="bondhuFabLabel">নাগরিক AI</span>
       </button>
 
       <div id="bondhuChatPanel" class="hidden fixed bottom-24 lg:bottom-20 right-3 sm:right-5 z-50 w-[calc(100vw-1.5rem)] max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden" style="height:min(580px, 80vh);">
         <!-- Header -->
         <div class="px-4 py-3 bg-civic-primary text-white flex items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2.5">
-            <img src="/assets/logo.png" alt="Bondhu AI" class="w-8 h-8 rounded-xl object-contain bg-white/10 p-0.5 shrink-0" />
+            <img src="/assets/logo.png" alt="Nagorik AI" class="w-8 h-8 rounded-xl object-contain bg-white/10 p-0.5 shrink-0" />
             <div>
-              <p id="bondhuHeaderTitle" class="font-extrabold text-sm leading-tight">বন্ধু AI (Bondhu AI)</p>
+              <p id="bondhuHeaderTitle" class="font-extrabold text-sm leading-tight">নাগরিক AI (Nagorik AI)</p>
               <p id="bondhuHeaderSub" class="text-[11px] text-emerald-100 leading-tight">ভয়েস · ছবি · GPS · স্মার্ট চ্যাট</p>
             </div>
           </div>
@@ -61,7 +64,7 @@ const Chatbot = {
         </div>
 
         <!-- Quick Prompts -->
-        <div id="bondhuQuickBar" class="px-3 py-2 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0"></div>
+        <div id="bondhuQuickBar" class="px-2.5 py-2 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5 shrink-0"></div>
 
         <!-- Messages -->
         <div id="bondhuMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 text-xs sm:text-sm bg-slate-50/50 dark:bg-slate-950/40"></div>
@@ -137,8 +140,8 @@ const Chatbot = {
 
     bar.innerHTML = items.map(it => {
       const cls = it.danger
-        ? 'shrink-0 px-2.5 py-1 rounded-full bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-civic-crimson dark:text-red-300 text-[11px] font-semibold'
-        : 'shrink-0 px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:border-civic-primary';
+        ? 'px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-civic-crimson dark:text-red-300 text-[10.5px] font-semibold hover:bg-red-100 transition'
+        : 'px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10.5px] font-semibold hover:border-civic-primary transition';
       const safeTxt = it.text.replace(/'/g, "\\'");
       return `<button type="button" onclick="Chatbot.sendQuick('${safeTxt}')" class="${cls}">${it.label}</button>`;
     }).join('');
@@ -147,8 +150,8 @@ const Chatbot = {
   syncLanguageUI() {
     const isBn = (Store.state?.lang || 'bn') === 'bn';
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-    set('bondhuFabLabel', isBn ? 'বন্ধু AI' : 'Bondhu AI');
-    set('bondhuHeaderTitle', isBn ? 'বন্ধু AI (Bondhu AI)' : 'Bondhu AI Assistant');
+    set('bondhuFabLabel', isBn ? 'নাগরিক AI' : 'Nagorik AI');
+    set('bondhuHeaderTitle', isBn ? 'নাগরিক AI (Nagorik AI)' : 'Nagorik AI Assistant');
     set('bondhuHeaderSub', isBn ? 'ভয়েস · ছবি · GPS · স্মার্ট চ্যাট' : 'Voice · Photo · GPS · Smart Chat');
     set('bondhuSendBtn', isBn ? 'পাঠান' : 'Send');
     set('bondhuVoiceStatus', isBn ? '🎤 শুনছি... কথা বলা শেষে ⏹️ ক্লিক করুন' : '🎤 Listening... Click ⏹️ when done');
@@ -170,8 +173,8 @@ const Chatbot = {
     const isBn = (Store.state?.lang || 'bn') === 'bn';
     this.appendBotMessage(
       isBn
-        ? 'হ্যালো! আমি **বন্ধু AI** 👋 আপনার সাথে স্বাভাবিকভাবে কথা বলতে, সরকারি সেবার তথ্য দিতে এবং 🎤 ভয়েস বা 📷 ছবির মাধ্যমে দ্রুত নাগরিক অভিযোগ দাখিল করতে আমি সবসময় প্রস্তুত। বলুন, কীভাবে সাহায্য করতে পারি?'
-        : 'Hello! I am **Bondhu AI** 👋 Ask me anything naturally, use 🎤 voice, or send a 📷 photo to report civic issues in seconds. How can I help you today?'
+        ? 'আসসালামু আলাইকুম / হ্যালো! 👋 আমি **নাগরিক AI**, আপনার স্মার্ট নাগরিক সহায়ক। যেকোনো সমস্যা, সরকারি সেবা, জরুরি হেল্পলাইন বা অভিযোগ দাখিল—মন খুলে বলুন, আমি সাথেই আছি! 😊'
+        : 'Hello! 👋 I am **Nagorik AI**, your friendly smart civic assistant. Tell me any issue, ask about govt services, or attach a 📷 photo—I am right here to help! 😊'
     );
   },
 
@@ -262,7 +265,7 @@ const Chatbot = {
         await new Promise((resolve, reject) => {
           const audio = new Audio(url);
           this._activeAudio = audio;
-          audio.playbackRate = 1.02;
+          audio.playbackRate = 1.22;
           audio.onended = () => resolve();
           audio.onerror = () => reject(new Error('Audio playback failed'));
           audio.play().catch(reject);
@@ -279,7 +282,7 @@ const Chatbot = {
     if (!this._ttsQueueCancelled && 'speechSynthesis' in window) {
       const utter = new SpeechSynthesisUtterance(clean);
       utter.lang = isBangla ? 'bn-BD' : 'en-US';
-      utter.rate = 0.95;
+      utter.rate = 1.15;
       utter.onend = () => { this._isSpeaking = false; };
       utter.onerror = () => { this._isSpeaking = false; };
       window.speechSynthesis.cancel();
@@ -443,6 +446,7 @@ const Chatbot = {
     }
 
     if (this.gotSpeechResult) {
+      this.gotSpeechResult = false;
       const inp = document.getElementById('bondhuInput');
       if (inp && inp.value.trim()) this.handleSend(new Event('submit'));
     }
@@ -614,13 +618,13 @@ const Chatbot = {
   // Natural, problem-aware conversational fallback if Gemini API is offline/rate-limited
   localSmartFallback(text, hasPhoto) {
     const isBn = (Store.state?.lang || 'bn') === 'bn';
-    const q = (text || '').toLowerCase().trim();
+    const q = (text || '').normalize('NFC').replace(/\u09AF\u09BC/g, 'য়').replace(/\u09A1\u09BC/g, 'ড়').replace(/\u09A2\u09BC/g, 'ঢ়').toLowerCase().trim();
 
     // 1. Check concrete civic issues & "what should I do" questions FIRST (never hijack with small talk!)
     const isManhole = /ম্যানহোল|manhole|ঢাকনা|ডাক\s*না|ঢাক\s*না|dhakna/.test(q);
     const isFireGasElec = /আগুন|fire|গ্যাস|gas|বিদ্যুতের তার|live wire|শক|কারেন্ট|current|বিদ্যুৎ|bidyut|ট্রান্সফরমার/.test(q);
     const isDrainWater = /ড্রেন|drain|জলাবদ্ধ|jolaboddho|পানি জমে|পানি নেই|pani|water|ওয়াসা|wasa|উপচে/.test(q);
-    const isWasteDengue = /ময়লা|moyla|বর্জ্য|borjo|আবর্জনা|ডাস্টবিন|garbage|waste|ডেঙ্গু|dengue|মশা|mosha|ফগিং|fogging|দুর্গন্ধ/.test(q);
+    const isWasteDengue = /ময়লা|ময়লা|moyla|বর্জ্য|borjo|আবর্জনা|ডাস্টবিন|garbage|waste|ডেঙ্গু|dengue|মশা|mosha|ফগিং|fogging|দুর্গন্ধ/.test(q);
     const isRoadLight = /রাস্তা|rasta|road|গর্ত|gorto|pothole|ভাঙা|ভাঙ্গা|সড়কবাতি|লাইট|bati|light|streetlight|ফুটপাত/.test(q);
     const isCorruption = /ঘুষ|ghush|দুর্নীতি|durniti|bribe|চাঁদা|অনিয়ম/.test(q);
     const isConsumer = /দাম বেশি|অতিরিক্ত দাম|overcharge|ভেজাল|মেয়াদোত্তীর্ণ|ভোক্তা|price/.test(q);
@@ -762,7 +766,16 @@ const Chatbot = {
     if (!hasPhoto && q.length < 32 && !/(করবো|করব|করা উচিত|korbo|kikorbo|সমস্যা|problem)/.test(q) && /(kemon acho|kmn acho|ki koro|কেমন আছ|কেমন আছেন|কি করো|কী করো)/.test(q)) {
       return { reply: isBn ? 'আমি ভালো আছি, আর আপনার সাহায্য করার জন্যই এখানে আছি! 😊 আপনার এলাকার কোনো সমস্যা বা সরকারি সেবা নিয়ে কিছু জানতে চান?' : 'Doing great and ready to help! 😊 What can I assist you with today?' };
     }
-    if (!hasPhoto && /(problem ache|somossa|সমস্যা আছে|অভিযোগ আছে|অভিযোগ জানাবো|অভিযোগ করবো|ovijog|help me)/.test(q) && q.length < 48) {
+    if (!hasPhoto && /(অভিযোগ|ovijog|obojog|obhijog|complain|problem ache|somossa|সমস্যা আছে)/.test(q)) {
+      return {
+        reply: isBn
+          ? 'অবশ্যই! আমি আপনার জন্য **অভিযোগ ফর্ম** খুলে দিয়েছি। এলাকার নাম, সমস্যার বিবরণ ও একটি ছবি দিয়ে সহজেই দাখিল করতে পারবেন!'
+          : 'Sure! I have opened the **Complaint Form** for you. Just fill in the area, details, and attach a photo!',
+        siteAction: 'open_complaint_form',
+        complaintDraft: { detected: true, district: 'ঢাকা', category: 'road', area: '', description: text }
+      };
+    }
+    if (false) {
       return { reply: isBn ? 'অবশ্যই! কোন এলাকায় (যেমন: মিরপুর ১০, উত্তরা) এবং কী সমস্যা—ম্যানহোল, রাস্তা, ড্রেন, ময়লা নাকি ঘুষ? সংক্ষেপে বলুন বা 📷 ছবি দিন, আমি সমাধান ও অভিযোগ ফর্ম রেডি করে দিচ্ছি।' : 'Sure! Which area (e.g. Mirpur 10, Uttara) and what issue—manhole, road, drain, waste, or bribery? Tell me briefly or attach a 📷 photo.' };
     }
     if (!hasPhoto && /^(thanks|thank you|ধন্যবাদ|tnx|thnx)[\s!?.]*$/i.test(q)) {
@@ -777,69 +790,88 @@ const Chatbot = {
   },
   async handleSend(e) {
     if (e && e.preventDefault) e.preventDefault();
+    if (this.isSending) return;
+
     const inp = document.getElementById('bondhuInput');
+    const sendBtn = document.getElementById('bondhuSendBtn');
     const text = (inp?.value || '').trim();
     const photo = this.pendingPhoto;
     if (!text && !photo) return;
 
-    this.appendUserMessage(text, photo);
-    if (text) this.history.push({ role: 'user', text });
-    if (inp) inp.value = '';
-    this.clearPhoto();
+    const sendKey = `${text}|${photo ? photo.length : 0}`;
+    if (sendKey === this._lastSentKey && Date.now() - this._lastSentAt < 2000) return;
 
-    if (text) {
-      const trackReply = await this.checkTrackingId(text);
-      if (trackReply) {
-        this.history.push({ role: 'bot', text: trackReply });
-        return this.appendBotMessage(trackReply);
-      }
-    }
-
-    const instant = this.checkInstantResponse(text, Boolean(photo));
-    if (instant) {
-      this.history.push({ role: 'bot', text: instant.reply });
-      return this.renderBotRichResponse(instant, photo);
-    }
-
-    const typingId = this.appendTyping();
-    const lang = Store.state?.lang || 'bn';
-
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
+    this.isSending = true;
+    this._lastSentKey = sendKey;
+    this._lastSentAt = Date.now();
+    if (sendBtn) sendBtn.disabled = true;
 
     try {
-      const resp = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          mode: 'citizen',
-          message: text,
-          lang,
-          imageBase64: photo || '',
-          history: this.history.slice(-8)
-        }),
-        signal: controller.signal
-      });
-      clearTimeout(timer);
-      document.getElementById(typingId)?.remove();
+      this.appendUserMessage(text, photo);
+      if (text) this.history.push({ role: 'user', text });
+      if (inp) inp.value = '';
+      this.clearPhoto();
 
-      if (resp.ok) {
-        const data = await resp.json();
-        if (data && !data.fallback && data.reply) {
-          this.history.push({ role: 'bot', text: data.reply });
-          this.renderBotRichResponse(data, photo);
+      if (text) {
+        const trackReply = await this.checkTrackingId(text);
+        if (trackReply) {
+          this.history.push({ role: 'bot', text: trackReply });
+          this.appendBotMessage(trackReply);
           return;
         }
       }
-      const fb = this.localSmartFallback(text, Boolean(photo));
-      this.history.push({ role: 'bot', text: fb.reply });
-      this.renderBotRichResponse(fb, photo);
-    } catch (_) {
-      clearTimeout(timer);
-      document.getElementById(typingId)?.remove();
-      const fb = this.localSmartFallback(text, Boolean(photo));
-      this.history.push({ role: 'bot', text: fb.reply });
-      this.renderBotRichResponse(fb, photo);
+
+      const instant = this.checkInstantResponse(text, Boolean(photo));
+      if (instant) {
+        this.history.push({ role: 'bot', text: instant.reply });
+        this.renderBotRichResponse(instant, photo);
+        return;
+      }
+
+      const typingId = this.appendTyping();
+      const lang = Store.state?.lang || 'bn';
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+
+      try {
+        const resp = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode: 'citizen',
+            message: text,
+            lang,
+            imageBase64: photo || '',
+            history: this.history.slice(-8)
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        document.getElementById(typingId)?.remove();
+
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && !data.fallback && data.reply) {
+            this.history.push({ role: 'bot', text: data.reply });
+            this.renderBotRichResponse(data, photo);
+            return;
+          }
+          if (data?.reason) console.warn('Nagorik AI fallback:', data.reason);
+        }
+        const fb = this.localSmartFallback(text, Boolean(photo));
+        this.history.push({ role: 'bot', text: fb.reply });
+        this.renderBotRichResponse(fb, photo);
+      } catch (_) {
+        clearTimeout(timer);
+        document.getElementById(typingId)?.remove();
+        const fb = this.localSmartFallback(text, Boolean(photo));
+        this.history.push({ role: 'bot', text: fb.reply });
+        this.renderBotRichResponse(fb, photo);
+      }
+    } finally {
+      this.isSending = false;
+      if (sendBtn) sendBtn.disabled = false;
     }
   },
 
@@ -885,6 +917,56 @@ const Chatbot = {
     }
 
     this.appendBotMessage(data.reply || '', extraHtml);
+    if (data.siteAction && data.siteAction !== 'none') {
+      this.executeSiteAction(data.siteAction, data.complaintDraft || null, attachedPhoto || null);
+    }
+  },
+
+  setDistrictSelect(distEl, rawDistrict) {
+    if (!distEl || !rawDistrict) return;
+    const norm = s => String(s || '').normalize('NFC').replace(/\u09AF\u09BC/g, 'য়').replace(/\u09A1\u09BC/g, 'ড়').replace(/\u09A2\u09BC/g, 'ঢ়').trim();
+    const target = norm(rawDistrict);
+    const match = Array.from(distEl.options).find(o => norm(o.value) === target || norm(o.textContent) === target);
+    if (match) {
+      distEl.value = match.value;
+    } else {
+      const opt = document.createElement('option');
+      opt.value = rawDistrict.trim();
+      opt.textContent = rawDistrict.trim();
+      distEl.appendChild(opt);
+      distEl.value = opt.value;
+    }
+  },
+
+  executeSiteAction(action, draft, photo) {
+    if (action === 'open_complaint_form') {
+      App.switchTab('complaints');
+      if (draft) {
+        const distEl = document.getElementById('compDistrict');
+        const catEl = document.getElementById('compCategory');
+        const areaEl = document.getElementById('compArea');
+        const descEl = document.getElementById('compDesc');
+        if (distEl && draft.district) this.setDistrictSelect(distEl, draft.district);
+        if (catEl && draft.category && Array.from(catEl.options).some(o => o.value === draft.category)) catEl.value = draft.category;
+        if (areaEl && draft.area) areaEl.value = draft.area;
+        if (descEl && draft.description) descEl.value = draft.description;
+      }
+      if (photo) {
+        Services.pendingComplaintPhoto = photo;
+        const prevImg = document.getElementById('compPhotoPreviewImg');
+        const prevWrap = document.getElementById('compPhotoPreviewWrap');
+        if (prevImg) prevImg.src = photo;
+        if (prevWrap) prevWrap.classList.remove('hidden');
+      }
+      Services.analyzeComplaintEmergency();
+    } else if (action === 'open_map') App.switchTab('map');
+    else if (action === 'open_sos') App.openSosModal();
+    else if (action === 'open_cityhub') App.switchTab('cityhub');
+    else if (action === 'open_blood') App.switchTab('health');
+    else if (action === 'open_fees') App.switchTab('fees');
+    else if (action === 'open_gd') App.switchTab('legal');
+    else if (action === 'open_land') App.switchTab('land');
+    else if (action === 'open_commute') App.switchTab('commute');
   },
 
   async directSubmitFromChat() {
@@ -919,16 +1001,16 @@ const Chatbot = {
       district: d.district || 'ঢাকা',
       area: areaText,
       status: 'Submitted',
-      draft: d.description || 'Submitted via Bondhu AI Chat',
+      draft: d.description || 'Submitted via Nagorik AI Chat',
       photoData: d.photo,
       emergencyLevel: em.level || 'Medium',
       emergencyScore: em.score || 55,
-      emergencyReason: em.immediateAction || 'Submitted via Bondhu AI',
-      emergencySource: 'Bondhu AI',
+      emergencyReason: em.immediateAction || 'Submitted via Nagorik AI',
+      emergencySource: 'Nagorik AI',
       adminRemark: ''
     });
 
-    Store.addActivity(`${me.name} বন্ধু AI চ্যাট থেকে সরাসরি অভিযোগ দাখিল করেছেন (+৩০)।`, `${me.name} submitted a complaint via Bondhu AI (+30 pts).`);
+    Store.addActivity(`${me.name} নাগরিক AI চ্যাট থেকে সরাসরি অভিযোগ দাখিল করেছেন (+৩০)।`, `${me.name} submitted a complaint via Nagorik AI (+30 pts).`);
     Store.awardPoints(30, 'complaints', 'm_comp');
     App.renderDashboardKPIs();
     Services.renderMyComplaintsList();
@@ -950,7 +1032,7 @@ const Chatbot = {
     const catEl = document.getElementById('compCategory');
     const areaEl = document.getElementById('compArea');
     const descEl = document.getElementById('compDesc');
-    if (distEl && d.district && Array.from(distEl.options).some(o => o.value === d.district)) distEl.value = d.district;
+    if (distEl && d.district) this.setDistrictSelect(distEl, d.district);
     if (catEl && d.category && Array.from(catEl.options).some(o => o.value === d.category)) catEl.value = d.category;
     if (areaEl && d.area) areaEl.value = d.area;
     if (descEl && d.description) descEl.value = d.description;
@@ -964,7 +1046,7 @@ const Chatbot = {
     }
     Services.analyzeComplaintEmergency();
     this.toggle();
-    App.toast(isBn ? '✨ বন্ধু AI অভিযোগ ফর্ম অটো-ফিল করে দিয়েছে!' : '✨ Bondhu AI auto-filled your complaint form!');
+    App.toast(isBn ? '✨ নাগরিক AI অভিযোগ ফর্ম অটো-ফিল করে দিয়েছে!' : '✨ Nagorik AI auto-filled your complaint form!');
   },
 
   appendUserMessage(text, photo) {
@@ -1010,7 +1092,7 @@ const Chatbot = {
       const div = document.createElement('div');
       div.id = id;
       div.className = 'flex justify-start';
-      div.innerHTML = `<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-2 text-xs text-slate-500 animate-pulse">⚡ বন্ধু AI লিখছে...</div>`;
+      div.innerHTML = `<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-2 text-xs text-slate-500 animate-pulse">⚡ নাগরিক AI লিখছে...</div>`;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
     }

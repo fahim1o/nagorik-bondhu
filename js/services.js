@@ -54,7 +54,7 @@ const Services = {
 
   // --- AUTO AI EMERGENCY SEVERITY DETECTOR ---
   analyzeComplaintEmergency() {
-    const desc = (document.getElementById('compDesc')?.value || '').toLowerCase();
+    const desc = (document.getElementById('compDesc')?.value || '').normalize('NFC').toLowerCase();
     const cat = document.getElementById('compCategory')?.value || 'road';
     const isBn = Store.state.lang === 'bn';
     const banner = document.getElementById('aiEmergencyBanner');
@@ -80,7 +80,7 @@ const Services = {
       'পানি নেই', 'no water', 'ড্রেন', 'drain', 'ড্রেন উপচে', 'overflow', 'পানি জমে', 'ভাঙ্গা', 'গর্ত', 'অবৈধ', 'illegal'
     ];
     const mediumWords = [
-      'ময়লা', 'বর্জ্য', 'garbage', 'waste', 'সড়কবাতি', 'streetlight', 'ফগিং', 'fogging', 'অতিরিক্ত দাম', 'overcharge',
+      'ময়লা', 'বর্জ্য', 'garbage', 'waste', 'সড়কবাতি', 'streetlight', 'মশা', 'mosha', 'mosquito', 'ফগিং', 'fogging', 'অতিরিক্ত দাম', 'overcharge',
       'ভেজাল', 'adulterated', 'দুর্গন্ধ', 'smell', 'ফুটপাত', 'footpath'
     ];
 
@@ -143,7 +143,14 @@ const Services = {
     this.pendingEmergency = result;
 
     result.source = 'Instant AI';
-    result.recommendedDept = cat === 'corruption' ? 'ACC / দুদক (106)' : cat === 'water' ? 'WASA / City Corporation' : 'City Corporation / LGED';
+    const selDist = document.getElementById('compDistrict')?.value || 'বাংলাদেশ';
+    result.recommendedDept = cat === 'corruption'
+      ? 'ACC / দুদক (106)'
+      : cat === 'consumer'
+        ? 'DNCRP / ভোক্তা অধিকার (16121)'
+        : cat === 'water'
+          ? `${selDist} — WASA / DPHE / Pourashava`
+          : `${selDist} — City Corporation / Pourashava / LGED`;
     result.immediateActionBn = score >= 75 ? 'অবিলম্বে নিরাপদ দূরত্ব বজায় রাখুন এবং প্রয়োজনে ৯৯৯-এ কল করুন।' : '';
     result.immediateActionEn = score >= 75 ? 'Stay at a safe distance and call 999 if immediate danger persists.' : '';
     this.pendingEmergency = result;
@@ -179,21 +186,52 @@ const Services = {
       : '<span class="px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold">⚡ Auto AI</span>';
 
     const actionTip = isBn ? info.immediateActionBn : info.immediateActionEn;
+    const tags = isBn ? (info.tagsBn || []) : (info.tagsEn || []);
+    const tagsHtml = tags.length
+      ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-white/75 dark:bg-slate-900/70 border border-current/15 text-[10.5px] font-bold"># ${esc(t)}</span>`).join('')}</div>`
+      : '';
+
+    let matchHtml = '';
+    if (info.photoMatch === 'match') {
+      matchHtml = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold">✅ ${isBn ? 'ছবি ও বিবরণ মিলেছে' : 'Photo Verified'}</span>`;
+    } else if (info.photoMatch === 'mismatch') {
+      matchHtml = `<span class="px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 text-[10px] font-bold">⚠️ ${isBn ? 'ছবি ও বিবরণে ভিন্নতা' : 'Photo-Text Mismatch'}</span>`;
+    }
+
+    const slaHtml = info.sla ? `<span class="px-2 py-0.5 rounded-full bg-white/80 dark:bg-slate-900/80 text-[10px] font-mono font-bold">⏱️ SLA: ${esc(info.sla)}</span>` : '';
+    const suggestedDesc = isBn ? (info.suggestedDescBn || '') : (info.suggestedDescEn || '');
+    const applyDescBtn = suggestedDesc
+      ? `<button type="button" onclick="Services.applyAiDescription()" class="mt-1 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/90 dark:bg-slate-900/90 hover:bg-white border border-current/20 text-[11px] font-bold shadow-xs transition">✨ ${isBn ? 'ছবি অনুযায়ী বিবরণ অটো-বসান' : 'Auto-fill Description from Photo'}</button>`
+      : '';
 
     banner.className = `p-3.5 rounded-xl border text-xs sm:text-sm space-y-2 transition ${cls}`;
     banner.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2 font-bold">
-        <span class="flex items-center gap-1.5">${icon} ${isBn ? labelBn : labelEn} ${sourceTag}</span>
+        <span class="flex flex-wrap items-center gap-1.5">${icon} ${isBn ? labelBn : labelEn} ${sourceTag} ${matchHtml} ${slaHtml}</span>
         <span class="font-mono px-2 py-0.5 rounded bg-white/80 dark:bg-slate-900/80 text-xs">${score}%</span>
       </div>
       <div class="w-full h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
         <div class="h-full ${barCls} transition-all duration-500" style="width:${score}%"></div>
       </div>
+      ${tagsHtml}
       <p class="text-xs opacity-95">${esc(isBn ? (info.reasonBn || info.reasonEn) : (info.reasonEn || info.reasonBn))}</p>
       ${info.recommendedDept ? `<p class="text-[11px] font-semibold">🏛️ ${isBn ? 'প্রস্তাবিত দপ্তর:' : 'Recommended Authority:'} ${esc(info.recommendedDept)}</p>` : ''}
       ${actionTip ? `<p class="text-[11px] font-semibold">🛡️ ${esc(actionTip)}</p>` : ''}
+      ${applyDescBtn}
     `;
     banner.classList.remove('hidden');
+  },
+
+  applyAiDescription() {
+    const info = this.pendingEmergency;
+    if (!info) return;
+    const isBn = Store.state.lang === 'bn';
+    const desc = isBn ? (info.suggestedDescBn || info.reasonBn) : (info.suggestedDescEn || info.reasonEn);
+    const el = document.getElementById('compDesc');
+    if (el && desc) {
+      el.value = desc;
+      App.toast(isBn ? '✨ ছবির বিবরণ অটো-বসানো হয়েছে!' : '✨ Photo description applied!');
+    }
   },
 
   async runGeminiAnalysis(silent = false) {
@@ -215,6 +253,8 @@ const Services = {
       btn.innerHTML = `<span>⏳</span><span>${isBn ? 'AI বিশ্লেষণ চলছে...' : 'Analyzing...'}</span>`;
     }
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
     try {
       const resp = await fetch('/api/analyze', {
         method: 'POST',
@@ -225,8 +265,10 @@ const Services = {
           district,
           area,
           imageBase64: this.pendingComplaintPhoto || ''
-        })
+        }),
+        signal: controller.signal
       });
+      clearTimeout(timer);
 
       let fallbackReason = '';
       if (resp.ok) {
@@ -258,6 +300,7 @@ const Services = {
       }
       return localRes;
     } catch (_) {
+      clearTimeout(timer);
       return this.analyzeComplaintEmergency();
     } finally {
       if (btn) {
@@ -371,7 +414,7 @@ const Services = {
         return `
           <div class="space-y-1 text-sm">
             <div class="flex justify-between font-semibold">
-              <span>#${idx + 1} ${esc(d)}</span>
+              <span>#${idx + 1} ${esc(window.tDyn ? tDyn(d) : d)}</span>
               <span class="font-mono text-civic-primary dark:text-emerald-400">${pts} pts</span>
             </div>
             <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
@@ -387,7 +430,7 @@ const Services = {
       feedBox.innerHTML = Store.state.activities.slice(0, 6).map(a => `
         <div class="flex items-start justify-between gap-3 py-2.5 border-b border-slate-100 dark:border-slate-800 last:border-0 text-sm">
           <p class="text-slate-700 dark:text-slate-300">${esc(isBn ? a.bn : a.en)}</p>
-          <span class="text-xs text-slate-400 shrink-0">${esc(a.time || '')}</span>
+          <span class="text-xs text-slate-400 shrink-0">${esc(window.tDyn ? tDyn(a.time || '') : (a.time || ''))}</span>
         </div>`).join('');
     }
 
@@ -404,8 +447,8 @@ const Services = {
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 flex items-center justify-center font-bold text-sm shrink-0">${medal}</div>
               <div class="min-w-0">
-                <p class="font-bold text-sm truncate">${esc(u.name)}</p>
-                <p class="text-xs text-slate-500">${esc(u.district || 'ঢাকা')} · ${esc(tier.name)} · 👏 ${u.kudos || 0}</p>
+                <p class="font-bold text-sm truncate">${esc(window.tDyn ? tDyn(u.name) : u.name)}</p>
+                <p class="text-xs text-slate-500">${esc(window.tDyn ? tDyn(u.district || 'ঢাকা') : (u.district || 'ঢাকা'))} · ${esc(tier.name)} · 👏 ${u.kudos || 0}</p>
               </div>
             </div>
             <div class="flex items-center gap-3">
@@ -711,8 +754,8 @@ const Services = {
           <strong class="text-slate-900 dark:text-slate-100">${esc(isBn ? s.wardBn : s.wardEn)}</strong>
           <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 text-xs font-mono font-bold">${esc(s.area)}</span>
         </div>
-        <p class="text-xs text-slate-600 dark:text-slate-400">🦟 ${isBn ? 'ফগিং' : 'Fogging'}: <strong>${esc(s.fogging)}</strong></p>
-        <p class="text-xs text-slate-600 dark:text-slate-400">🚛 ${isBn ? 'বর্জ্য (STS)' : 'Waste (STS)'}: <strong>${esc(s.stsStatus)}</strong></p>
+        <p class="text-xs text-slate-600 dark:text-slate-400">🦟 ${isBn ? 'ফগিং' : 'Fogging'}: <strong>${esc(window.tDyn ? tDyn(s.fogging) : s.fogging)}</strong></p>
+        <p class="text-xs text-slate-600 dark:text-slate-400">🚛 ${isBn ? 'বর্জ্য (STS)' : 'Waste (STS)'}: <strong>${esc(window.tDyn ? tDyn(s.stsStatus) : s.stsStatus)}</strong></p>
       </div>`).join('');
   },
 
@@ -852,8 +895,8 @@ const Services = {
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="font-mono text-xs font-bold text-civic-primary dark:text-emerald-400">${esc(t.id)} · ${esc(t.area)} · SLA ${esc(t.sla)}</span>
-            <h4 class="font-bold text-sm sm:text-base">${esc(t.type)}</h4>
-            <p class="text-xs text-slate-500">📍 ${esc(t.location)} · ${esc(t.date || '')}</p>
+            <h4 class="font-bold text-sm sm:text-base">${esc(window.tDyn ? tDyn(t.type) : t.type)}</h4>
+            <p class="text-xs text-slate-500">📍 ${esc(window.tDyn ? tDyn(t.location) : t.location)} · ${esc(t.date || '')}</p>
           </div>
           <span class="px-2.5 py-1 rounded-full text-xs font-bold ${t.step >= 4 ? 'bg-emerald-100 text-civic-primary' : 'bg-amber-100 text-amber-800'}">${esc(steps[(t.step || 1) - 1])}</span>
         </div>
@@ -864,7 +907,7 @@ const Services = {
               <span class="block text-[11px] mt-1 font-semibold ${i + 1 <= (t.step || 1) ? 'text-civic-primary dark:text-emerald-400' : 'text-slate-400'}">${st}</span>
             </div>`).join('')}
         </div>
-        ${t.adminRemark ? `<div class="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900 text-xs"><strong>${isBn ? 'প্রশাসনের মন্তব্য:' : 'Official Remark:'}</strong> ${esc(t.adminRemark)}</div>` : ''}
+        ${t.adminRemark ? `<div class="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900 text-xs"><strong>${isBn ? 'প্রশাসনের মন্তব্য:' : 'Official Remark:'}</strong> ${esc(window.tDyn ? tDyn(t.adminRemark) : t.adminRemark)}</div>` : ''}
       </div>`).join('');
   },
 
@@ -1170,7 +1213,7 @@ const Services = {
       this.mapMarkers.forEach(m => this.mapInstance.removeLayer(m));
       this.mapMarkers = list.map(h =>
         L.marker([Number(h.lat), Number(h.lng)]).addTo(this.mapInstance)
-          .bindPopup(`<strong>${esc(h.title)}</strong><br>${esc(h.category)} (${esc(h.status)}) · ▲ ${Number(h.upvotes || 0)}`)
+          .bindPopup(`<strong>${esc(window.tDyn ? tDyn(h.title) : h.title)}</strong><br>${esc(h.category)} (${esc(h.status)}) · ▲ ${Number(h.upvotes || 0)}`)
       );
     }
 
@@ -1181,7 +1224,7 @@ const Services = {
       return `
         <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <p class="font-bold text-sm truncate">${esc(h.title)}</p>
+            <p class="font-bold text-sm truncate">${esc(window.tDyn ? tDyn(h.title) : h.title)}</p>
             <p class="text-xs text-slate-500">${esc(h.category)} · <span class="font-semibold">${esc(h.status)}</span></p>
           </div>
           <button ${voted ? 'disabled' : ''} onclick="Services.upvoteHazard('${esc(h.id)}')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition shrink-0 ${voted ? 'border-slate-200 dark:border-slate-800 text-slate-400' : 'border-civic-primary/40 text-civic-primary hover:bg-emerald-50 dark:hover:bg-emerald-950/40'}">▲ ${h.upvotes || 0}</button>
@@ -1252,10 +1295,10 @@ const Services = {
           <div class="w-11 h-11 rounded-xl bg-red-100 dark:bg-red-950/60 text-civic-crimson dark:text-red-300 font-mono font-extrabold flex items-center justify-center shrink-0">${esc(x.group)}</div>
           <div>
             <div class="flex items-center gap-1.5">
-              <p class="font-bold text-sm">${esc(x.name)}</p>
+              <p class="font-bold text-sm">${esc(window.tDyn ? tDyn(x.name) : x.name)}</p>
               ${x.verified ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 text-[10px] font-bold">✓ ${isBn ? 'ভেরিফায়েড' : 'Verified'}</span>` : ''}
             </div>
-            <p class="text-xs text-slate-500">📍 ${esc(x.district)} · ${esc(x.phone)}</p>
+            <p class="text-xs text-slate-500">📍 ${esc(window.tDyn ? tDyn(x.district) : x.district)} · ${esc(x.phone)}</p>
           </div>
         </div>
         <a href="${Validator.safeUrl('tel:' + x.phone)}" class="px-3.5 py-2 rounded-xl bg-civic-primary text-white text-xs font-bold hover:bg-civic-dark shrink-0">📞 ${isBn ? 'কল' : 'Call'}</a>
@@ -1267,7 +1310,7 @@ const Services = {
       hBody.innerHTML = NBData.HOSPITAL_FEES.map(row => `
         <tr>
           <td class="p-3 font-semibold">${esc(row.test)}</td>
-          <td class="p-3 font-mono font-bold text-civic-primary dark:text-emerald-400">${esc(row.fee)}</td>
+          <td class="p-3 font-mono font-bold text-civic-primary dark:text-emerald-400">${esc(window.tDyn ? tDyn(row.fee) : row.fee)}</td>
           <td class="p-3 text-slate-600 dark:text-slate-400">${esc(row.hospitals)}</td>
         </tr>`).join('');
     }
@@ -1308,10 +1351,10 @@ const Services = {
       <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-3 text-sm">
         <div class="flex items-start justify-between gap-2">
           <h3 class="font-bold text-base">${esc(isBn ? it.titleBn : it.titleEn)}</h3>
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 font-mono font-bold text-xs shrink-0">${esc(it.fee)}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 font-mono font-bold text-xs shrink-0">${esc(window.tDyn ? tDyn(it.fee) : it.fee)}</span>
         </div>
         <div class="space-y-2 pt-1">
-          ${it.docs.map(d => `<label class="flex items-center gap-2.5 cursor-pointer text-slate-600 dark:text-slate-300"><input type="checkbox" class="accent-[#047857] w-4 h-4 rounded" /><span>${esc(d)}</span></label>`).join('')}
+          ${it.docs.map(d => `<label class="flex items-center gap-2.5 cursor-pointer text-slate-600 dark:text-slate-300"><input type="checkbox" class="accent-[#047857] w-4 h-4 rounded" /><span>${esc(window.tDyn ? tDyn(d) : d)}</span></label>`).join('')}
         </div>
         <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
           <a href="${Validator.safeUrl(it.portal)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-civic-primary dark:text-emerald-400 hover:underline">${isBn ? 'অফিসিয়াল পোর্টাল ভিজিট করুন ↗' : 'Visit Official Portal ↗'}</a>
