@@ -218,28 +218,124 @@ const App = {
   setAuthMode(mode) {
     this.authMode = mode;
     const isSignup = mode === 'signup';
+    const isForgot = mode === 'forgot';
     const isBn = Store.state.lang === 'bn';
     document.getElementById('authSignupFields')?.classList.toggle('hidden', !isSignup);
+    document.getElementById('authForgotNote')?.classList.toggle('hidden', !isForgot);
+    document.getElementById('authForgotWrap')?.classList.toggle('hidden', isSignup || isForgot);
+    const pwdInput = document.getElementById('authPassword');
+    if (pwdInput) {
+      pwdInput.classList.toggle('hidden', isForgot);
+      pwdInput.required = !isForgot;
+      if (isForgot) pwdInput.value = '';
+    }
+    const idInput = document.getElementById('authIdentifier');
+    if (idInput) {
+      idInput.placeholder = isForgot
+        ? (isBn ? 'আপনার নিবন্ধিত ইমেইল ঠিকানা' : 'Your registered email address')
+        : (isBn ? 'মোবাইল নম্বর (01XXXXXXXXX) অথবা ইমেইল' : 'Mobile number (01XXXXXXXXX) or email');
+    }
+    const forgotNote = document.getElementById('authForgotNote');
+    if (forgotNote) {
+      forgotNote.textContent = isBn
+        ? 'আপনার নিবন্ধিত ইমেইল দিন। আমরা পাসওয়ার্ড রিসেট লিংক পাঠিয়ে দেব।'
+        : 'Enter your registered email address and we will send a password reset link.';
+    }
+    const forgotBtn = document.getElementById('authForgotBtn');
+    if (forgotBtn) {
+      forgotBtn.textContent = isBn ? 'পাসওয়ার্ড ভুলে গেছেন?' : 'Forgot password?';
+    }
     const title = document.getElementById('authModalTitle');
     const submitBtn = document.getElementById('authSubmitBtn');
     const toggleBtn = document.getElementById('authModeToggleBtn');
-    if (title) title.textContent = isSignup ? (isBn ? 'নতুন নাগরিক অ্যাকাউন্ট' : 'Create Citizen Account') : (isBn ? 'নাগরিক লগইন' : 'Citizen Sign In');
-    if (submitBtn) submitBtn.textContent = isSignup ? (isBn ? 'নিবন্ধন করুন' : 'Create Account') : (isBn ? 'লগইন করুন' : 'Sign In');
-    if (toggleBtn) toggleBtn.textContent = isSignup
-      ? (isBn ? 'ইতিমধ্যে অ্যাকাউন্ট আছে? লগইন করুন' : 'Already have an account? Sign In')
-      : (isBn ? 'নতুন ব্যবহারকারী? অ্যাকাউন্ট তৈরি করুন' : 'New here? Create a citizen account');
-    Validator.clear(['errAuthGlobal']);
+    if (title) {
+      title.textContent = isForgot
+        ? (isBn ? 'পাসওয়ার্ড রিসেট করুন' : 'Reset Password')
+        : isSignup
+          ? (isBn ? 'নতুন নাগরিক অ্যাকাউন্ট' : 'Create Citizen Account')
+          : (isBn ? 'নাগরিক লগইন' : 'Citizen Sign In');
+    }
+    if (submitBtn) {
+      submitBtn.textContent = isForgot
+        ? (isBn ? 'রিসেট লিংক পাঠান' : 'Send Reset Link')
+        : isSignup
+          ? (isBn ? 'নিবন্ধন করুন' : 'Create Account')
+          : (isBn ? 'লগইন করুন' : 'Sign In');
+    }
+    if (toggleBtn) {
+      toggleBtn.textContent = isForgot
+        ? (isBn ? 'লগইনে ফিরে যান' : 'Back to Sign In')
+        : isSignup
+          ? (isBn ? 'ইতিমধ্যে অ্যাকাউন্ট আছে? লগইন করুন' : 'Already have an account? Sign In')
+          : (isBn ? 'নতুন ব্যবহারকারী? অ্যাকাউন্ট তৈরি করুন' : 'New here? Create a citizen account');
+    }
+    Validator.clear(['errAuthGlobal', 'authSuccessMsg']);
   },
 
   toggleAuthMode() {
+    if (this.authMode === 'forgot') {
+      this.setAuthMode('login');
+      return;
+    }
     this.setAuthMode(this.authMode === 'login' ? 'signup' : 'login');
   },
 
   async submitAuthForm(e) {
     e.preventDefault();
-    Validator.clear(['errAuthGlobal']);
+    Validator.clear(['errAuthGlobal', 'authSuccessMsg']);
     const isBn = Store.state.lang === 'bn';
     const identifier = document.getElementById('authIdentifier').value.trim();
+
+    if (this.authMode === 'forgot') {
+      if (Validator.isValidBdPhone(identifier)) {
+        return Validator.showError(
+          'errAuthGlobal',
+          isBn
+            ? 'মোবাইল নম্বর দিয়ে তৈরি অ্যাকাউন্টের পাসওয়ার্ড ইমেইলে রিসেট করা যায় না। আপনার নিবন্ধিত ইমেইল দিন অথবা অ্যাডমিনের সহায়তা নিন।'
+            : 'Accounts created with a mobile number cannot receive email reset links. Please enter a registered email or contact support.'
+        );
+      }
+      if (!Validator.isValidEmail(identifier)) {
+        return Validator.showError('errAuthGlobal', isBn ? 'সঠিক ইমেইল ঠিকানা দিন।' : 'Please enter a valid email address.');
+      }
+
+      const btn = document.getElementById('authSubmitBtn');
+      const prevTxt = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = isBn ? 'পাঠানো হচ্ছে...' : 'Sending...';
+
+      try {
+        if (window.IS_FIREBASE_CONFIGURED && window.fbAuth) {
+          await window.fbAuth.sendPasswordResetEmail(identifier);
+          const okMsg = isBn
+            ? `পাসওয়ার্ড রিসেট লিংক (${identifier}) ইমেইলে পাঠানো হয়েছে। অনুগ্রহ করে ইনবক্স বা স্প্যাম ফোল্ডার চেক করুন।`
+            : `Password reset link sent to ${identifier}. Please check your inbox or spam folder.`;
+          Validator.showError('authSuccessMsg', okMsg);
+          this.toast(isBn ? 'পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে!' : 'Password reset link sent!');
+        } else {
+          const demoMsg = isBn
+            ? `ডেমো মোড: ${identifier} ইমেইলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।`
+            : `Demo mode: Password reset link sent to ${identifier}.`;
+          Validator.showError('authSuccessMsg', demoMsg);
+          this.toast(demoMsg);
+        }
+      } catch (err) {
+        let msg = err.message || (isBn ? 'রিসেট লিংক পাঠানো যায়নি।' : 'Failed to send reset link.');
+        if (err.code === 'auth/user-not-found') {
+          msg = isBn ? 'এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি।' : 'No account found with this email address.';
+        } else if (err.code === 'auth/invalid-email') {
+          msg = isBn ? 'সঠিক ইমেইল ঠিকানা দিন।' : 'Please enter a valid email address.';
+        } else if (err.code === 'auth/too-many-requests') {
+          msg = isBn ? 'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।' : 'Too many attempts. Please try again later.';
+        }
+        Validator.showError('errAuthGlobal', msg);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevTxt;
+      }
+      return;
+    }
+
     const password = document.getElementById('authPassword').value;
 
     let email = identifier;

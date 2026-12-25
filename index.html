@@ -1097,9 +1097,14 @@
             <option>ঢাকা</option><option>চট্টগ্রাম</option><option>সিলেট</option><option>রাজশাহী</option><option>খুলনা</option><option>বরিশাল</option><option>রংপুর</option><option>ময়মনসিংহ</option>
           </select>
         </div>
+        <p id="authForgotNote" class="hidden text-xs text-slate-600 dark:text-slate-400">আপনার নিবন্ধিত ইমেইল দিন। আমরা পাসওয়ার্ড রিসেট লিংক পাঠিয়ে দেব।</p>
         <input id="authIdentifier" type="text" required placeholder="মোবাইল নম্বর (01XXXXXXXXX) অথবা ইমেইল" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
         <input id="authPassword" type="password" required minlength="6" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+        <div id="authForgotWrap" class="flex justify-end">
+          <button id="authForgotBtn" type="button" onclick="App.setAuthMode('forgot')" class="text-xs font-semibold text-civic-primary dark:text-emerald-400 hover:underline">পাসওয়ার্ড ভুলে গেছেন?</button>
+        </div>
         <p id="errAuthGlobal" class="hidden text-xs text-civic-crimson font-semibold"></p>
+        <p id="authSuccessMsg" class="hidden text-xs text-civic-primary dark:text-emerald-400 font-semibold"></p>
         <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-sm font-bold shadow-sm transition">লগইন করুন</button>
       </form>
       <div class="text-center pt-1">
