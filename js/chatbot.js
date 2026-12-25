@@ -9,6 +9,9 @@
 const Chatbot = {
   isOpen: false,
   isListening: false,
+  isSending: false,
+  _lastSentKey: '',
+  _lastSentAt: 0,
   recognition: null,
   mediaRecorder: null,
   mediaStream: null,
@@ -262,7 +265,7 @@ const Chatbot = {
         await new Promise((resolve, reject) => {
           const audio = new Audio(url);
           this._activeAudio = audio;
-          audio.playbackRate = 1.02;
+          audio.playbackRate = 1.22;
           audio.onended = () => resolve();
           audio.onerror = () => reject(new Error('Audio playback failed'));
           audio.play().catch(reject);
@@ -279,7 +282,7 @@ const Chatbot = {
     if (!this._ttsQueueCancelled && 'speechSynthesis' in window) {
       const utter = new SpeechSynthesisUtterance(clean);
       utter.lang = isBangla ? 'bn-BD' : 'en-US';
-      utter.rate = 0.95;
+      utter.rate = 1.15;
       utter.onend = () => { this._isSpeaking = false; };
       utter.onerror = () => { this._isSpeaking = false; };
       window.speechSynthesis.cancel();
@@ -443,6 +446,7 @@ const Chatbot = {
     }
 
     if (this.gotSpeechResult) {
+      this.gotSpeechResult = false;
       const inp = document.getElementById('bondhuInput');
       if (inp && inp.value.trim()) this.handleSend(new Event('submit'));
     }
@@ -786,70 +790,88 @@ const Chatbot = {
   },
   async handleSend(e) {
     if (e && e.preventDefault) e.preventDefault();
+    if (this.isSending) return;
+
     const inp = document.getElementById('bondhuInput');
+    const sendBtn = document.getElementById('bondhuSendBtn');
     const text = (inp?.value || '').trim();
     const photo = this.pendingPhoto;
     if (!text && !photo) return;
 
-    this.appendUserMessage(text, photo);
-    if (text) this.history.push({ role: 'user', text });
-    if (inp) inp.value = '';
-    this.clearPhoto();
+    const sendKey = `${text}|${photo ? photo.length : 0}`;
+    if (sendKey === this._lastSentKey && Date.now() - this._lastSentAt < 2000) return;
 
-    if (text) {
-      const trackReply = await this.checkTrackingId(text);
-      if (trackReply) {
-        this.history.push({ role: 'bot', text: trackReply });
-        return this.appendBotMessage(trackReply);
-      }
-    }
-
-    const instant = this.checkInstantResponse(text, Boolean(photo));
-    if (instant) {
-      this.history.push({ role: 'bot', text: instant.reply });
-      return this.renderBotRichResponse(instant, photo);
-    }
-
-    const typingId = this.appendTyping();
-    const lang = Store.state?.lang || 'bn';
-
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
+    this.isSending = true;
+    this._lastSentKey = sendKey;
+    this._lastSentAt = Date.now();
+    if (sendBtn) sendBtn.disabled = true;
 
     try {
-      const resp = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          mode: 'citizen',
-          message: text,
-          lang,
-          imageBase64: photo || '',
-          history: this.history.slice(-8)
-        }),
-        signal: controller.signal
-      });
-      clearTimeout(timer);
-      document.getElementById(typingId)?.remove();
+      this.appendUserMessage(text, photo);
+      if (text) this.history.push({ role: 'user', text });
+      if (inp) inp.value = '';
+      this.clearPhoto();
 
-      if (resp.ok) {
-        const data = await resp.json();
-        if (data && !data.fallback && data.reply) {
-          this.history.push({ role: 'bot', text: data.reply });
-          this.renderBotRichResponse(data, photo);
+      if (text) {
+        const trackReply = await this.checkTrackingId(text);
+        if (trackReply) {
+          this.history.push({ role: 'bot', text: trackReply });
+          this.appendBotMessage(trackReply);
           return;
         }
-        if (data?.reason) console.warn('Nagorik AI fallback:', data.reason);
       }
-      const fb = this.localSmartFallback(text, Boolean(photo));
-      this.history.push({ role: 'bot', text: fb.reply });
-      this.renderBotRichResponse(fb, photo);
-    } catch (_) {
-      clearTimeout(timer);
-      document.getElementById(typingId)?.remove();
-      const fb = this.localSmartFallback(text, Boolean(photo));
-      this.history.push({ role: 'bot', text: fb.reply });
-      this.renderBotRichResponse(fb, photo);
+
+      const instant = this.checkInstantResponse(text, Boolean(photo));
+      if (instant) {
+        this.history.push({ role: 'bot', text: instant.reply });
+        this.renderBotRichResponse(instant, photo);
+        return;
+      }
+
+      const typingId = this.appendTyping();
+      const lang = Store.state?.lang || 'bn';
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+
+      try {
+        const resp = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode: 'citizen',
+            message: text,
+            lang,
+            imageBase64: photo || '',
+            history: this.history.slice(-8)
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        document.getElementById(typingId)?.remove();
+
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && !data.fallback && data.reply) {
+            this.history.push({ role: 'bot', text: data.reply });
+            this.renderBotRichResponse(data, photo);
+            return;
+          }
+          if (data?.reason) console.warn('Nagorik AI fallback:', data.reason);
+        }
+        const fb = this.localSmartFallback(text, Boolean(photo));
+        this.history.push({ role: 'bot', text: fb.reply });
+        this.renderBotRichResponse(fb, photo);
+      } catch (_) {
+        clearTimeout(timer);
+        document.getElementById(typingId)?.remove();
+        const fb = this.localSmartFallback(text, Boolean(photo));
+        this.history.push({ role: 'bot', text: fb.reply });
+        this.renderBotRichResponse(fb, photo);
+      }
+    } finally {
+      this.isSending = false;
+      if (sendBtn) sendBtn.disabled = false;
     }
   },
 

@@ -347,3 +347,79 @@ window.applyDeepLanguageSwitch = function(lang) {
     }
   });
 };
+
+
+// --- Complete 64 Districts + Dynamic Seed Data Translations (A-to-Z Bilingual) ---
+const EXTRA_BN_TO_EN = {
+  "নোয়াখালী": "Noakhali", "কুমিল্লা": "Cumilla", "গাজীপুর": "Gazipur", "নারায়ণগঞ্জ": "Narayanganj",
+  "কক্সবাজার": "Cox's Bazar", "বগুড়া": "Bogura", "যশোর": "Jashore", "টাঙ্গাইল": "Tangail",
+  "ফরিদপুর": "Faridpur", "দিনাজপুর": "Dinajpur", "পাবনা": "Pabna", "নরসিংদী": "Narsingdi",
+  "কিশোরগঞ্জ": "Kishoreganj", "মানিকগঞ্জ": "Manikganj", "মুন্সীগঞ্জ": "Munshiganj", "গোপালগঞ্জ": "Gopalganj",
+  "মাদারীপুর": "Madaripur", "রাজবাড়ী": "Rajbari", "শরীয়তপুর": "Shariatpur", "ব্রাহ্মণবাড়িয়া": "Brahmanbaria",
+  "চাঁদপুর": "Chandpur", "ফেনী": "Feni", "লক্ষ্মীপুর": "Lakshmipur", "বান্দরবান": "Bandarban",
+  "খাগড়াছড়ি": "Khagrachhari", "রাঙ্গামাটি": "Rangamati", "সিরাজগঞ্জ": "Sirajganj", "নাটোর": "Natore",
+  "নওগাঁ": "Naogaon", "চাঁপাইনবাবগঞ্জ": "Chapainawabganj", "জয়পুরহাট": "Joypurhat", "সাতক্ষীরা": "Satkhira",
+  "বাগেরহাট": "Bagerhat", "কুষ্টিয়া": "Kushtia", "চুয়াডাঙ্গা": "Chuadanga", "ঝিনাইদহ": "Jhenaidah",
+  "মাগুরা": "Magura", "মেহেরপুর": "Meherpur", "নড়াইল": "Narail", "মৌলভীবাজার": "Moulvibazar",
+  "হবিগঞ্জ": "Habiganj", "সুনামগঞ্জ": "Sunamganj", "ভোলা": "Bhola", "পটুয়াখালী": "Patuakhali",
+  "পিরোজপুর": "Pirojpur", "বরগুনা": "Barguna", "ঝালকাঠি": "Jhalokati", "গাইবান্ধা": "Gaibandha",
+  "কুড়িগ্রাম": "Kurigram", "লালমনিরহাট": "Lalmonirhat", "নীলফামারী": "Nilphamari", "পঞ্চগড়": "Panchagarh",
+  "ঠাকুরগাঁও": "Thakurgaon", "জামালপুর": "Jamalpur", "নেত্রকোণা": "Netrokona", "শেরপুর": "Sherpur",
+  "ঢাকা (সাভার/আশুলিয়া)": "Dhaka (Savar/Ashulia)",
+  // Pinned map hazards
+  "মিরপুর ১০ ভাঙা সড়ক ও ম্যানহোল খোলা": "Mirpur 10 Broken Road & Open Manhole",
+  "ধানমন্ডি ২৭ জলাবদ্ধতা": "Dhanmondi 27 Waterlogging",
+  "উত্তরা সেক্টর ৭ নষ্ট সড়কবাতি": "Uttara Sector 7 Broken Streetlight",
+  // Demo users / donors
+  "রাফি আহমেদ": "Rafi Ahmed",
+  "নুসরাত জাহান": "Nusrat Jahan",
+  "কামরুল ইসলাম": "Kamrul Islam",
+  "সাদিয়া আফরিন মিম": "Sadia Afrin Mim",
+  // Sanitation & tickets
+  "সকাল ৭:০০ ও বিকাল ৪:৩০": "7:00 AM & 4:30 PM",
+  "বিকাল ৪:০০ – ৬:০০": "4:00 PM – 6:00 PM",
+  "বিকাল ৪:৩০ – ৬:৩০": "4:30 PM – 6:30 PM",
+  "নিয়মিত (সকাল ৮টা)": "Regular (8:00 AM)",
+  "নিয়মিত (সকাল ৭:৩০)": "Regular (7:30 AM)",
+  "সন্ধ্যা ৬:০০ (ভ্যান সার্ভিস)": "6:00 PM (Van Service)",
+  "নষ্ট সড়কবাতি (LED Streetlight)": "Broken Streetlight (LED)",
+  "বন্ধ ড্রেন ও জলাবদ্ধতা (Blocked Drain)": "Blocked Drain & Waterlogging",
+  "ওয়ার্ড ১৪, রোড ৫, মিরপুর": "Ward 14, Road 5, Mirpur",
+  "ওয়ার্ড ১৯, ধানমন্ডি": "Ward 19, Dhanmondi",
+  "জোন-৪ ইলেকট্রিক্যাল টিমকে দায়িত্ব দেওয়া হয়েছে।": "Assigned to Zone-4 Electrical Team.",
+  "পরিচ্ছন্নতা টিম কাজ শুরু করেছে।": "Sanitation team has started work.",
+  "মিরপুর ১০": "Mirpur 10",
+  "ধানমন্ডি ৯/এ": "Dhanmondi 9/A",
+  "আগ্রাবাদ": "Agrabad",
+  // Govt fees docs
+  "NID / জন্ম নিবন্ধন সনদ": "NID / Birth Registration Certificate",
+  "অনলাইন আবেদনের সামারি কপি": "Online Application Summary Copy",
+  "ব্যাংক / এ-চালান পেমেন্ট স্লিপ": "Bank / e-Challan Payment Slip",
+  "NID কপি": "NID Copy",
+  "রেজিস্টার্ড ডাক্তারের মেডিকেল সার্টিফিকেট": "Registered Doctor's Medical Certificate",
+  "লার্নার লাইসেন্স ও ইউটিলিটি বিল": "Learner License & Utility Bill",
+  "EPI টিকা কার্ড / হাসপাতালের ছাড়পত্র": "EPI Vaccination Card / Hospital Discharge",
+  "পিতা-মাতার NID কপি": "Parents' NID Copies",
+  "হোল্ডিং ট্যাক্স পরিশোধের রসিদ": "Holding Tax Payment Receipt",
+  "রেজিস্টার্ড দলিলের কপি": "Registered Deed Copy",
+  "খতিয়ান (CS/SA/RS/BS)": "Khatian (CS/SA/RS/BS)",
+  "NID ও পাসপোর্ট সাইজ ছবি": "NID & Passport-Size Photo",
+  "দোকান ভাড়া চুক্তিপত্র / হোল্ডিং ট্যাক্স": "Shop Rent Agreement / Holding Tax",
+  "পাসপোর্ট সাইজ ছবি": "Passport-Size Photo",
+  "৳৪,০২৫": "BDT 4,025",
+  "৳২,৫৪২ (অপেশাদার)": "BDT 2,542 (Non-Professional)",
+  "৳৫০ – ৳১০০": "BDT 50 – 100",
+  "৳১,১৭০ (মোট সরকারি ফি)": "BDT 1,170 (Total Official Fee)",
+  "৳১,৫০০ – ৳৫,০০০+": "BDT 1,500 – 5,000+",
+  "৳১৫০": "BDT 150", "৳২০০": "BDT 200", "৳৮০": "BDT 80", "৳২২০": "BDT 220", "৳৫০": "BDT 50",
+  "৫ মি. আগে": "5m ago", "১৮ মি. আগে": "18m ago", "এইমাত্র": "Just now"
+};
+Object.assign(FULL_BN_TO_EN, EXTRA_BN_TO_EN);
+
+window.tDyn = function(str) {
+  const s = String(str ?? '');
+  if ((typeof Store !== 'undefined' && Store.state?.lang) !== 'en') return s;
+  const trimmed = s.trim();
+  if (FULL_BN_TO_EN[trimmed]) return FULL_BN_TO_EN[trimmed];
+  return s;
+};
