@@ -380,22 +380,39 @@ const Chatbot = {
         const rec = new SpeechRec();
         rec.lang = isBn ? 'bn-BD' : 'en-US';
         rec.interimResults = true;
-        rec.continuous = false;
+        rec.continuous = true;
+        rec.maxAlternatives = 3;
         const inp = document.getElementById('bondhuInput');
+        const statusEl = document.getElementById('bondhuVoiceStatus');
         const baseVal = inp ? inp.value.trim() : '';
+        let finalText = '';
+        let silenceTimer = null;
 
         rec.onresult = (event) => {
-          let combined = '';
-          for (let i = 0; i < event.results.length; i++) {
-            combined += event.results[i][0].transcript;
+          let interimText = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const res = event.results[i];
+            const txt = (res[0] && res[0].transcript) ? res[0].transcript.trim() : '';
+            if (!txt) continue;
+            if (res.isFinal) finalText += (finalText ? ' ' : '') + txt;
+            else interimText += (interimText ? ' ' : '') + txt;
           }
-          if (combined.trim()) {
+          const combined = (finalText + ' ' + interimText).trim();
+          if (combined) {
             this.gotSpeechResult = true;
-            if (inp) inp.value = baseVal ? `${baseVal} ${combined.trim()}` : combined.trim();
+            if (inp) inp.value = baseVal ? `${baseVal} ${combined}` : combined;
+            if (statusEl) statusEl.textContent = `🎤 "${combined}"`;
+            if (silenceTimer) clearTimeout(silenceTimer);
+            silenceTimer = setTimeout(() => {
+              if (this.isListening && this.gotSpeechResult) this.stopVoice();
+            }, 1400);
           }
         };
-        rec.onerror = () => {};
+        rec.onerror = () => {
+          if (silenceTimer) clearTimeout(silenceTimer);
+        };
         rec.onend = () => {
+          if (silenceTimer) clearTimeout(silenceTimer);
           if (this.isListening && this.gotSpeechResult) this.stopVoice();
         };
         this.recognition = rec;
@@ -605,8 +622,8 @@ const Chatbot = {
     if (!hasPhoto && /(ki koro|kemon acho|kmn acho|কেমন আছ|কি কর|কী কর)/.test(q)) {
       return { reply: isBn ? 'আমি ভালো আছি, আর আপনার সাহায্য করার জন্যই এখানে আছি! 😊 আপনার এলাকার কোনো সমস্যা বা সরকারি সেবা নিয়ে কিছু জানতে চান?' : 'Doing great and ready to help! 😊 What can I assist you with today?' };
     }
-    if (!hasPhoto && /(problem ache|somossa|সমস্যা আছে|অভিযোগ আছে|help me)/.test(q) && q.length < 35) {
-      return { reply: isBn ? 'অবশ্যই, বলুন কী সমস্যা হয়েছে? কোন এলাকায় এবং কী ধরনের সমস্যা—বিস্তারিত লিখুন বা 📷 ছবি দিন, আমি সাথে সাথে ব্যবস্থা নিতে সাহায্য করছি।' : 'Of course! Tell me what happened, which area it is in, or attach a 📷 photo and I will help you right away.' };
+    if (!hasPhoto && /(problem ache|somossa|সমস্যা আছে|অভিযোগ আছে|অভিযোগ জানাবো|অভিযোগ করবো|ovijog|help me)/.test(q) && q.length < 45) {
+      return { reply: isBn ? 'অবশ্যই! কোন এলাকায় (যেমন: মিরপুর ১০, উত্তরা) এবং কী সমস্যা—রাস্তা, ড্রেন, ময়লা নাকি ঘুষ? সংক্ষেপে বলুন বা 📷 ছবি দিন, আমি ফর্ম রেডি করে দিচ্ছি।' : 'Sure! Which area (e.g. Mirpur 10, Uttara) and what issue—road, drain, waste, or bribery? Tell me briefly or attach a 📷 photo.' };
     }
     if (!hasPhoto && /(thanks|thank you|ধন্যবাদ|tnx|thnx)/.test(q)) {
       return { reply: isBn ? 'আপনাকেও ধন্যবাদ! যেকোনো প্রয়োজনে আবার নক করবেন। 😊' : 'You are welcome! Feel free to reach out anytime. 😊' };
