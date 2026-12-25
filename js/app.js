@@ -424,6 +424,7 @@ const App = {
     Services.calcBrtaFare();
     this.updateHeaderUserUI();
     this.renderProfile();
+    if (typeof Chatbot !== 'undefined') Chatbot.syncLanguageUI();
   },
 
   applyLanguage() {
@@ -440,6 +441,7 @@ const App = {
     });
     const langBtn = document.getElementById('langToggleBtn');
     if (langBtn) langBtn.textContent = lang === 'bn' ? 'EN' : 'বাংলা';
+    if (typeof window.applyDeepLanguageSwitch === 'function') window.applyDeepLanguageSwitch(lang);
   },
 
   toggleTheme() {

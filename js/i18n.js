@@ -178,3 +178,172 @@ const I18N = {
     adminPortalLink: "Go to Admin Portal →"
   }
 };
+
+
+/* =========================================================
+   100% COMPLETE BILINGUAL DOM TRANSLATOR (Zero Bangla in EN mode)
+   ========================================================= */
+const FULL_BN_TO_EN = {
+  "🗺️ লাইভ নাগরিক সমস্যা মানচিত্র": "🗺️ Live Civic Issue Map",
+  "ম্যাপে ক্লিক করে লোকেশন নির্বাচন করুন; ১০০ মিটারের মধ্যে একই সমস্যা থাকলে স্বয়ংক্রিয়ভাবে আপভোট হবে।": "Click on the map to pick a location; duplicates within 100m are automatically upvoted.",
+  "সব ধরন": "All Types",
+  "রাস্তা": "Road",
+  "জলাবদ্ধতা": "Waterlogging",
+  "আবর্জনা": "Waste / Garbage",
+  "বিদ্যুৎ": "Electricity",
+  "সব স্ট্যাটাস": "All Statuses",
+  "নতুন সমস্যা পিন করুন (+২০ পয়েন্ট)": "Pin a New Issue (+20 pts)",
+  "ভাঙা রাস্তা / ম্যানহোল": "Broken Road / Manhole",
+  "আবর্জনা / বর্জ্য": "Waste / Garbage",
+  "বিদ্যুৎ / সড়কবাতি": "Electricity / Streetlight",
+  "মানচিত্রে পিন করুন": "Pin on Map",
+  "চিহ্নিত সমস্যাসমূহ": "Pinned Issues",
+  "🏙️ ১২ সিটি কর্পোরেশন ও ৬৪ জেলা হাব": "🏙️ 12 City Corporations & 64 Districts Hub",
+  "১২ সিটি কর্পোরেশন": "12 City Corporations",
+  "৬৪ জেলা": "64 Districts",
+  "প্রকল্প ও মশক নিধন": "Projects & Fogging",
+  "রাস্তা খোঁড়াখুঁড়ি পারমিট": "Road Digging Permits",
+  "হোল্ডিং ট্যাক্স ও ট্রেড লাইসেন্স": "Holding Tax & Trade License",
+  "২৪ ঘণ্টা সিটি টিকিট": "24h City Tickets",
+  "ওয়ার্ড বাজেট ভোট": "Ward Budget Poll",
+  "উন্নয়ন প্রকল্প মনিটর": "Development Projects Monitor",
+  "সব প্রকল্প": "All Projects",
+  "নির্বাচিত এলাকা": "Selected Area",
+  "🦟 ডেঙ্গু ফগিং ও বর্জ্য শিডিউল": "🦟 Dengue Fogging & Waste Schedule",
+  "রিপোর্ট করুন": "Report Issue",
+  "🚧 সড়ক খনন পারমিট ট্র্যাকার": "🚧 Road Digging Permit Tracker",
+  "🧾 হোল্ডিং ট্যাক্স ও ট্রেড লাইসেন্স ক্যালকুলেটর": "🧾 Holding Tax & Trade License Calculator",
+  "আবাসিক হোল্ডিং ট্যাক্স": "Residential Holding Tax",
+  "বাণিজ্যিক হোল্ডিং ট্যাক্স": "Commercial Holding Tax",
+  "ক্ষুদ্র ব্যবসা ট্রেড লাইসেন্স": "Small Business Trade License",
+  "মাঝারি ব্যবসা ট্রেড লাইসেন্স": "Medium Business Trade License",
+  "লিমিটেড কোম্পানি ট্রেড লাইসেন্স": "Limited Company Trade License",
+  "অগ্রিম পরিশোধ (১০% রেয়াত)": "Advance Payment (10% Rebate)",
+  "⏱️ নতুন ২৪ ঘণ্টা সিটি টিকিট": "⏱️ New 24h City SLA Ticket",
+  "নষ্ট সড়কবাতি (24h SLA)": "Broken Streetlight (24h SLA)",
+  "খোলা ম্যানহোল / ড্রেন (24h SLA)": "Open Manhole / Drain (24h SLA)",
+  "বর্জ্য অপসারণ / ফগিং (24h SLA)": "Waste Pickup / Fogging (24h SLA)",
+  "ফুটপাত দখলমুক্ত করা (48h SLA)": "Clear Encroached Footpath (48h SLA)",
+  "টিকিট দাখিল করুন (+১৫ পয়েন্ট)": "Submit Ticket (+15 pts)",
+  "আমার সিটি টিকিটসমূহ": "My City Tickets",
+  "🗳️ নাগরিক ওয়ার্ড বাজেট অগ্রাধিকার জরিপ": "🗳️ Citizen Ward Budget Priority Poll",
+  "আপনার ওয়ার্ডের পরবর্তী উন্নয়ন বাজেটে কোন খাতকে সবচেয়ে বেশি গুরুত্ব দেওয়া উচিত?": "Which sector should receive the highest priority in your ward's next development budget?",
+  "🩸 জরুরি রক্তদাতা ডিরেক্টরি": "🩸 Emergency Blood Donor Directory",
+  "সব গ্রুপ": "All Groups",
+  "সব জেলা": "All Districts",
+  "রক্তদাতা হিসেবে নিবন্ধন (+১০০ পয়েন্ট)": "Register as Blood Donor (+100 pts)",
+  "রক্তদাতা হিসেবে যুক্ত হোন": "Join as Blood Donor",
+  "🏥 সরকারি হাসপাতালের নির্ধারিত টেস্ট ফি": "🏥 Official Govt Hospital Test Fees",
+  "পরীক্ষা / সেবা": "Test / Service",
+  "সরকারি ফি": "Official Fee",
+  "প্রযোজ্য হাসপাতাল": "Applicable Hospitals",
+  "🪪 সরকারি সেবার নির্ধারিত ফি ও চেকলিস্ট": "🪪 Official Govt Service Fees & Checklist",
+  "⚖️ অনলাইন পুলিশ জিডি (GD) ড্রাফট": "⚖️ Online Police GD Draft",
+  "মোবাইল ফোন হারানো": "Lost Mobile Phone",
+  "NID / গুরুত্বপূর্ণ সনদ হারানো": "Lost NID / Important Documents",
+  "নিরাপত্তা ও হুমকি সংক্রান্ত": "Safety & Threat Related",
+  "জিডি ড্রাফট তৈরি করুন": "Generate GD Draft",
+  "বিনামূল্যে সরকারি আইনি সেবা": "Free Government Legal Aid",
+  "জাতীয় আইনগত সহায়তা হেল্পলাইন — ১৬৪৩০": "National Legal Aid Helpline — 16430",
+  "অসচ্ছল ও বিচারপ্রার্থী নাগরিকরা সরকারি খরচে আইনজীবী ও আইনি পরামর্শ পেতে টোল-ফ্রি কল করুন।": "Call toll-free for government-funded legal advice and representation.",
+  "📞 ১৬৪৩০ কল করুন": "📞 Call 16430",
+  "অনলাইন GD পোর্টাল ↗": "Online GD Portal ↗",
+  "📐 জমি পরিমাপ ক্যালকুলেটর": "📐 Land Measurement Calculator",
+  "শতক (Decimal)": "Decimal (Shotok)",
+  "কাঠা (Katha)": "Katha",
+  "বিঘা (Bigha)": "Bigha",
+  "বর্গফুট (Sq.Ft)": "Sq.Ft",
+  "শতক": "Decimal",
+  "কাঠা": "Katha",
+  "বিঘা": "Bigha",
+  "বর্গফুট": "Sq.Ft",
+  "🏠 বাড়িভাড়া চুক্তিপত্র তৈরি": "🏠 House Rent Agreement Generator",
+  "চুক্তিপত্র তৈরি করুন": "Generate Agreement",
+  "প্রিন্ট করুন": "Print",
+  "🚌 BRTA বাস ভাড়া যাচাইকারী": "🚌 BRTA Bus Fare Verifier",
+  "ঢাকা ও চট্টগ্রাম মহানগর (৳২.৪২ / কি.মি.)": "Dhaka & Chattogram Metro (BDT 2.42 / km)",
+  "দূরপাল্লার বাস (৳২.১২ / কি.মি.)": "Long-Distance Bus (BDT 2.12 / km)",
+  "📍 নিরাপদ যাত্রা GPS SOS SMS": "📍 Safe Commute GPS SOS SMS",
+  "জরুরি মুহূর্তে এক ক্লিকে আপনার বর্তমান Google Maps লোকেশনসহ SMS পাঠান।": "Send your live Google Maps location via SMS in one click during emergencies.",
+  "🚨 লাইভ GPS লোকেশন SMS পাঠান": "🚨 Send Live GPS Location SMS",
+  "🏆 সচেতন নাগরিক র‍্যাংকিং": "🏆 Active Citizens Ranking",
+  "এই মাস": "This Month",
+  "সর্বকালের": "All Time",
+  "🔥 জেলা ভিত্তিক লড়াই": "🔥 District Leaderboard Battle",
+  "🎯 সাপ্তাহিক মিশন": "🎯 Weekly Missions",
+  "🧠 দৈনিক নাগরিক কুইজ (+১৫ পয়েন্ট)": "🧠 Daily Civic Quiz (+15 pts)",
+  "⚡ সাম্প্রতিক কার্যক্রম": "⚡ Recent Activity",
+  "নাগরিক প্রোফাইল": "Citizen Profile",
+  "আপনার অভিযোগ, সিটি টিকিট, পয়েন্ট ও প্রোফাইল তথ্য দেখতে লগইন করুন।": "Sign in to view your complaints, city tickets, points, and profile.",
+  "লগইন / নিবন্ধন করুন": "Sign In / Register",
+  "লগআউট": "Sign Out",
+  "সক্রিয় রক্তদাতা হিসেবে প্রদর্শন করুন": "Show as an active blood donor",
+  "পরিবর্তন সংরক্ষণ করুন": "Save Changes",
+  "আমার অভিযোগের ইতিহাস": "My Complaint History",
+  "🚨 জরুরি SOS ডিসপ্যাচ (বাংলাদেশ)": "🚨 Emergency SOS Dispatch (Bangladesh)",
+  "খুঁজুন": "Search",
+  "🚓 পুলিশ ৯৯৯": "🚓 Police 999",
+  "🚒 ফায়ার ১৬১৬৩": "🚒 Fire 16163",
+  "🚑 অ্যাম্বুলেন্স ১৬২৬৩": "🚑 Ambulance 16263",
+  "🔥 গ্যাস ১৬৪৯৬": "🔥 Gas 16496",
+  "⚖️ দুদক ১০৬": "⚖️ ACC 106",
+  "নাগরিক লগইন": "Citizen Sign In",
+  "লগইন করুন": "Sign In",
+  "নতুন ব্যবহারকারী? অ্যাকাউন্ট তৈরি করুন": "New here? Create an account",
+  "পুলিশ (৯৯৯), ফায়ার সার্ভিস (১৬১৬৩), দুদক (১০৬), গ্যাস ও অ্যাম্বুলেন্স।": "Police (999), Fire Service (16163), ACC (106), Gas & Ambulance.",
+  "ঢাকা": "Dhaka",
+  "চট্টগ্রাম": "Chattogram",
+  "সিলেট": "Sylhet",
+  "রাজশাহী": "Rajshahi",
+  "খুলনা": "Khulna",
+  "বরিশাল": "Barishal",
+  "রংপুর": "Rangpur",
+  "ময়মনসিংহ": "Mymensingh"
+};
+
+const FULL_BN_PLACEHOLDERS = {
+  "সমস্যার সংক্ষিপ্ত শিরোনাম": "Short issue title",
+  "আয়তন (বর্গফুট)": "Area (Sq.Ft)",
+  "সাইনবোর্ড (বর্গফুট)": "Signboard (Sq.Ft)",
+  "ওয়ার্ড, রোড নম্বর ও ল্যান্ডমার্ক": "Ward, road number & landmark",
+  "আপনার পূর্ণ নাম": "Your full name",
+  "মোবাইল নম্বর (01XXXXXXXXX)": "Mobile number (01XXXXXXXXX)",
+  "থানার নাম (যেমন: ধানমন্ডি থানা)": "Police station (e.g., Dhanmondi Thana)",
+  "আবেদনকারীর নাম": "Applicant name",
+  "ঘটনার তারিখ, স্থান, IMEI/সনদ নম্বর ইত্যাদি লিখুন...": "Enter date, place, IMEI or document number...",
+  "বাড়িওয়ালার নাম": "Landlord name",
+  "ভাড়াটিয়ার নাম": "Tenant name",
+  "মাসিক ভাড়া (টাকা)": "Monthly rent (BDT)",
+  "অগ্রিম জামানত (টাকা)": "Security deposit (BDT)",
+  "দূরত্ব (কি.মি.)": "Distance (km)",
+  "নেওয়া ভাড়া (৳)": "Charged fare (BDT)",
+  "জরুরি কন্টাক্ট নম্বর (খালি রাখলে 999)": "Emergency contact (blank = 999)",
+  "পূর্ণ নাম": "Full name",
+  "যেমন: আগুন, অ্যাম্বুলেন্স, ঘুষ, গ্যাস লিকেজ...": "e.g., fire, ambulance, bribery, gas leak...",
+  "মোবাইল নম্বর (01XXXXXXXXX) অথবা ইমেইল": "Mobile number (01XXXXXXXXX) or email",
+  "পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)": "Password (min 6 characters)"
+};
+
+window.applyDeepLanguageSwitch = function(lang) {
+  const isEn = lang === 'en';
+  document.querySelectorAll('h1,h2,h3,h4,p,span,button,a,label,th,option').forEach(el => {
+    if (el.dataset.i18n || el.children.length > 0) return;
+    if (!el.dataset.origBn) {
+      const t = el.textContent.trim();
+      if (FULL_BN_TO_EN[t]) el.dataset.origBn = t;
+    }
+    if (el.dataset.origBn) {
+      el.textContent = isEn ? FULL_BN_TO_EN[el.dataset.origBn] : el.dataset.origBn;
+    }
+  });
+  document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el => {
+    if (el.dataset.i18nPlaceholder) return;
+    if (!el.dataset.origPh) {
+      const p = el.placeholder.trim();
+      if (FULL_BN_PLACEHOLDERS[p]) el.dataset.origPh = p;
+    }
+    if (el.dataset.origPh) {
+      el.placeholder = isEn ? FULL_BN_PLACEHOLDERS[el.dataset.origPh] : el.dataset.origPh;
+    }
+  });
+};

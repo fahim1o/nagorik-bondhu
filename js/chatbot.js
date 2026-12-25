@@ -144,6 +144,7 @@ const Chatbot = {
     const isBn = (Store.state?.lang || 'bn') === 'bn';
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
     set('bondhuFabLabel', isBn ? 'বন্ধু AI' : 'Bondhu AI');
+    set('bondhuHeaderTitle', isBn ? 'বন্ধু AI (Bondhu AI)' : 'Bondhu AI Assistant');
     set('bondhuHeaderSub', isBn ? 'ভয়েস · ছবি · GPS · স্মার্ট চ্যাট' : 'Voice · Photo · GPS · Smart Chat');
     set('bondhuSendBtn', isBn ? 'পাঠান' : 'Send');
     set('bondhuVoiceStatus', isBn ? '🎤 শুনছি... কথা বলা শেষে ⏹️ ক্লিক করুন' : '🎤 Listening... Click ⏹️ when done');
@@ -434,24 +435,61 @@ const Chatbot = {
     if (hasPhoto) return null;
     const isBn = (Store.state?.lang || 'bn') === 'bn';
     const q = text.toLowerCase();
-    if (/আগুন|fire|বিস্ফোরণ|blast/.test(q)) {
+
+    // 1. Fire / Agun -> Step-by-step Action Plan + Call 16163 / 999
+    if (/আগুন|agun|fire|বিস্ফোরণ|blast|dhoya|ধোঁয়া/.test(q)) {
       return {
-        reply: isBn ? '🚨 **অগ্নিকাণ্ড জরুরি!** অবিলম্বে নিরাপদ স্থানে সরে যান এবং ফায়ার সার্ভিসে কল করুন।' : '🚨 **Fire Emergency!** Evacuate and call Fire Service.',
+        reply: isBn
+          ? '🚨 **অগ্নিকাণ্ডে এখনই যা করবেন:**\n১. শান্ত থাকুন ও লিফট বাদ দিয়ে সিঁড়ি দিয়ে দ্রুত বের হয়ে যান।\n২. নিরাপদ হলে মেইন বিদ্যুৎ ও গ্যাস লাইন বন্ধ করুন।\n৩. ধোঁয়া থাকলে ভেজা কাপড় দিয়ে নাক-মুখ ঢেকে নিচু হয়ে বের হোন।\n৪. নিচের বাটনে ক্লিক করে এখনই **ফায়ার সার্ভিস (১৬১৬৩)** বা **৯৯৯**-এ কল করুন!'
+          : '🚨 **Fire Emergency — What to do right now:**\n1. Stay calm and evacuate immediately using stairs (never elevators).\n2. Shut off main power and gas valves only if safe.\n3. Cover your nose/mouth with a wet cloth and stay low under smoke.\n4. Call **Fire Service (16163)** or **999** immediately below!',
         sosCall: { num: '16163', label: isBn ? '🚒 ফায়ার সার্ভিস (১৬১৬৩)' : '🚒 Call Fire Service (16163)', altNum: '999' }
       };
     }
-    if (/গ্যাস লিক|gas leak/.test(q)) {
+
+    // 2. Gas Leak
+    if (/গ্যাস লিক|gas leak|gas|গ্যাস/.test(q) && /লিক|leak|গন্ধ|smell|আগুন|agun/.test(q)) {
       return {
-        reply: isBn ? '🚨 **গ্যাস লিকেজ সতর্কতা!** কোনো সুইচ বা আগুন জ্বালাবেন না। তিতাস গ্যাস হেল্পলাইনে কল করুন।' : '🚨 **Gas Leak Alert!** Do not use switches. Call Titas Gas.',
+        reply: isBn
+          ? '🚨 **গ্যাস লিকেজে এখনই যা করবেন:**\n১. কোনো লাইট/ফ্যানের সুইচ অন-অফ বা আগুন জ্বালাবেন না।\n২. সব দরজা-জানালা খুলে দিয়ে বাসা থেকে বের হয়ে যান।\n৩. বাইরে থেকে **তিতাস গ্যাস (১৬৪৯৬)** বা **৯৯৯**-এ কল করুন।'
+          : '🚨 **Gas Leak — What to do right now:**\n1. Do NOT touch electrical switches, lighters, or flames.\n2. Open all doors/windows and evacuate the building.\n3. Call **Titas Gas (16496)** or **999** from outside.',
         sosCall: { num: '16496', label: isBn ? '🔥 তিতাস গ্যাস (১৬৪৯৬)' : '🔥 Call Titas Gas (16496)', altNum: '999' }
       };
     }
-    if (/ছিনতাই|ডাকাতি|হামলা|দুর্ঘটনা|accident|attack|robbery/.test(q)) {
+
+    // 3. Crime / Accident / Chintai
+    if (/ছিনতাই|chintai|ডাকাতি|dakati|হামলা|hamla|দুর্ঘটনা|accident|attack|robbery|maramari/.test(q)) {
       return {
-        reply: isBn ? '🚨 **জরুরি নিরাপত্তা সহায়তা!** অবিলম্বে জাতীয় জরুরি সেবা ৯৯৯-এ কল করুন।' : '🚨 **Emergency Safety Alert!** Call 999 immediately.',
+        reply: isBn
+          ? '🚨 **জরুরি নিরাপত্তায় এখনই যা করবেন:**\n১. নিরাপদ ও জনসমাগমপূর্ণ স্থানে সরে যান।\n২. নিচের বাটনে ক্লিক করে **৯৯৯**-এ কল করুন এবং আপনার এলাকার নাম বলুন।\n৩. চাইলে চ্যাটের **📍 GPS বাটন** দিয়ে লোকেশন শেয়ার করুন।'
+          : '🚨 **Emergency Safety — What to do right now:**\n1. Move to a safe, populated area immediately.\n2. Tap below to call **999** and state your exact location.\n3. Use the **📍 GPS button** in chat to grab your coordinates.',
         sosCall: { num: '999', label: isBn ? '🚓 জরুরি ৯৯৯ কল করুন' : '🚓 Call Emergency 999' }
       };
     }
+
+    // 4. Corruption / Durniti / Ghush -> Action Plan + ACC 106 + Auto-fill Complaint
+    if (/দুর্নীতি|durniti|ঘুষ|ghush|bribe|corruption|chanda|চাঁদা/.test(q)) {
+      return {
+        reply: isBn
+          ? '⚖️ **ঘুষ বা দুর্নীতির বিরুদ্ধে এখনই যা করবেন:**\n১. ঘটনার তারিখ, অফিসের নাম, কর্মকর্তার পদবি ও রসিদ/প্রমাণ সংরক্ষণ করুন।\n২. সরাসরি **দুদক হেল্পলাইন ১০৬**-এ টোল-ফ্রি কল করে গোপনে অভিযোগ জানান।\n৩. নিচের বাটন দিয়ে আমাদের পোর্টালেও আনুষ্ঠানিক অভিযোগ দাখিল করতে পারেন।'
+          : '⚖️ **Bribery / Corruption — What to do right now:**\n1. Record the date, office name, officer designation, and any receipt/evidence.\n2. Call **ACC Helpline 106** (toll-free & confidential).\n3. You can also file a formal complaint below.',
+        sosCall: { num: '106', label: isBn ? '⚖️ দুদক হেল্পলাইন (১০৬)' : '⚖️ Call ACC Helpline (106)' },
+        complaintDraft: {
+          detected: true,
+          district: 'ঢাকা',
+          category: 'corruption',
+          area: '',
+          description: text
+        },
+        emergency: {
+          detected: true,
+          level: 'High',
+          score: 74,
+          recommendedDept: 'ACC / দুদক (106)',
+          immediateAction: isBn ? 'প্রমাণ সংরক্ষণ করুন ও ১০৬-এ কল করুন।' : 'Preserve evidence and call 106.'
+        }
+      };
+    }
+
     return null;
   },
 
@@ -473,7 +511,7 @@ const Chatbot = {
       return { reply: isBn ? 'আপনাকেও ধন্যবাদ! যেকোনো প্রয়োজনে আবার নক করবেন। 😊' : 'You are welcome! Feel free to reach out anytime. 😊' };
     }
 
-    const isIssue = hasPhoto || /ম্যানহোল|manhole|রাস্তা|road|ড্রেন|drain|জলাবদ্ধ|water|ময়লা|বর্জ্য|garbage|ডেঙ্গু|dengue|ফগিং|fogging|সড়কবাতি|streetlight|ঘুষ|bribe|বিদ্যুৎ|গর্ত|pothole/.test(q);
+    const isIssue = hasPhoto || /ম্যানহোল|manhole|রাস্তা|rasta|road|ড্রেন|drain|জলাবদ্ধ|jolaboddho|pani|water|ময়লা|moyla|বর্জ্য|borjo|garbage|ডেঙ্গু|dengue|mosha|মশা|ফগিং|fogging|সড়কবাতি|bati|light|streetlight|ঘুষ|ghush|durniti|bribe|বিদ্যুৎ|current|bidyut|গর্ত|gorto|pothole/.test(q);
     if (isIssue) {
       let category = 'road';
       if (/ড্রেন|drain|জলাবদ্ধ|water/.test(q)) category = 'water';
