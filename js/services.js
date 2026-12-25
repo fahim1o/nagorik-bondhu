@@ -1279,30 +1279,96 @@ const Services = {
     App.toast(Store.state.lang === 'bn' ? 'আপভোট যুক্ত হয়েছে!' : 'Upvoted!');
   },
 
-  // --- BLOOD DONORS & HOSPITAL FEES ---
+  // --- BLOOD DONORS & HOSPITAL FEES (Realistic 90-day Eligibility + Self-Delete) ---
+  getDonorEligibility(lastDonated) {
+    if (!lastDonated) return { ready: true, daysAgo: null, daysLeft: 0 };
+    const dt = new Date(lastDonated);
+    if (isNaN(dt.getTime())) return { ready: true, daysAgo: null, daysLeft: 0 };
+    const diffDays = Math.floor((Date.now() - dt.getTime()) / (1000 * 60 * 60 * 24));
+    if (diffDays < 0) return { ready: false, daysAgo: 0, daysLeft: 90 };
+    return { ready: diffDays >= 90, daysAgo: diffDays, daysLeft: Math.max(0, 90 - diffDays) };
+  },
+
   renderBloodDonors() {
     const isBn = Store.state.lang === 'bn';
     const esc = Validator.escapeHtml;
     const g = document.getElementById('bloodFilterGroup')?.value || 'ALL';
     const d = document.getElementById('bloodFilterDistrict')?.value || 'ALL';
-    const list = Store.state.donors.filter(x => (g === 'ALL' || x.group === g) && (d === 'ALL' || x.district === d));
+    const q = (document.getElementById('bloodSearchInput')?.value || '').toLowerCase().trim();
+    const onlyReady = Boolean(document.getElementById('bloodOnlyReady')?.checked);
+    const me = Store.getCurrentUser();
+    const myUid = window.fbAuth?.currentUser?.uid || me?.id || '';
+
+    const allDonors = Store.state.donors || [];
+    const readyCount = allDonors.filter(x => this.getDonorEligibility(x.lastDonated).ready).length;
+    const statsEl = document.getElementById('bloodStatsLine');
+    if (statsEl) {
+      statsEl.textContent = isBn
+        ? `মোট রক্তদাতা: ${allDonors.length} জন · এখন রক্তদানে প্রস্তুত: ${readyCount} জন (৯০ দিন নিয়ম অনুযায়ী)`
+        : `Total Donors: ${allDonors.length} · Ready to Donate: ${readyCount} (90-day rule)`;
+    }
+
+    const list = allDonors.filter(x => {
+      const elig = this.getDonorEligibility(x.lastDonated);
+      const matchG = g === 'ALL' || x.group === g;
+      const matchD = d === 'ALL' || x.district === d;
+      const matchReady = !onlyReady || elig.ready;
+      const matchQ = !q || `${x.name || ''} ${x.area || ''} ${x.district || ''} ${x.group || ''}`.toLowerCase().includes(q);
+      return matchG && matchD && matchReady && matchQ;
+    });
 
     const box = document.getElementById('bloodDonorList');
     if (!box) return;
-    box.innerHTML = list.length ? list.map(x => `
-      <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-red-100 dark:bg-red-950/60 text-civic-crimson dark:text-red-300 font-mono font-extrabold flex items-center justify-center shrink-0">${esc(x.group)}</div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <p class="font-bold text-sm">${esc(window.tDyn ? tDyn(x.name) : x.name)}</p>
-              ${x.verified ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 text-[10px] font-bold">✓ ${isBn ? 'ভেরিফায়েড' : 'Verified'}</span>` : ''}
+    box.innerHTML = list.length ? list.map(x => {
+      const elig = this.getDonorEligibility(x.lastDonated);
+      const isMine = Boolean(myUid && x.ownerId && String(x.ownerId) === String(myUid));
+      const waPhone = '88' + Validator.normalizeBdPhone(x.phone);
+      const waMsg = encodeURIComponent(isBn
+        ? `আসসালামু আলাইকুম ${x.name}, নাগরিকবন্ধু পোর্টাল থেকে আপনার নম্বর পেয়েছি। জরুরি ${x.group} রক্তের প্রয়োজন, সাহায্য করতে পারবেন কি?`
+        : `Hello ${x.name}, found your contact on NagorikBondhu. We urgently need ${x.group} blood. Can you help?`);
+
+      const statusBadge = elig.ready
+        ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold">🟢 ${isBn ? 'রক্তদানে প্রস্তুত' : 'Ready to Donate'}</span>`
+        : `<span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold">⏳ ${isBn ? `বিশ্রামে (${elig.daysLeft} দিন বাকি)` : `Resting (${elig.daysLeft}d left)`}</span>`;
+
+      const lastDateText = x.lastDonated
+        ? (isBn ? `সর্বশেষ রক্তদান: ${x.lastDonated}` : `Last donated: ${x.lastDonated}`)
+        : (isBn ? 'সর্বশেষ রক্তদান: নতুন রক্তদাতা' : 'Last donated: First-time / Ready');
+
+      const locText = x.area
+        ? `${window.tDyn ? tDyn(x.area) : x.area}, ${window.tDyn ? tDyn(x.district) : x.district}`
+        : `${window.tDyn ? tDyn(x.district) : x.district}`;
+
+      return `
+      <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border ${isMine ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800'} space-y-2.5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-xl bg-red-100 dark:bg-red-950/60 text-civic-crimson dark:text-red-300 font-mono font-extrabold flex items-center justify-center shrink-0">${esc(x.group)}</div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <p class="font-bold text-sm">${esc(window.tDyn ? tDyn(x.name) : x.name)}</p>
+                ${x.verified ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 text-[10px] font-bold">✓ ${isBn ? 'ভেরিফায়েড' : 'Verified'}</span>` : ''}
+                ${isMine ? `<span class="px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-[10px] font-bold">${isBn ? 'আপনি' : 'You'}</span>` : ''}
+                ${statusBadge}
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">📍 ${esc(locText)} · 📞 ${esc(x.phone)}</p>
+              <p class="text-[11px] text-slate-500">🩸 ${esc(lastDateText)}</p>
             </div>
-            <p class="text-xs text-slate-500">📍 ${esc(window.tDyn ? tDyn(x.district) : x.district)} · ${esc(x.phone)}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <a href="${Validator.safeUrl('tel:' + x.phone)}" class="px-3 py-1.5 rounded-xl bg-civic-primary text-white text-xs font-bold hover:bg-civic-dark">📞 ${isBn ? 'কল' : 'Call'}</a>
+            <a href="https://wa.me/${esc(waPhone)}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold" title="WhatsApp">💬 WA</a>
+            <button type="button" onclick="Services.copyDonorPhone('${esc(x.phone)}')" class="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800" title="${isBn ? 'নম্বর কপি করুন' : 'Copy Number'}">📋</button>
           </div>
         </div>
-        <a href="${Validator.safeUrl('tel:' + x.phone)}" class="px-3.5 py-2 rounded-xl bg-civic-primary text-white text-xs font-bold hover:bg-civic-dark shrink-0">📞 ${isBn ? 'কল' : 'Call'}</a>
-      </div>`).join('') : `<p class="text-sm text-slate-500 py-6 text-center">${isBn ? 'এই ফিল্টারে কোনো রক্তদাতা পাওয়া যায়নি।' : 'No blood donors matched.'}</p>`;
+        ${isMine ? `
+          <div class="pt-2 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-end gap-2">
+            <button type="button" onclick="Services.markDonatedToday('${esc(x.id)}')" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 text-[11px] font-bold hover:bg-amber-200 transition">📅 ${isBn ? 'আজ রক্ত দিয়েছি' : 'Mark Donated Today'}</button>
+            <button type="button" onclick="Services.deleteMyDonor('${esc(x.id)}')" class="px-2.5 py-1 rounded-lg bg-red-100 dark:bg-red-950/60 text-civic-crimson dark:text-red-300 text-[11px] font-bold hover:bg-red-200 transition">🗑️ ${isBn ? 'নিজের নাম মুছুন' : 'Delete My Listing'}</button>
+          </div>` : ''}
+      </div>`;
+    }).join('') : `<p class="text-sm text-slate-500 py-6 text-center">${isBn ? 'এই ফিল্টারে কোনো রক্তদাতা পাওয়া যায়নি।' : 'No blood donors matched.'}</p>`;
 
     // Render hospital fees table
     const hBody = document.getElementById('hospitalFeesBody');
@@ -1316,6 +1382,32 @@ const Services = {
     }
   },
 
+  copyDonorPhone(phone) {
+    const isBn = Store.state.lang === 'bn';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(phone).then(() => {
+        App.toast(isBn ? `📋 নম্বর কপি হয়েছে: ${phone}` : `📋 Copied: ${phone}`);
+      }).catch(() => {});
+    }
+  },
+
+  async markDonatedToday(donorId) {
+    const isBn = Store.state.lang === 'bn';
+    const today = new Date().toISOString().split('T')[0];
+    await Store.updateDonorLastDate(donorId, today);
+    this.renderBloodDonors();
+    App.toast(isBn ? '🩸 রক্তদানের তারিখ আজকে আপডেট হয়েছে! ৯০ দিন পর আবার প্রস্তুত দেখাবে।' : '🩸 Updated last donation date to today!');
+  },
+
+  async deleteMyDonor(donorId) {
+    const isBn = Store.state.lang === 'bn';
+    const ok = confirm(isBn ? 'আপনি কি রক্তদাতার তালিকা থেকে আপনার নাম মুছে ফেলতে চান?' : 'Remove your name from the blood donor directory?');
+    if (!ok) return;
+    await Store.deleteDonor(donorId);
+    this.renderBloodDonors();
+    App.toast(isBn ? '🗑️ রক্তদাতার তালিকা থেকে আপনার নাম মুছে ফেলা হয়েছে।' : '🗑️ Your donor listing has been deleted.');
+  },
+
   async registerDonor() {
     Validator.clear(['errDonorName', 'errDonorPhone']);
     const isBn = Store.state.lang === 'bn';
@@ -1327,14 +1419,18 @@ const Services = {
     const name = Validator.cleanText(document.getElementById('donorName').value, 80);
     const group = document.getElementById('donorGroup').value;
     const district = document.getElementById('donorDistrict').value;
+    const area = Validator.cleanText(document.getElementById('donorArea')?.value || '', 80);
     const phone = Validator.normalizeBdPhone(document.getElementById('donorPhone').value);
+    const lastDonated = document.getElementById('donorLastDate')?.value || '';
 
     if (name.length < 2) return Validator.showError('errDonorName', isBn ? 'সঠিক নাম লিখুন।' : 'Enter a valid name.');
     if (!Validator.isValidBdPhone(phone)) return Validator.showError('errDonorPhone', isBn ? 'সঠিক বাংলাদেশি মোবাইল নম্বর দিন (01XXXXXXXXX)।' : 'Enter a valid BD mobile number.');
 
-    await Store.createDonor({ id: 'dn_' + Date.now(), name, group, district, phone, verified: false });
+    await Store.createDonor({ id: 'dn_' + Date.now(), name, group, district, area, phone, lastDonated, verified: false });
     document.getElementById('donorName').value = '';
+    if (document.getElementById('donorArea')) document.getElementById('donorArea').value = '';
     document.getElementById('donorPhone').value = '';
+    if (document.getElementById('donorLastDate')) document.getElementById('donorLastDate').value = '';
     Store.addActivity(`${name} ${group} রক্তদাতা হিসেবে নিবন্ধিত হয়েছেন (+১০০)।`, `${name} registered as a ${group} blood donor (+100 pts).`);
     Store.awardPoints(100, 'blood');
     this.renderBloodDonors();

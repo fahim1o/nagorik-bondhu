@@ -423,3 +423,16 @@ window.tDyn = function(str) {
   if (FULL_BN_TO_EN[trimmed]) return FULL_BN_TO_EN[trimmed];
   return s;
 };
+
+
+Object.assign(FULL_BN_TO_EN, {
+  "শুধু প্রস্তুত রক্তদাতা": "Ready Donors Only",
+  "📅 সর্বশেষ রক্তদানের তারিখ (না দিলে নতুন রক্তদাতা)": "📅 Last Blood Donation Date (leave blank if new)",
+  "ℹ️ নিবন্ধনের পর আপনি যেকোনো সময় আপনার রক্তদানের তারিখ আপডেট করতে বা তালিকা থেকে নিজের নাম মুছে ফেলতে পারবেন।": "ℹ️ After registering, you can update your donation date or delete your listing anytime.",
+  "মিরপুর-১০": "Mirpur-10",
+  "জিন্দাবাজার": "Zindabazar"
+});
+Object.assign(FULL_BN_PLACEHOLDERS, {
+  "এলাকা বা নাম দিয়ে খুঁজুন (যেমন: মিরপুর, সাভার)...": "Search by area or name (e.g., Mirpur, Savar)...",
+  "এলাকা / উপজেলা (যেমন: মিরপুর-১০, সাভার)": "Area / Upazila (e.g., Mirpur-10, Savar)"
+});

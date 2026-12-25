@@ -82,9 +82,9 @@ const Store = {
         { id: 'hz_103', title: 'উত্তরা সেক্টর ৭ নষ্ট সড়কবাতি', category: 'Streetlight', lat: 23.8679, lng: 90.4001, status: 'Resolved', upvotes: 9 }
       ],
       donors: [
-        { id: 'dn_1', name: 'রাফি আহমেদ', group: 'O+', district: 'ঢাকা', phone: '01711223344', verified: true },
-        { id: 'dn_2', name: 'নুসরাত জাহান', group: 'O-', district: 'চট্টগ্রাম', phone: '01819445566', verified: true },
-        { id: 'dn_4', name: 'কামরুল ইসলাম', group: 'A+', district: 'সিলেট', phone: '01612889900', verified: false }
+        { id: 'dn_1', name: 'রাফি আহমেদ', group: 'O+', district: 'ঢাকা', area: 'মিরপুর-১০', phone: '01711223344', lastDonated: '2026-08-15', verified: true },
+        { id: 'dn_2', name: 'নুসরাত জাহান', group: 'O-', district: 'চট্টগ্রাম', area: 'আগ্রাবাদ', phone: '01819445566', lastDonated: '2026-11-10', verified: true },
+        { id: 'dn_4', name: 'কামরুল ইসলাম', group: 'A+', district: 'সিলেট', area: 'জিন্দাবাজার', phone: '01612889900', lastDonated: '', verified: false }
       ]
     };
   },
@@ -287,18 +287,49 @@ const Store = {
   },
 
   async createDonor(record) {
-    this.state.donors.unshift(record);
+    const uid = window.fbAuth?.currentUser?.uid || this.state.currentUserId || '';
+    const fullRecord = { ...record, ownerId: uid };
+    this.state.donors.unshift(fullRecord);
     this.save();
     if (window.IS_FIREBASE_CONFIGURED && window.fbDb && window.fbAuth?.currentUser) {
       try {
         await window.fbDb.collection('donors').doc(record.id).set({
-          ...record,
-          ownerId: window.fbAuth.currentUser.uid,
+          ...fullRecord,
           verified: false,
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
       } catch (err) {
         console.error('Donor save error:', err);
+      }
+    }
+  },
+
+  async deleteDonor(donorId) {
+    this.state.donors = (this.state.donors || []).filter(d => String(d.id) !== String(donorId));
+    this.save();
+    if (window.IS_FIREBASE_CONFIGURED && window.fbDb && window.fbAuth?.currentUser) {
+      try {
+        await window.fbDb.collection('donors').doc(String(donorId)).delete();
+      } catch (err) {
+        console.warn('Remote donor delete:', err.code || err.message);
+      }
+    }
+  },
+
+  async updateDonorLastDate(donorId, dateStr) {
+    const d = (this.state.donors || []).find(x => String(x.id) === String(donorId));
+    if (d) {
+      d.lastDonated = dateStr;
+      this.save();
+    }
+    if (window.IS_FIREBASE_CONFIGURED && window.fbDb && window.fbAuth?.currentUser) {
+      try {
+        await window.fbDb.collection('donors').doc(String(donorId)).update({
+          lastDonated: dateStr,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (err) {
+        console.warn('Remote donor date update:', err.code || err.message);
       }
     }
   },

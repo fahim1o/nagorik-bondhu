@@ -573,18 +573,30 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl font-extrabold">🩸 জরুরি রক্তদাতা ডিরেক্টরি</h2>
-            <div class="flex gap-2">
+            <div>
+              <h2 class="text-xl font-extrabold">🩸 জরুরি রক্তদাতা ডিরেক্টরি</h2>
+              <p id="bloodStatsLine" class="text-xs text-slate-500 mt-0.5"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
               <select id="bloodFilterGroup" onchange="Services.renderBloodDonors()" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-bold">
                 <option value="ALL">সব গ্রুপ</option>
                 <option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
               </select>
               <select id="bloodFilterDistrict" onchange="Services.renderBloodDonors()" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-bold">
                 <option value="ALL">সব জেলা</option>
-                <option>ঢাকা</option><option>চট্টগ্রাম</option><option>সিলেট</option><option>রাজশাহী</option><option>খুলনা</option>
+                <option value="ঢাকা">ঢাকা</option><option value="চট্টগ্রাম">চট্টগ্রাম</option><option value="রাজশাহী">রাজশাহী</option><option value="খুলনা">খুলনা</option><option value="সিলেট">সিলেট</option><option value="বরিশাল">বরিশাল</option><option value="রংপুর">রংপুর</option><option value="ময়মনসিংহ">ময়মনসিংহ</option><option value="নোয়াখালী">নোয়াখালী</option><option value="কুমিল্লা">কুমিল্লা</option><option value="গাজীপুর">গাজীপুর</option><option value="নারায়ণগঞ্জ">নারায়ণগঞ্জ</option><option value="কক্সবাজার">কক্সবাজার</option><option value="বগুড়া">বগুড়া</option><option value="যশোর">যশোর</option><option value="টাঙ্গাইল">টাঙ্গাইল</option><option value="ফরিদপুর">ফরিদপুর</option><option value="দিনাজপুর">দিনাজপুর</option><option value="পাবনা">পাবনা</option><option value="নরসিংদী">নরসিংদী</option><option value="কিশোরগঞ্জ">কিশোরগঞ্জ</option><option value="মানিকগঞ্জ">মানিকগঞ্জ</option><option value="মুন্সীগঞ্জ">মুন্সীগঞ্জ</option><option value="গোপালগঞ্জ">গোপালগঞ্জ</option><option value="মাদারীপুর">মাদারীপুর</option><option value="রাজবাড়ী">রাজবাড়ী</option><option value="শরীয়তপুর">শরীয়তপুর</option><option value="ব্রাহ্মণবাড়িয়া">ব্রাহ্মণবাড়িয়া</option><option value="চাঁদপুর">চাঁদপুর</option><option value="ফেনী">ফেনী</option><option value="লক্ষ্মীপুর">লক্ষ্মীপুর</option><option value="বান্দরবান">বান্দরবান</option><option value="খাগড়াছড়ি">খাগড়াছড়ি</option><option value="রাঙ্গামাটি">রাঙ্গামাটি</option><option value="সিরাজগঞ্জ">সিরাজগঞ্জ</option><option value="নাটোর">নাটোর</option><option value="নওগাঁ">নওগাঁ</option><option value="চাঁপাইনবাবগঞ্জ">চাঁপাইনবাবগঞ্জ</option><option value="জয়পুরহাট">জয়পুরহাট</option><option value="সাতক্ষীরা">সাতক্ষীরা</option><option value="বাগেরহাট">বাগেরহাট</option><option value="কুষ্টিয়া">কুষ্টিয়া</option><option value="চুয়াডাঙ্গা">চুয়াডাঙ্গা</option><option value="ঝিনাইদহ">ঝিনাইদহ</option><option value="মাগুরা">মাগুরা</option><option value="মেহেরপুর">মেহেরপুর</option><option value="নড়াইল">নড়াইল</option><option value="মৌলভীবাজার">মৌলভীবাজার</option><option value="হবিগঞ্জ">হবিগঞ্জ</option><option value="সুনামগঞ্জ">সুনামগঞ্জ</option><option value="ভোলা">ভোলা</option><option value="পটুয়াখালী">পটুয়াখালী</option><option value="পিরোজপুর">পিরোজপুর</option><option value="বরগুনা">বরগুনা</option><option value="ঝালকাঠি">ঝালকাঠি</option><option value="গাইবান্ধা">গাইবান্ধা</option><option value="কুড়িগ্রাম">কুড়িগ্রাম</option><option value="লালমনিরহাট">লালমনিরহাট</option><option value="নীলফামারী">নীলফামারী</option><option value="পঞ্চগড়">পঞ্চগড়</option><option value="ঠাকুরগাঁও">ঠাকুরগাঁও</option><option value="জামালপুর">জামালপুর</option><option value="নেত্রকোণা">নেত্রকোণা</option><option value="শেরপুর">শেরপুর</option>
               </select>
             </div>
           </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="bloodSearchInput" type="search" oninput="Services.renderBloodDonors()" placeholder="এলাকা বা নাম দিয়ে খুঁজুন (যেমন: মিরপুর, সাভার)..." class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm" />
+            <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-xs font-bold text-civic-primary dark:text-emerald-300 cursor-pointer select-none">
+              <input id="bloodOnlyReady" type="checkbox" onchange="Services.renderBloodDonors()" class="accent-[#047857] w-3.5 h-3.5" />
+              <span>শুধু প্রস্তুত রক্তদাতা</span>
+            </label>
+          </div>
+
           <div id="bloodDonorList" class="space-y-2.5"></div>
         </div>
 
@@ -593,16 +605,22 @@
           <input id="donorName" type="text" placeholder="আপনার পূর্ণ নাম" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
           <p id="errDonorName" class="hidden text-xs text-civic-crimson font-semibold"></p>
           <div class="grid grid-cols-2 gap-2">
-            <select id="donorGroup" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
+            <select id="donorGroup" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-bold">
               <option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
             </select>
             <select id="donorDistrict" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
-              <option>ঢাকা</option><option>চট্টগ্রাম</option><option>সিলেট</option><option>রাজশাহী</option><option>খুলনা</option>
+              <option value="ঢাকা">ঢাকা</option><option value="চট্টগ্রাম">চট্টগ্রাম</option><option value="রাজশাহী">রাজশাহী</option><option value="খুলনা">খুলনা</option><option value="সিলেট">সিলেট</option><option value="বরিশাল">বরিশাল</option><option value="রংপুর">রংপুর</option><option value="ময়মনসিংহ">ময়মনসিংহ</option><option value="নোয়াখালী">নোয়াখালী</option><option value="কুমিল্লা">কুমিল্লা</option><option value="গাজীপুর">গাজীপুর</option><option value="নারায়ণগঞ্জ">নারায়ণগঞ্জ</option><option value="কক্সবাজার">কক্সবাজার</option><option value="বগুড়া">বগুড়া</option><option value="যশোর">যশোর</option><option value="টাঙ্গাইল">টাঙ্গাইল</option><option value="ফরিদপুর">ফরিদপুর</option><option value="দিনাজপুর">দিনাজপুর</option><option value="পাবনা">পাবনা</option><option value="নরসিংদী">নরসিংদী</option><option value="কিশোরগঞ্জ">কিশোরগঞ্জ</option><option value="মানিকগঞ্জ">মানিকগঞ্জ</option><option value="মুন্সীগঞ্জ">মুন্সীগঞ্জ</option><option value="গোপালগঞ্জ">গোপালগঞ্জ</option><option value="মাদারীপুর">মাদারীপুর</option><option value="রাজবাড়ী">রাজবাড়ী</option><option value="শরীয়তপুর">শরীয়তপুর</option><option value="ব্রাহ্মণবাড়িয়া">ব্রাহ্মণবাড়িয়া</option><option value="চাঁদপুর">চাঁদপুর</option><option value="ফেনী">ফেনী</option><option value="লক্ষ্মীপুর">লক্ষ্মীপুর</option><option value="বান্দরবান">বান্দরবান</option><option value="খাগড়াছড়ি">খাগড়াছড়ি</option><option value="রাঙ্গামাটি">রাঙ্গামাটি</option><option value="সিরাজগঞ্জ">সিরাজগঞ্জ</option><option value="নাটোর">নাটোর</option><option value="নওগাঁ">নওগাঁ</option><option value="চাঁপাইনবাবগঞ্জ">চাঁপাইনবাবগঞ্জ</option><option value="জয়পুরহাট">জয়পুরহাট</option><option value="সাতক্ষীরা">সাতক্ষীরা</option><option value="বাগেরহাট">বাগেরহাট</option><option value="কুষ্টিয়া">কুষ্টিয়া</option><option value="চুয়াডাঙ্গা">চুয়াডাঙ্গা</option><option value="ঝিনাইদহ">ঝিনাইদহ</option><option value="মাগুরা">মাগুরা</option><option value="মেহেরপুর">মেহেরপুর</option><option value="নড়াইল">নড়াইল</option><option value="মৌলভীবাজার">মৌলভীবাজার</option><option value="হবিগঞ্জ">হবিগঞ্জ</option><option value="সুনামগঞ্জ">সুনামগঞ্জ</option><option value="ভোলা">ভোলা</option><option value="পটুয়াখালী">পটুয়াখালী</option><option value="পিরোজপুর">পিরোজপুর</option><option value="বরগুনা">বরগুনা</option><option value="ঝালকাঠি">ঝালকাঠি</option><option value="গাইবান্ধা">গাইবান্ধা</option><option value="কুড়িগ্রাম">কুড়িগ্রাম</option><option value="লালমনিরহাট">লালমনিরহাট</option><option value="নীলফামারী">নীলফামারী</option><option value="পঞ্চগড়">পঞ্চগড়</option><option value="ঠাকুরগাঁও">ঠাকুরগাঁও</option><option value="জামালপুর">জামালপুর</option><option value="নেত্রকোণা">নেত্রকোণা</option><option value="শেরপুর">শেরপুর</option>
             </select>
           </div>
+          <input id="donorArea" type="text" placeholder="এলাকা / উপজেলা (যেমন: মিরপুর-১০, সাভার)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
           <input id="donorPhone" type="tel" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
           <p id="errDonorPhone" class="hidden text-xs text-civic-crimson font-semibold"></p>
-          <button onclick="Services.registerDonor()" class="w-full py-2.5 rounded-xl bg-civic-crimson hover:bg-red-800 text-white text-sm font-bold">রক্তদাতা হিসেবে যুক্ত হোন</button>
+          <div class="space-y-1">
+            <label for="donorLastDate" class="block text-xs font-bold text-slate-600 dark:text-slate-400">📅 সর্বশেষ রক্তদানের তারিখ (না দিলে নতুন রক্তদাতা)</label>
+            <input id="donorLastDate" type="date" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+          </div>
+          <button onclick="Services.registerDonor()" class="w-full py-2.5 rounded-xl bg-civic-crimson hover:bg-red-800 text-white text-sm font-bold shadow-sm transition">রক্তদাতা হিসেবে যুক্ত হোন</button>
+          <p class="text-[11px] text-slate-500">ℹ️ নিবন্ধনের পর আপনি যেকোনো সময় আপনার রক্তদানের তারিখ আপডেট করতে বা তালিকা থেকে নিজের নাম মুছে ফেলতে পারবেন।</p>
         </div>
       </div>
 
