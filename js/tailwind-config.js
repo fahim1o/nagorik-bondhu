@@ -8,24 +8,31 @@ tailwind.config = {
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        canvas: {
-          light: '#F8F9F6',
-          dark: '#0B1110',
-          surfaceDark: '#131D1B',
-          borderDark: '#1F2E2B',
+        paper: {
+          DEFAULT: '#F7F6F2',
+          surface: '#FFFFFF',
+          border: '#E5E3DC',
+          dark: '#121211',
+          darkSurface: '#1A1A18',
+          darkBorder: '#2A2A26',
+        },
+        ink: {
+          DEFAULT: '#161614',
+          muted: '#57564F',
+          subtle: '#78776E',
         },
         civic: {
-          primary: '#065F46',
-          dark: '#044E3A',
-          deep: '#022C22',
-          soft: '#ECFDF5',
-          crimson: '#DC2626',
+          primary: '#0F5132',
+          dark: '#0A3B24',
+          deep: '#072919',
+          soft: '#F0F5F2',
+          crimson: '#B91C1C',
         }
       },
       boxShadow: {
-        card: '0 1px 2px rgba(15,23,42,0.04), 0 4px 16px -8px rgba(15,23,42,0.06)',
-        cardHover: '0 10px 24px -12px rgba(6,95,70,0.20), 0 2px 6px rgba(15,23,42,0.04)',
-        nav: '0 -4px 20px -6px rgba(15,23,42,0.12)',
+        none: 'none',
+        subtle: '0 1px 2px rgba(22, 22, 20, 0.04)',
+        dropdown: '0 8px 24px rgba(22, 22, 20, 0.10)',
       }
     }
   }

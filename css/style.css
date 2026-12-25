@@ -1,6 +1,6 @@
 /* =========================================================
-   NAGORIKBONDHU v6.0 — SOVEREIGN EDITORIAL GOVTECH SYSTEM
-   Web-first, WCAG AA contrast, A-/A/A+ font scaling
+   NAGORIKBONDHU — HUMAN-CRAFTED EDITORIAL DESIGN SYSTEM
+   Flat 1px borders, warm neutral base, restrained accent
    ========================================================= */
 html {
   font-size: 16px;
@@ -14,62 +14,58 @@ html.font-scale-125 { font-size: 18px; }
 body {
   font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   line-height: 1.65;
-  background-color: #F8F9F6;
-  color: #111827;
+  background-color: #F7F6F2;
+  color: #161614;
 }
 html.dark body {
-  background-color: #0B1110;
-  color: #F3F4F6;
+  background-color: #121211;
+  color: #F2F1EC;
 }
 
 .font-editorial {
   font-family: 'Tiro Bangla', 'Newsreader', Georgia, serif;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Desktop Top Nav Active Indicator */
+/* Desktop Top Nav */
 .desktop-nav-link {
   position: relative;
-  padding: 0.5rem 0.85rem;
+  padding: 0.45rem 0.75rem;
   font-weight: 600;
-  color: #475569;
-  transition: color 0.18s ease, background-color 0.18s ease;
-  border-radius: 0.6rem;
+  color: #57564F;
+  transition: color 0.15s ease;
 }
 .desktop-nav-link:hover {
-  color: #065F46;
-  background-color: #ECFDF5;
+  color: #161614;
 }
 html.dark .desktop-nav-link {
-  color: #CBD5E1;
+  color: #A3A198;
 }
 html.dark .desktop-nav-link:hover {
-  color: #34D399;
-  background-color: rgba(16, 185, 129, 0.1);
+  color: #F2F1EC;
 }
 .desktop-nav-link.is-active {
-  color: #065F46;
+  color: #0F5132;
   font-weight: 700;
 }
 html.dark .desktop-nav-link.is-active {
-  color: #34D399;
+  color: #4ADE80;
 }
 .desktop-nav-link.is-active::after {
   content: '';
   position: absolute;
-  left: 0.85rem;
-  right: 0.85rem;
-  bottom: -0.95rem;
-  height: 2.5px;
-  border-radius: 9999px;
-  background-color: #065F46;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: -1.05rem;
+  height: 2px;
+  background-color: #0F5132;
 }
 html.dark .desktop-nav-link.is-active::after {
-  background-color: #34D399;
+  background-color: #4ADE80;
 }
 
 /* Mobile Bottom Nav */
@@ -79,27 +75,23 @@ html.dark .desktop-nav-link.is-active::after {
   align-items: center;
   justify-content: center;
   gap: 0.15rem;
-  padding: 0.45rem 0.25rem;
+  padding: 0.5rem 0.25rem;
   font-size: 0.72rem;
   font-weight: 600;
-  color: #64748B;
-  transition: color 0.15s ease, transform 0.15s ease;
+  color: #57564F;
+  transition: color 0.15s ease;
 }
 .mobile-nav-btn.is-active {
-  color: #065F46;
+  color: #0F5132;
   font-weight: 700;
 }
 html.dark .mobile-nav-btn {
-  color: #94A3B8;
+  color: #A3A198;
 }
 html.dark .mobile-nav-btn.is-active {
-  color: #34D399;
-}
-.mobile-nav-btn:active {
-  transform: scale(0.95);
+  color: #4ADE80;
 }
 
-/* Safe area padding */
 .pb-safe {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
@@ -108,142 +100,124 @@ html.dark .mobile-nav-btn.is-active {
 }
 @media (min-width: 1024px) {
   .main-mobile-pad {
-    padding-bottom: 3rem;
+    padding-bottom: 3.5rem;
   }
 }
 
-/* Editorial Service Cards */
+/* Restrained Editorial Interactive Rows & Blocks */
+.editorial-row {
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.editorial-row:hover {
+  background-color: #F2F0E8;
+}
+html.dark .editorial-row:hover {
+  background-color: #1F1F1C;
+}
+
 .service-card {
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 .service-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(6, 95, 70, 0.5);
-  box-shadow: 0 10px 24px -12px rgba(6, 95, 70, 0.18);
+  border-color: #0F5132;
 }
 html.dark .service-card:hover {
-  border-color: rgba(52, 211, 153, 0.45);
-}
-.service-card:active {
-  transform: translateY(0px);
+  border-color: #4ADE80;
 }
 
 /* City Sub-Tabs */
 .city-sub-btn {
-  padding: 0.55rem 1rem;
-  border-radius: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #E5E3DC;
   background: #FFFFFF;
-  color: #334155;
-  transition: all 0.16s ease;
+  color: #57564F;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 html.dark .city-sub-btn {
-  border-color: #1F2E2B;
-  background: #131D1B;
-  color: #CBD5E1;
+  border-color: #2A2A26;
+  background: #1A1A18;
+  color: #A3A198;
 }
 .city-sub-btn:hover {
-  border-color: #065F46;
-  color: #065F46;
+  border-color: #0F5132;
+  color: #161614;
 }
 html.dark .city-sub-btn:hover {
-  border-color: #34D399;
-  color: #34D399;
+  border-color: #4ADE80;
+  color: #F2F1EC;
 }
 
 /* Subtle section entrance */
-@keyframes fadeSlide {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .tab-panel:not(.hidden) {
-  animation: fadeSlide 0.22s ease-out;
+  animation: fadeIn 0.16s ease-out;
 }
 
-/* Map Styling (Web-first taller viewport) */
+/* Map Styling */
 #issueMap {
   height: 420px;
   width: 100%;
-  border-radius: 0.875rem;
+  border-radius: 0.5rem;
   z-index: 1;
 }
 @media (min-width: 1024px) {
   #issueMap { height: 560px; }
 }
 html.dark .leaflet-tile {
-  filter: brightness(0.65) invert(1) contrast(1.12) hue-rotate(195deg) saturate(0.45);
+  filter: brightness(0.65) invert(1) contrast(1.1) hue-rotate(195deg) saturate(0.35);
 }
 html.dark .leaflet-container {
-  background: #0B1110;
+  background: #121211;
 }
 
 /* Focus rings */
 input:focus, select:focus, textarea:focus, button:focus-visible {
-  outline: 2px solid rgba(6, 95, 70, 0.65);
+  outline: 2px solid #0F5132;
   outline-offset: 1px;
 }
 html.dark input:focus, html.dark select:focus, html.dark textarea:focus, html.dark button:focus-visible {
-  outline: 2px solid rgba(52, 211, 153, 0.7);
+  outline: 2px solid #4ADE80;
 }
 
-/* Smooth progress bar */
 .progress-bar-fill {
-  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.4s ease;
 }
 
-/* Custom scrollbars */
+/* Scrollbars */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
-html.dark ::-webkit-scrollbar-thumb { background: #1F2E2B; }
+::-webkit-scrollbar-thumb { background: #D4D1C7; border-radius: 9999px; }
+html.dark ::-webkit-scrollbar-thumb { background: #2E2E29; }
 
 /* Admin Sidebar Active State */
 .admin-nav-btn {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   width: 100%;
-  padding: 0.7rem 0.9rem;
-  border-radius: 0.65rem;
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: #CBD5E1;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: #A3A198;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .admin-nav-btn:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #F2F1EC;
 }
 .admin-nav-btn.is-active {
-  background-color: #065F46;
+  background-color: #0F5132;
   color: #FFFFFF;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-/* Sovereign Editorial Hero Surface */
-.hero-surface {
-  position: relative;
-  overflow: hidden;
-  background-color: #FFFFFF;
-  background-image:
-    linear-gradient(135deg, rgba(248, 249, 246, 0.92) 0%, rgba(255, 255, 255, 0.78) 55%, rgba(236, 253, 245, 0.85) 100%),
-    url('/assets/hero-banner.png');
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-}
-html.dark .hero-surface {
-  background-color: #131D1B;
-  background-image:
-    linear-gradient(135deg, rgba(11, 17, 16, 0.92) 0%, rgba(19, 29, 27, 0.84) 55%, rgba(6, 78, 59, 0.78) 100%),
-    url('/assets/hero-banner.png');
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-}
