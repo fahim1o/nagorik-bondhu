@@ -450,3 +450,26 @@ Object.assign(FULL_BN_TO_EN, {
 Object.assign(FULL_BN_PLACEHOLDERS, {
   "সেবা খুঁজুন (পাসপোর্ট, NID, নামজারি)...": "Search service (Passport, NID, Mutation)..."
 });
+
+
+Object.assign(FULL_BN_TO_EN, {
+  "জনপ্রিয় রুট বাছাই করুন অথবা দূরত্ব লিখে সরকারি ভাড়া ও হাফ পাস যাচাই করুন।": "Pick a popular route or enter distance to verify official BRTA fare & student half pass.",
+  "জনপ্রিয় রুট (দ্রুত নির্বাচন)": "Popular Routes (Quick Select)",
+  "-- নিজের মতো দূরত্ব লিখুন --": "-- Enter custom distance --",
+  "বাসের ধরন ও সরকারি রেট": "Bus Type & Official Rate",
+  "ঢাকা ও চট্টগ্রাম মহানগর বাস (৳২.৪২ / কি.মি. · সর্বনিম্ন ৳১০)": "Dhaka & Ctg Metro Bus (৳2.42/km · Min ৳10)",
+  "মহানগর মিনিবাস (৳২.৩২ / কি.মি. · সর্বনিম্ন ৳৮)": "Metro Minibus (৳2.32/km · Min ৳8)",
+  "🎓 শিক্ষার্থী হাফ পাস (৫০% ছাড় — আইডি কার্ডসহ)": "🎓 Student Half Pass (50% Off — with Student ID)",
+  "📍 নিরাপদ যাত্রা GPS SOS": "📍 Safe Commute GPS SOS",
+  "জরুরি মুহূর্তে এক ক্লিকে আপনার লাইভ Google Maps লোকেশন ও গাড়ির তথ্য পরিবার বা ৯৯৯-এ পাঠান।": "Send your live Google Maps location & vehicle info to family or 999 in one tap.",
+  "বিশ্বস্ত জরুরি কন্টাক্ট নম্বর": "Trusted Emergency Contact",
+  "💾 সেভ": "💾 Save",
+  "গাড়ি / বাসের নাম ও নম্বর (ঐচ্ছিক — নিরাপত্তার জন্য)": "Bus / Vehicle Name & Number (Optional)",
+  "💬 WhatsApp লোকেশন": "💬 WhatsApp Location",
+  "📋 লোকেশন কপি": "📋 Copy Location",
+  "📞 সরাসরি জাতীয় জরুরি সেবা ৯৯৯ কল করুন": "📞 Call National Emergency 999 Directly"
+});
+Object.assign(FULL_BN_PLACEHOLDERS, {
+  "পরিবার/বন্ধুর নম্বর (খালি রাখলে 999)": "Family/Friend number (blank = 999)",
+  "যেমন: প্রজাপতি বাস, ঢাকা মেট্রো ব-১১-৪৫২১": "e.g., Projapoti Bus, Dhaka Metro Ba-11-4521"
+});

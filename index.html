@@ -751,24 +751,84 @@
     <section id="tab-commute" class="tab-panel hidden space-y-5">
       <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-bold text-civic-primary dark:text-emerald-400 hover:underline">← সকল সেবায় ফিরে যান</button>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-3">
-          <h2 class="text-xl font-extrabold">🚌 BRTA বাস ভাড়া যাচাইকারী</h2>
-          <select id="brtaCity" onchange="Services.calcBrtaFare()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
-            <option value="2.42">ঢাকা ও চট্টগ্রাম মহানগর (৳২.৪২ / কি.মি.)</option>
-            <option value="2.12">দূরপাল্লার বাস (৳২.১২ / কি.মি.)</option>
-          </select>
-          <div class="grid grid-cols-2 gap-3">
-            <input id="brtaKm" type="number" value="8" oninput="Services.calcBrtaFare()" placeholder="দূরত্ব (কি.মি.)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
-            <input id="brtaCharged" type="number" value="30" oninput="Services.calcBrtaFare()" placeholder="নেওয়া ভাড়া (৳)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+        <!-- Left: Realistic BRTA Bus Fare Verifier -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-3.5">
+          <div>
+            <h2 class="text-xl font-extrabold">🚌 BRTA বাস ভাড়া যাচাইকারী</h2>
+            <p class="text-xs text-slate-500 mt-0.5">জনপ্রিয় রুট বাছাই করুন অথবা দূরত্ব লিখে সরকারি ভাড়া ও হাফ পাস যাচাই করুন।</p>
           </div>
-          <div id="brtaResultBox" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1"></div>
+
+          <div>
+            <label for="brtaPreset" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">জনপ্রিয় রুট (দ্রুত নির্বাচন)</label>
+            <select id="brtaPreset" onchange="Services.applyBrtaPreset()" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm">
+              <option value="">-- নিজের মতো দূরত্ব লিখুন --</option>
+              <option value="2.42|7|মিরপুর-১০ → ফার্মগেট">মিরপুর-১০ → ফার্মগেট (৭ কি.মি.)</option>
+              <option value="2.42|17|উত্তরা → শাহবাগ">উত্তরা → শাহবাগ (১৭ কি.মি.)</option>
+              <option value="2.42|17|সাভার → গাবতলী">সাভার → গাবতলী (১৭ কি.মি.)</option>
+              <option value="2.42|10|মিরপুর-১০ → মতিঝিল">মিরপুর-১০ → মতিঝিল (১০ কি.মি.)</option>
+              <option value="2.42|8|ধানমন্ডি → গুলিস্তান">ধানমন্ডি → গুলিস্তান (৮ কি.মি.)</option>
+              <option value="2.12|248|ঢাকা → চট্টগ্রাম">ঢাকা → চট্টগ্রাম (২৪৮ কি.মি.)</option>
+              <option value="2.12|242|ঢাকা → সিলেট">ঢাকা → সিলেট (২৪২ কি.মি.)</option>
+              <option value="2.12|256|ঢাকা → রাজশাহী">ঢাকা → রাজশাহী (২৫৬ কি.মি.)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="brtaCity" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">বাসের ধরন ও সরকারি রেট</label>
+            <select id="brtaCity" onchange="Services.calcBrtaFare()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
+              <option value="2.42">ঢাকা ও চট্টগ্রাম মহানগর বাস (৳২.৪২ / কি.মি. · সর্বনিম্ন ৳১০)</option>
+              <option value="2.32">মহানগর মিনিবাস (৳২.৩২ / কি.মি. · সর্বনিম্ন ৳৮)</option>
+              <option value="2.12">দূরপাল্লার বাস (৳২.১২ / কি.মি.)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="brtaKm" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">দূরত্ব (কি.মি.)</label>
+              <input id="brtaKm" type="number" min="1" value="8" oninput="Services.calcBrtaFare()" placeholder="দূরত্ব (কি.মি.)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-mono font-bold" />
+            </div>
+            <div>
+              <label for="brtaCharged" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">নেওয়া ভাড়া (৳)</label>
+              <input id="brtaCharged" type="number" min="0" value="30" oninput="Services.calcBrtaFare()" placeholder="নেওয়া ভাড়া (৳)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-mono font-bold" />
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-xs sm:text-sm font-bold text-civic-primary dark:text-emerald-300 cursor-pointer select-none">
+            <input id="brtaHalfPass" type="checkbox" onchange="Services.calcBrtaFare()" class="accent-[#047857] w-4 h-4" />
+            <span>🎓 শিক্ষার্থী হাফ পাস (৫০% ছাড় — আইডি কার্ডসহ)</span>
+          </label>
+
+          <div id="brtaResultBox" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2"></div>
         </div>
 
-        <div class="p-5 rounded-2xl bg-red-50/70 dark:bg-red-950/25 border border-red-200 dark:border-red-900 shadow-card space-y-3">
-          <h2 class="text-xl font-extrabold text-civic-crimson dark:text-red-400">📍 নিরাপদ যাত্রা GPS SOS SMS</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300">জরুরি মুহূর্তে এক ক্লিকে আপনার বর্তমান Google Maps লোকেশনসহ SMS পাঠান।</p>
-          <input id="sosContact" type="tel" placeholder="জরুরি কন্টাক্ট নম্বর (খালি রাখলে 999)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
-          <button onclick="Services.sendSosLocation()" class="w-full py-3 rounded-xl bg-civic-crimson hover:bg-red-800 text-white text-sm font-bold shadow-sm">🚨 লাইভ GPS লোকেশন SMS পাঠান</button>
+        <!-- Right: Realistic Safe Commute GPS SOS -->
+        <div class="p-5 rounded-2xl bg-red-50/70 dark:bg-red-950/25 border border-red-200 dark:border-red-900 shadow-card space-y-3.5 h-fit">
+          <div>
+            <h2 class="text-xl font-extrabold text-civic-crimson dark:text-red-400">📍 নিরাপদ যাত্রা GPS SOS</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">জরুরি মুহূর্তে এক ক্লিকে আপনার লাইভ Google Maps লোকেশন ও গাড়ির তথ্য পরিবার বা ৯৯৯-এ পাঠান।</p>
+          </div>
+
+          <div>
+            <label for="sosContact" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">বিশ্বস্ত জরুরি কন্টাক্ট নম্বর</label>
+            <div class="flex gap-2">
+              <input id="sosContact" type="tel" placeholder="পরিবার/বন্ধুর নম্বর (খালি রাখলে 999)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+              <button type="button" onclick="Services.saveTrustedSosContact()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-civic-primary text-white text-xs font-bold shrink-0 transition">💾 সেভ</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="sosVehicleNote" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">গাড়ি / বাসের নাম ও নম্বর (ঐচ্ছিক — নিরাপত্তার জন্য)</label>
+            <input id="sosVehicleNote" type="text" placeholder="যেমন: প্রজাপতি বাস, ঢাকা মেট্রো ব-১১-৪৫২১" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <button type="button" onclick="Services.sendSosLocation('sms')" class="w-full py-3 rounded-xl bg-civic-crimson hover:bg-red-800 text-white text-sm font-bold shadow-sm transition">🚨 লাইভ GPS লোকেশন SMS পাঠান</button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="Services.sendSosLocation('whatsapp')" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">💬 WhatsApp লোকেশন</button>
+              <button type="button" onclick="Services.sendSosLocation('copy')" class="py-2.5 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-civic-primary text-xs font-bold transition">📋 লোকেশন কপি</button>
+            </div>
+            <a href="tel:999" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-civic-crimson text-white text-xs font-bold transition">📞 সরাসরি জাতীয় জরুরি সেবা ৯৯৯ কল করুন</a>
+          </div>
         </div>
       </div>
     </section>

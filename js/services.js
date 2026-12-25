@@ -1575,37 +1575,126 @@ const Services = {
     document.getElementById('rentOutputBox').classList.remove('hidden');
   },
 
+  applyBrtaPreset() {
+    const val = document.getElementById('brtaPreset')?.value || '';
+    if (!val) return;
+    const [rate, km] = val.split('|');
+    const cityEl = document.getElementById('brtaCity');
+    const kmEl = document.getElementById('brtaKm');
+    if (cityEl && rate) cityEl.value = rate;
+    if (kmEl && km) kmEl.value = km;
+    this.calcBrtaFare();
+  },
+
+  reportBusOvercharge(official, charged, diff, km) {
+    const isBn = Store.state.lang === 'bn';
+    const presetVal = document.getElementById('brtaPreset')?.value || '';
+    const routeName = presetVal ? presetVal.split('|')[2] : `${km} কি.মি. রুট`;
+    App.switchTab('complaints');
+    const catEl = document.getElementById('compCategory');
+    const descEl = document.getElementById('compDesc');
+    if (catEl) catEl.value = 'consumer';
+    if (descEl) {
+      descEl.value = isBn
+        ? `${routeName} (${km} কি.মি.) এ BRTA নির্ধারিত ভাড়া ৳${official} হলেও আমার কাছ থেকে ৳${charged} (৳${diff} অতিরিক্ত) আদায় করা হয়েছে।`
+        : `Overcharged on ${routeName} (${km} km): Official BRTA fare is BDT ${official}, but BDT ${charged} (BDT ${diff} extra) was collected.`;
+    }
+    this.analyzeComplaintEmergency();
+    App.toast(isBn ? '📝 অতিরিক্ত বাস ভাড়ার অভিযোগ ফর্ম প্রস্তুত হয়েছে!' : '📝 Overcharge complaint form pre-filled!');
+  },
+
   calcBrtaFare() {
     const rate = parseFloat(document.getElementById('brtaCity')?.value) || 2.42;
-    const km = parseFloat(document.getElementById('brtaKm')?.value) || 0;
-    const charged = parseFloat(document.getElementById('brtaCharged')?.value) || 0;
-    const official = Math.max(10, Math.round(km * rate));
+    const km = Math.max(0, parseFloat(document.getElementById('brtaKm')?.value) || 0);
+    const charged = Math.max(0, parseFloat(document.getElementById('brtaCharged')?.value) || 0);
+    const halfPass = Boolean(document.getElementById('brtaHalfPass')?.checked);
+    const minFare = rate === 2.32 ? 8 : 10;
+
+    let official = Math.max(minFare, Math.round(km * rate));
+    if (halfPass) official = Math.max(10, Math.round(official * 0.5));
     const diff = charged - official;
     const isBn = Store.state.lang === 'bn';
+
+    // Load saved trusted SOS contact if input is empty
+    const sosInp = document.getElementById('sosContact');
+    if (sosInp && !sosInp.value && Store.state.trustedSosContact) {
+      sosInp.value = Store.state.trustedSosContact;
+    }
 
     const box = document.getElementById('brtaResultBox');
     if (!box) return;
     box.innerHTML = `
-      <p class="font-bold text-sm">${isBn ? 'BRTA নির্ধারিত আনুষ্ঠানিক ভাড়া' : 'BRTA Official Fare'}: <span class="font-mono text-civic-primary dark:text-emerald-400">৳${official}</span></p>
-      <p class="text-sm ${diff > 0 ? 'text-civic-crimson font-bold' : 'text-civic-primary font-semibold'}">
+      <div class="flex items-center justify-between gap-2">
+        <p class="font-bold text-sm">${isBn ? 'BRTA নির্ধারিত আনুষ্ঠানিক ভাড়া' : 'BRTA Official Fare'}${halfPass ? (isBn ? ' (হাফ পাস)' : ' (Half Pass)') : ''}:</p>
+        <span class="font-mono text-lg font-extrabold text-civic-primary dark:text-emerald-400">৳${official}</span>
+      </div>
+      <p class="text-xs sm:text-sm ${diff > 0 ? 'text-civic-crimson font-bold' : 'text-civic-primary font-semibold'}">
         ${diff > 0
-          ? (isBn ? `অতিরিক্ত আদায়: ৳${diff} — ভোক্তা অধিকার (১৬১২১) বা BRTA-তে অভিযোগ করুন।` : `Overcharged by BDT ${diff} — Report to DNCRP (16121) or BRTA.`)
-          : (isBn ? 'ভাড়া নির্ধারিত সীমার মধ্যে আছে।' : 'Fare is within the official BRTA limit.')}
-      </p>`;
+          ? (isBn ? `⚠️ অতিরিক্ত আদায়: ৳${diff} — ভোক্তা অধিকার (১৬১২১) বা BRTA (১৬১০৭)-তে অভিযোগ করুন।` : `⚠️ Overcharged by BDT ${diff} — Report to DNCRP (16121) or BRTA (16107).`)
+          : (isBn ? '✅ ভাড়া সরকারি নির্ধারিত সীমার মধ্যে আছে।' : '✅ Fare is within the official BRTA limit.')}
+      </p>
+      ${diff > 0 ? `
+        <div class="pt-2 flex flex-wrap items-center gap-2">
+          <button type="button" onclick="Services.reportBusOvercharge(${official}, ${charged}, ${diff}, ${km})" class="px-3 py-1.5 rounded-lg bg-civic-crimson hover:bg-red-800 text-white text-xs font-bold transition">📝 ${isBn ? 'অভিযোগ ফর্মে রিপোর্ট করুন' : 'Report in Complaint Form'}</button>
+          <a href="tel:16107" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono font-bold">📞 BRTA 16107</a>
+          <a href="tel:16121" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono font-bold">📞 16121</a>
+        </div>` : ''}`;
   },
 
-  sendSosLocation() {
-    const num = Validator.normalizeBdPhone(document.getElementById('sosContact')?.value) || '999';
-    const triggerSms = (locStr) => {
-      window.location.href = `sms:${num}?body=${encodeURIComponent(`SOS EMERGENCY! I need immediate help. My location: ${locStr}`)}`;
+  saveTrustedSosContact() {
+    const isBn = Store.state.lang === 'bn';
+    const raw = (document.getElementById('sosContact')?.value || '').trim();
+    const num = Validator.normalizeBdPhone(raw);
+    if (!Validator.isValidBdPhone(num)) {
+      return App.toast(isBn ? 'সঠিক বাংলাদেশি মোবাইল নম্বর দিন (01XXXXXXXXX)।' : 'Enter a valid BD mobile number (01XXXXXXXXX).', 'warn');
+    }
+    Store.state.trustedSosContact = num;
+    Store.save();
+    document.getElementById('sosContact').value = num;
+    App.toast(isBn ? `💾 জরুরি কন্টাক্ট সেভ হয়েছে: ${num}` : `💾 Trusted SOS contact saved: ${num}`);
+  },
+
+  sendSosLocation(channel = 'sms') {
+    const isBn = Store.state.lang === 'bn';
+    const rawContact = (document.getElementById('sosContact')?.value || Store.state.trustedSosContact || '').trim();
+    const num = Validator.normalizeBdPhone(rawContact) || '999';
+    const vehicle = Validator.cleanText(document.getElementById('sosVehicleNote')?.value || '', 120);
+
+    const dispatch = (locStr) => {
+      const msg = isBn
+        ? `🚨 জরুরি সাহায্য প্রয়োজন (SOS)!${vehicle ? `
+🚌 গাড়ি/তথ্য: ${vehicle}` : ''}
+📍 আমার লাইভ লোকেশন: ${locStr}`
+        : `🚨 SOS EMERGENCY! I need immediate help.${vehicle ? `
+🚌 Vehicle: ${vehicle}` : ''}
+📍 Live Location: ${locStr}`;
+
+      if (channel === 'whatsapp') {
+        const waNum = Validator.isValidBdPhone(num) ? '88' + num : '';
+        const url = waNum
+          ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`
+          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else if (channel === 'copy') {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(msg).then(() => {
+            App.toast(isBn ? '📋 লাইভ GPS লোকেশন মেসেজ কপি হয়েছে!' : '📋 Live GPS SOS message copied!');
+          }).catch(() => {});
+        }
+      } else {
+        window.location.href = `sms:${num}?body=${encodeURIComponent(msg)}`;
+      }
     };
+
     if (navigator.geolocation) {
+      App.toast(isBn ? '📍 লাইভ GPS লোকেশন নেওয়া হচ্ছে...' : '📍 Fetching live GPS...');
       navigator.geolocation.getCurrentPosition(
-        (pos) => triggerSms(`https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`),
-        () => triggerSms('Bangladesh (GPS unavailable)')
+        (pos) => dispatch(`https://maps.google.com/?q=${pos.coords.latitude.toFixed(5)},${pos.coords.longitude.toFixed(5)}`),
+        () => dispatch('Bangladesh (GPS unavailable)'),
+        { enableHighAccuracy: true, timeout: 7000 }
       );
     } else {
-      triggerSms('Bangladesh');
+      dispatch('Bangladesh');
     }
   },
 
