@@ -3,8 +3,8 @@ tailwind.config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Manrope"', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
         civic: {
@@ -13,23 +13,12 @@ tailwind.config = {
           deep: '#022c22',
           soft: '#ecfdf5',
           crimson: '#b91c1c',
-        },
-        noir: {
-          0: '#000000',
-          1: '#181818',
-          2: '#1F1F1F',
-          3: '#272727',
-          4: '#313131',
-          warm: '#131209',
         }
       },
-      transitionTimingFunction: {
-        weighted: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      },
       boxShadow: {
-        card: '0 1px 2px rgba(0, 0, 0, 0.04)',
-        cardHover: '0 8px 24px -12px rgba(0, 0, 0, 0.14)',
-        nav: '0 8px 30px -12px rgba(0, 0, 0, 0.14)',
+        card: '0 1px 3px rgba(15,23,42,0.06), 0 6px 20px -10px rgba(15,23,42,0.08)',
+        cardHover: '0 10px 28px -12px rgba(4,120,87,0.22), 0 2px 6px rgba(15,23,42,0.05)',
+        nav: '0 -4px 20px -6px rgba(15,23,42,0.12)',
       }
     }
   }

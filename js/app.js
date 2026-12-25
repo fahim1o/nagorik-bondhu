@@ -128,10 +128,10 @@ const App = {
     const navKey = servicePages.includes(tabId) ? 'services' : tabId;
 
     document.querySelectorAll('.desktop-nav-link').forEach(btn => {
-      const active = btn.dataset.nav === navKey; btn.classList.toggle('is-active', active); if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+      btn.classList.toggle('is-active', btn.dataset.nav === navKey);
     });
     document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-      const active = btn.dataset.nav === navKey; btn.classList.toggle('is-active', active); if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+      btn.classList.toggle('is-active', btn.dataset.nav === navKey);
     });
 
     if (tabId === 'map') Services.initMap();
@@ -467,7 +467,7 @@ const App = {
     const isDark = Store.state.theme === 'dark';
     document.documentElement.classList.toggle('dark', isDark);
     const btn = document.getElementById('themeToggleBtn');
-    if (btn) btn.innerHTML = isDark ? '<i class="ph ph-sun text-base" aria-hidden="true"></i>' : '<i class="ph ph-moon text-base" aria-hidden="true"></i>';
+    if (btn) btn.textContent = isDark ? '☀️' : '🌙';
   },
 
   setFontScale(scale) {

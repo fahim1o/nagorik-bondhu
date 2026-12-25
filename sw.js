@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nagorikbondhu-pwa-v2';
+const CACHE_NAME = 'nagorikbondhu-pwa-v1';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -13,9 +13,7 @@ const CORE_ASSETS = [
   '/js/store.js',
   '/js/services.js',
   '/js/app.js',
-  '/js/chatbot.js',
-  '/js/design-motion.js',
-  '/404.html'
+  '/js/chatbot.js'
 ];
 
 const OFFLINE_SOS_HTML = `<!DOCTYPE html>
