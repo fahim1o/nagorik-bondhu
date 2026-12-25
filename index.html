@@ -68,288 +68,199 @@
 
     <!-- ===================== TAB 1: HOME ===================== -->
     <section id="tab-home" class="tab-panel space-y-8">
-      <!-- Clean Editorial Hero with Universal Search & Emergency SOS -->
-      <div class="hero-surface rounded-[28px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-11 shadow-hero">
-        <div class="max-w-3xl mx-auto text-center space-y-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-emerald-950/80 backdrop-blur-sm border border-emerald-600/20 shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span data-i18n="heroBadge" class="text-civic-primary dark:text-emerald-300 text-xs font-bold tracking-wide">১২ সিটি কর্পোরেশন · ৬৪ জেলা</span>
-          </div>
-
-          <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.22]">বাংলাদেশের সকল নাগরিক সেবা, এখন এক প্ল্যাটফর্মে</h1>
-          <p data-i18n="heroSub" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto leading-relaxed">জরুরি সাহায্য, অভিযোগ দাখিল, সিটি টিকিট, সরকারি ফি ও রক্তদাতা খুঁজুন সহজেই।</p>
+      <!-- Clean Hero with Universal Search & Emergency SOS -->
+      <div class="hero-surface rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-card">
+        <div class="max-w-3xl mx-auto text-center space-y-4">
+          <span data-i18n="heroBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-civic-primary/20 text-civic-primary dark:text-emerald-300 text-xs font-bold">১২ সিটি কর্পোরেশন · ৬৪ জেলা</span>
+          <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">বাংলাদেশের সকল নাগরিক সেবা, এখন এক প্ল্যাটফর্মে</h1>
+          <p data-i18n="heroSub" class="text-sm sm:text-base text-slate-600 dark:text-slate-400">জরুরি সাহায্য, অভিযোগ দাখিল, সিটি টিকিট, সরকারি ফি ও রক্তদাতা খুঁজুন সহজেই।</p>
 
           <!-- Universal Search Bar -->
-          <div class="relative max-w-2xl mx-auto pt-1 text-left">
-            <div class="flex items-center bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-2 border-slate-200/90 dark:border-slate-700 focus-within:border-civic-primary focus-within:ring-4 focus-within:ring-emerald-500/10 rounded-2xl px-4 py-3 shadow-md transition">
-              <span class="text-slate-400 mr-3 text-lg">🔍</span>
-              <input id="heroSearchInput" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="খুঁজুন: পাসপোর্ট ফি, ৯৯৯, জিডি, রক্তদাতা, ভাড়া, ম্যাপ..." class="w-full bg-transparent text-sm sm:text-base text-slate-900 dark:text-slate-100 focus:outline-none placeholder:text-slate-400" />
+          <div class="relative max-w-2xl mx-auto pt-2 text-left">
+            <div class="flex items-center bg-slate-50 dark:bg-slate-950 border-2 border-slate-200 dark:border-slate-700 focus-within:border-civic-primary rounded-2xl px-4 py-2.5 shadow-sm transition">
+              <span class="text-slate-400 mr-2.5 text-lg">🔍</span>
+              <input id="heroSearchInput" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="খুঁজুন: পাসপোর্ট ফি, ৯৯৯, জিডি, রক্তদাতা, ভাড়া, ম্যাপ..." class="w-full bg-transparent text-sm sm:text-base focus:outline-none placeholder:text-slate-400" />
             </div>
             <div id="heroSearchResults" class="hidden absolute left-0 right-0 top-full mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl overflow-hidden z-30"></div>
           </div>
 
           <!-- Primary Action Buttons -->
           <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-            <button onclick="App.openSosModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-civic-crimson hover:bg-red-800 text-white text-sm font-bold shadow-md shadow-red-600/20 hover:-translate-y-0.5 transition">
+            <button onclick="App.openSosModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-civic-crimson hover:bg-red-800 text-white text-sm font-bold shadow-sm transition">
               <span>🚨</span><span data-i18n="sosBtn">জরুরি SOS / ৯৯৯</span>
             </button>
-            <button onclick="App.switchTab('complaints')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-sm font-bold shadow-md shadow-emerald-700/20 hover:-translate-y-0.5 transition">
+            <button onclick="App.switchTab('complaints')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-sm font-bold shadow-sm transition">
               <span>📝</span><span data-i18n="quickComplaint">অভিযোগ দাখিল</span>
             </button>
-            <button onclick="App.switchTab('cityhub')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/90 dark:bg-slate-800/90 hover:bg-white dark:hover:bg-slate-700 border border-slate-200/90 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold shadow-sm hover:-translate-y-0.5 transition">
+            <button onclick="App.switchTab('cityhub')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold transition">
               <span>🏙️</span><span data-i18n="quickCity">সিটি ও জেলা হাব</span>
             </button>
-            <button onclick="App.switchTab('health')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/90 dark:bg-slate-800/90 hover:bg-white dark:hover:bg-slate-700 border border-slate-200/90 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold shadow-sm hover:-translate-y-0.5 transition">
+            <button onclick="App.switchTab('health')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold transition">
               <span>🩸</span><span data-i18n="quickBlood">রক্তদাতা</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- 6 Primary Service Cards with Custom Visual Artwork -->
+      <!-- 6 Primary Service Cards -->
       <div class="space-y-4">
         <div class="flex items-center justify-between">
-          <h2 data-i18n="popularServices" class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">জনপ্রিয় নাগরিক সেবাসমূহ</h2>
-          <button onclick="App.switchTab('services')" data-i18n="viewAllBtn" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-xs sm:text-sm font-bold text-civic-primary dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition">সব দেখুন →</button>
+          <h2 data-i18n="popularServices" class="text-lg sm:text-xl font-bold">জনপ্রিয় নাগরিক সেবাসমূহ</h2>
+          <button onclick="App.switchTab('services')" data-i18n="viewAllBtn" class="text-xs sm:text-sm font-bold text-civic-primary dark:text-emerald-400 hover:underline">সব দেখুন →</button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <button onclick="App.switchTab('cityhub')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-            <div class="card-art-wrap h-32 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800 relative">
-              <img src="/assets/card-cityhub.svg" alt="City and District Hub" class="card-art-img w-full h-full object-cover" loading="lazy" />
-              <span class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-base">🏙️</span>
-            </div>
-            <div class="p-5 space-y-1.5 flex-1">
-              <h3 data-i18n="cardCityTitle" class="font-bold text-base text-slate-900 dark:text-white group-hover:text-civic-primary dark:group-hover:text-emerald-400 transition">সিটি ও জেলা সেবা হাব</h3>
-              <p data-i18n="cardCityDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">১২ সিটি কর্পোরেশন, ২৪ ঘণ্টা টিকিট, ট্যাক্স, মশক নিধন ও প্রকল্প।</p>
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <button onclick="App.switchTab('cityhub')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-2xl flex items-center justify-center">🏙️</div>
+            <h3 data-i18n="cardCityTitle" class="font-bold text-base">সিটি ও জেলা সেবা হাব</h3>
+            <p data-i18n="cardCityDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">১২ সিটি কর্পোরেশন, ২৪ ঘণ্টা টিকিট, ট্যাক্স, মশক নিধন ও প্রকল্প।</p>
           </button>
 
-          <button onclick="App.switchTab('complaints')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-            <div class="card-art-wrap h-32 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800 relative">
-              <img src="/assets/card-complaints.svg" alt="Complaints and Resolution" class="card-art-img w-full h-full object-cover" loading="lazy" />
-              <span class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-base">📝</span>
-            </div>
-            <div class="p-5 space-y-1.5 flex-1">
-              <h3 data-i18n="cardCompTitle" class="font-bold text-base text-slate-900 dark:text-white group-hover:text-civic-primary dark:group-hover:text-emerald-400 transition">অভিযোগ ও প্রতিকার</h3>
-              <p data-i18n="cardCompDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">আনুষ্ঠানিক অভিযোগ ড্রাফট, ট্র্যাকিং ও আইনি সহায়তা।</p>
-            </div>
+          <button onclick="App.switchTab('complaints')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-2xl flex items-center justify-center">📝</div>
+            <h3 data-i18n="cardCompTitle" class="font-bold text-base">অভিযোগ ও প্রতিকার</h3>
+            <p data-i18n="cardCompDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">আনুষ্ঠানিক অভিযোগ ড্রাফট, ট্র্যাকিং ও আইনি সহায়তা।</p>
           </button>
 
-          <button onclick="App.switchTab('map')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-            <div class="card-art-wrap h-32 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800 relative">
-              <img src="/assets/card-map.svg" alt="Live Issue Map" class="card-art-img w-full h-full object-cover" loading="lazy" />
-              <span class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-base">🗺️</span>
-            </div>
-            <div class="p-5 space-y-1.5 flex-1">
-              <h3 data-i18n="cardMapTitle" class="font-bold text-base text-slate-900 dark:text-white group-hover:text-civic-primary dark:group-hover:text-emerald-400 transition">লাইভ সমস্যা মানচিত্র</h3>
-              <p data-i18n="cardMapDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">রাস্তা, বর্জ্য বা ড্রেনেজ সমস্যা ম্যাপে পিন ও আপভোট করুন।</p>
-            </div>
+          <button onclick="App.switchTab('map')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-2xl flex items-center justify-center">🗺️</div>
+            <h3 data-i18n="cardMapTitle" class="font-bold text-base">লাইভ সমস্যা মানচিত্র</h3>
+            <p data-i18n="cardMapDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">রাস্তা, বর্জ্য বা ড্রেনেজ সমস্যা ম্যাপে পিন ও আপভোট করুন।</p>
           </button>
 
-          <button onclick="App.switchTab('health')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-            <div class="card-art-wrap h-32 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800 relative">
-              <img src="/assets/card-health.svg" alt="Health and Blood Donors" class="card-art-img w-full h-full object-cover" loading="lazy" />
-              <span class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-base">🩸</span>
-            </div>
-            <div class="p-5 space-y-1.5 flex-1">
-              <h3 data-i18n="cardHealthTitle" class="font-bold text-base text-slate-900 dark:text-white group-hover:text-civic-crimson dark:group-hover:text-red-400 transition">স্বাস্থ্য ও রক্তদাতা</h3>
-              <p data-i18n="cardHealthDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">ভেরিফায়েড রক্তদাতা খুঁজুন ও সরকারি হাসপাতালের টেস্ট ফি দেখুন।</p>
-            </div>
+          <button onclick="App.switchTab('health')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+            <div class="w-11 h-11 rounded-xl bg-red-50 dark:bg-red-950/40 text-2xl flex items-center justify-center">🩸</div>
+            <h3 data-i18n="cardHealthTitle" class="font-bold text-base">স্বাস্থ্য ও রক্তদাতা</h3>
+            <p data-i18n="cardHealthDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ভেরিফায়েড রক্তদাতা খুঁজুন ও সরকারি হাসপাতালের টেস্ট ফি দেখুন।</p>
           </button>
 
-          <button onclick="App.switchTab('fees')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-            <div class="card-art-wrap h-32 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800 relative">
-              <img src="/assets/card-fees.svg" alt="Government Fees and Documents" class="card-art-img w-full h-full object-cover" loading="lazy" />
-              <span class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-base">🪪</span>
-            </div>
-            <div class="p-5 space-y-1.5 flex-1">
-              <h3 data-i18n="cardFeesTitle" class="font-bold text-base text-slate-900 dark:text-white group-hover:text-civic-primary dark:group-hover:text-emerald-400 transition">সরকারি ফি ও কাগজপত্র</h3>
-              <p data-i18n="cardFeesDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">পাসপোর্ট, NID, জন্ম নিবন্ধন ও ড্রাইভিং লাইসেন্সের সরকারি ফি।</p>
-            </div>
+          <button onclick="App.switchTab('fees')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-2xl flex items-center justify-center">🪪</div>
+            <h3 data-i18n="cardFeesTitle" class="font-bold text-base">সরকারি ফি ও কাগজপত্র</h3>
+            <p data-i18n="cardFeesDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">পাসপোর্ট, NID, জন্ম নিবন্ধন ও ড্রাইভিং লাইসেন্সের সরকারি ফি।</p>
           </button>
 
-          <button onclick="App.switchTab('legal')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-            <div class="card-art-wrap h-32 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800 relative">
-              <img src="/assets/card-legal.svg" alt="Police GD and Legal Aid" class="card-art-img w-full h-full object-cover" loading="lazy" />
-              <span class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-base">⚖️</span>
-            </div>
-            <div class="p-5 space-y-1.5 flex-1">
-              <h3 data-i18n="cardLegalTitle" class="font-bold text-base text-slate-900 dark:text-white group-hover:text-civic-primary dark:group-hover:text-emerald-400 transition">পুলিশ জিডি ও আইনি সহায়তা</h3>
-              <p data-i18n="cardLegalDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">হারানো মোবাইল/NID জিডি ড্রাফট ও বিনামূল্যে আইনি হেল্পলাইন ১৬৪৩০।</p>
-            </div>
+          <button onclick="App.switchTab('legal')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-2xl flex items-center justify-center">⚖️</div>
+            <h3 data-i18n="cardLegalTitle" class="font-bold text-base">পুলিশ জিডি ও আইনি সহায়তা</h3>
+            <p data-i18n="cardLegalDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">হারানো মোবাইল/NID জিডি ড্রাফট ও বিনামূল্যে আইনি হেল্পলাইন ১৬৪৩০।</p>
           </button>
         </div>
       </div>
 
-      <!-- Compact More Tools Row with Visual Thumbnails -->
+      <!-- Compact More Tools Row -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <button onclick="App.switchTab('land')" class="service-card group text-left p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex items-center gap-3.5">
-          <div class="card-art-wrap w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-slate-100 dark:border-slate-800">
-            <img src="/assets/card-land.svg" alt="Land and Rent" class="card-art-img w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="min-w-0">
-            <h4 data-i18n="cardLandTitle" class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-civic-primary transition truncate">জমি ও বাড়িভাড়া চুক্তি</h4>
-            <p data-i18n="cardLandDesc" class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">শতক-কাঠা-বিঘা ও ভাড়াটিয়া চুক্তিপত্র</p>
+        <button onclick="App.switchTab('land')" class="service-card text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
+          <span class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-xl flex items-center justify-center shrink-0">📐</span>
+          <div>
+            <h4 data-i18n="cardLandTitle" class="font-bold text-sm">জমি ও বাড়িভাড়া চুক্তি</h4>
+            <p data-i18n="cardLandDesc" class="text-xs text-slate-500">শতক-কাঠা-বিঘা ও ভাড়াটিয়া চুক্তিপত্র</p>
           </div>
         </button>
 
-        <button onclick="App.switchTab('commute')" class="service-card group text-left p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex items-center gap-3.5">
-          <div class="card-art-wrap w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-slate-100 dark:border-slate-800">
-            <img src="/assets/card-commute.svg" alt="Safe Commute" class="card-art-img w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="min-w-0">
-            <h4 data-i18n="cardCommuteTitle" class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-civic-primary transition truncate">বাস ভাড়া ও নিরাপদ যাত্রা</h4>
-            <p data-i18n="cardCommuteDesc" class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">BRTA ভাড়া যাচাই ও GPS SOS SMS</p>
+        <button onclick="App.switchTab('commute')" class="service-card text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
+          <span class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-xl flex items-center justify-center shrink-0">🚌</span>
+          <div>
+            <h4 data-i18n="cardCommuteTitle" class="font-bold text-sm">বাস ভাড়া ও নিরাপদ যাত্রা</h4>
+            <p data-i18n="cardCommuteDesc" class="text-xs text-slate-500">BRTA ভাড়া যাচাই ও GPS SOS SMS</p>
           </div>
         </button>
 
-        <button onclick="App.switchTab('market')" class="service-card group text-left p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex items-center gap-3.5">
-          <div class="card-art-wrap w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-slate-100 dark:border-slate-800">
-            <img src="/assets/card-market.svg" alt="Market Prices" class="card-art-img w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="min-w-0">
-            <h4 data-i18n="cardMarketTitle" class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-civic-primary transition truncate">বাজারদর ও সিন্ডিকেট রিপোর্ট</h4>
-            <p data-i18n="cardMarketDesc" class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">TCB দর যাচাই ও ১৬১২১ অভিযোগ</p>
+        <button onclick="App.switchTab('market')" class="service-card text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
+          <span class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-xl flex items-center justify-center shrink-0">🛒</span>
+          <div>
+            <h4 data-i18n="cardMarketTitle" class="font-bold text-sm">বাজারদর ও সিন্ডিকেট রিপোর্ট</h4>
+            <p data-i18n="cardMarketDesc" class="text-xs text-slate-500">TCB দর যাচাই ও ১৬১২১ অভিযোগ</p>
           </div>
         </button>
 
-        <button onclick="App.switchTab('leaderboard')" class="service-card group text-left p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex items-center gap-3.5">
-          <div class="card-art-wrap w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-slate-100 dark:border-slate-800">
-            <img src="/assets/card-leaderboard.svg" alt="Citizen Leaderboard" class="card-art-img w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="min-w-0">
-            <h4 data-i18n="cardLeaderTitle" class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-civic-primary transition truncate">নাগরিক লিডারবোর্ড ও কুইজ</h4>
-            <p data-i18n="cardLeaderDesc" class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">পয়েন্ট, সাপ্তাহিক মিশন ও জেলা র‍্যাংকিং</p>
+        <button onclick="App.switchTab('leaderboard')" class="service-card text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
+          <span class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-xl flex items-center justify-center shrink-0">🏆</span>
+          <div>
+            <h4 data-i18n="cardLeaderTitle" class="font-bold text-sm">নাগরিক লিডারবোর্ড ও কুইজ</h4>
+            <p data-i18n="cardLeaderDesc" class="text-xs text-slate-500">পয়েন্ট, সাপ্তাহিক মিশন ও জেলা র‍্যাংকিং</p>
           </div>
         </button>
       </div>
 
       <!-- Live Civic Activity KPI Strip -->
-      <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card space-y-4">
+      <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-4">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-            <h2 data-i18n="kpiTitle" class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">আমার ও জাতীয় অভিযোগের সংক্ষিপ্ত চিত্র</h2>
-          </div>
+          <h2 data-i18n="kpiTitle" class="font-bold text-base sm:text-lg">আমার ও জাতীয় অভিযোগের সংক্ষিপ্ত চিত্র</h2>
           <button onclick="App.switchTab('complaints')" data-i18n="detailsBtn" class="text-xs font-bold text-civic-primary dark:text-emerald-400 hover:underline">বিস্তারিত →</button>
         </div>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="kpi-tile p-4 rounded-xl bg-slate-50/90 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 border-t-4 border-t-slate-500">
-            <p data-i18n="kpiTotal" class="text-xs font-semibold text-slate-500 dark:text-slate-400">মোট অভিযোগ</p>
-            <p id="kpiTotal" class="text-2xl sm:text-3xl font-mono font-extrabold text-slate-900 dark:text-white mt-1">0</p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+            <p data-i18n="kpiTotal" class="text-xs font-semibold text-slate-500">মোট অভিযোগ</p>
+            <p id="kpiTotal" class="text-2xl font-mono font-extrabold mt-1">0</p>
           </div>
-          <div class="kpi-tile p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 border-t-4 border-t-amber-500">
+          <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50">
             <p data-i18n="kpiPending" class="text-xs font-semibold text-amber-700 dark:text-amber-400">বিবেচনাধীন</p>
-            <p id="kpiPending" class="text-2xl sm:text-3xl font-mono font-extrabold text-amber-700 dark:text-amber-300 mt-1">0</p>
+            <p id="kpiPending" class="text-2xl font-mono font-extrabold text-amber-700 dark:text-amber-300 mt-1">0</p>
           </div>
-          <div class="kpi-tile p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/50 border-t-4 border-t-blue-500">
+          <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/50">
             <p data-i18n="kpiProgress" class="text-xs font-semibold text-blue-700 dark:text-blue-400">প্রক্রিয়াধীন</p>
-            <p id="kpiInProgress" class="text-2xl sm:text-3xl font-mono font-extrabold text-blue-700 dark:text-blue-300 mt-1">0</p>
+            <p id="kpiInProgress" class="text-2xl font-mono font-extrabold text-blue-700 dark:text-blue-300 mt-1">0</p>
           </div>
-          <div class="kpi-tile p-4 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-900/50 border-t-4 border-t-emerald-600">
+          <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/50">
             <p data-i18n="kpiResolved" class="text-xs font-semibold text-civic-primary dark:text-emerald-400">সমাধানকৃত</p>
-            <p id="kpiResolved" class="text-2xl sm:text-3xl font-mono font-extrabold text-civic-primary dark:text-emerald-300 mt-1">0</p>
+            <p id="kpiResolved" class="text-2xl font-mono font-extrabold text-civic-primary dark:text-emerald-300 mt-1">0</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================== TAB 2: ALL SERVICES DIRECTORY ===================== -->
-    <section id="tab-services" class="tab-panel hidden space-y-6">
+    <section id="tab-services" class="tab-panel hidden space-y-5">
       <div>
-        <h2 data-i18n="servicesDirTitle" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">সকল নাগরিক সেবা</h2>
-        <p data-i18n="servicesDirSub" class="text-sm text-slate-500 dark:text-slate-400 mt-1">প্রয়োজনীয় সেবা নির্বাচন করুন — সবকিছু বাংলা ও ইংরেজিতে সহজভাবে সাজানো।</p>
+        <h2 data-i18n="servicesDirTitle" class="text-2xl font-extrabold">সকল নাগরিক সেবা</h2>
+        <p data-i18n="servicesDirSub" class="text-sm text-slate-500 dark:text-slate-400">প্রয়োজনীয় সেবা নির্বাচন করুন — সবকিছু বাংলা ও ইংরেজিতে সহজভাবে সাজানো।</p>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <button onclick="App.switchTab('cityhub')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-          <div class="card-art-wrap h-28 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800">
-            <img src="/assets/card-cityhub.svg" alt="City Hub" class="card-art-img w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="p-5 space-y-1.5">
-            <h3 data-i18n="cardCityTitle" class="font-bold text-base group-hover:text-civic-primary transition">সিটি ও জেলা সেবা হাব</h3>
-            <p data-i18n="cardCityDesc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">১২ সিটি কর্পোরেশন, ২৪ ঘণ্টা টিকিট, ট্যাক্স, মশক নিধন ও প্রকল্প।</p>
-          </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <button onclick="App.switchTab('cityhub')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+          <span class="text-2xl">🏙️</span>
+          <h3 data-i18n="cardCityTitle" class="font-bold text-base">সিটি ও জেলা সেবা হাব</h3>
+          <p data-i18n="cardCityDesc" class="text-xs text-slate-500">১২ সিটি কর্পোরেশন, ২৪ ঘণ্টা টিকিট, ট্যাক্স, মশক নিধন ও প্রকল্প।</p>
         </button>
-
-        <button onclick="App.switchTab('health')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-          <div class="card-art-wrap h-28 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800">
-            <img src="/assets/card-health.svg" alt="Health & Blood" class="card-art-img w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="p-5 space-y-1.5">
-            <h3 data-i18n="cardHealthTitle" class="font-bold text-base group-hover:text-civic-crimson transition">স্বাস্থ্য ও রক্তদাতা</h3>
-            <p data-i18n="cardHealthDesc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">ভেরিফায়েড রক্তদাতা খুঁজুন ও সরকারি হাসপাতালের টেস্ট ফি দেখুন।</p>
-          </div>
+        <button onclick="App.switchTab('health')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+          <span class="text-2xl">🩸</span>
+          <h3 data-i18n="cardHealthTitle" class="font-bold text-base">স্বাস্থ্য ও রক্তদাতা</h3>
+          <p data-i18n="cardHealthDesc" class="text-xs text-slate-500">ভেরিফায়েড রক্তদাতা খুঁজুন ও সরকারি হাসপাতালের টেস্ট ফি দেখুন।</p>
         </button>
-
-        <button onclick="App.switchTab('fees')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-          <div class="card-art-wrap h-28 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800">
-            <img src="/assets/card-fees.svg" alt="Govt Fees" class="card-art-img w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="p-5 space-y-1.5">
-            <h3 data-i18n="cardFeesTitle" class="font-bold text-base group-hover:text-civic-primary transition">সরকারি ফি ও কাগজপত্র</h3>
-            <p data-i18n="cardFeesDesc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">পাসপোর্ট, NID, জন্ম নিবন্ধন ও ড্রাইভিং লাইসেন্সের সরকারি ফি।</p>
-          </div>
+        <button onclick="App.switchTab('fees')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+          <span class="text-2xl">🪪</span>
+          <h3 data-i18n="cardFeesTitle" class="font-bold text-base">সরকারি ফি ও কাগজপত্র</h3>
+          <p data-i18n="cardFeesDesc" class="text-xs text-slate-500">পাসপোর্ট, NID, জন্ম নিবন্ধন ও ড্রাইভিং লাইসেন্সের সরকারি ফি।</p>
         </button>
-
-        <button onclick="App.switchTab('legal')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-          <div class="card-art-wrap h-28 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800">
-            <img src="/assets/card-legal.svg" alt="Legal Aid" class="card-art-img w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="p-5 space-y-1.5">
-            <h3 data-i18n="cardLegalTitle" class="font-bold text-base group-hover:text-civic-primary transition">পুলিশ জিডি ও আইনি সহায়তা</h3>
-            <p data-i18n="cardLegalDesc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">হারানো মোবাইল/NID জিডি ড্রাফট ও বিনামূল্যে আইনি হেল্পলাইন ১৬৪৩০।</p>
-          </div>
+        <button onclick="App.switchTab('legal')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+          <span class="text-2xl">⚖️</span>
+          <h3 data-i18n="cardLegalTitle" class="font-bold text-base">পুলিশ জিডি ও আইনি সহায়তা</h3>
+          <p data-i18n="cardLegalDesc" class="text-xs text-slate-500">হারানো মোবাইল/NID জিডি ড্রাফট ও বিনামূল্যে আইনি হেল্পলাইন ১৬৪৩০।</p>
         </button>
-
-        <button onclick="App.switchTab('land')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-          <div class="card-art-wrap h-28 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800">
-            <img src="/assets/card-land.svg" alt="Land & Rent" class="card-art-img w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="p-5 space-y-1.5">
-            <h3 data-i18n="cardLandTitle" class="font-bold text-base group-hover:text-civic-primary transition">জমি ও বাড়িভাড়া চুক্তি</h3>
-            <p data-i18n="cardLandDesc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">শতক-কাঠা-বিঘা হিসাব ও আদর্শ ভাড়াটিয়া চুক্তিপত্র তৈরি।</p>
-          </div>
+        <button onclick="App.switchTab('land')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+          <span class="text-2xl">📐</span>
+          <h3 data-i18n="cardLandTitle" class="font-bold text-base">জমি ও বাড়িভাড়া চুক্তি</h3>
+          <p data-i18n="cardLandDesc" class="text-xs text-slate-500">শতক-কাঠা-বিঘা হিসাব ও আদর্শ ভাড়াটিয়া চুক্তিপত্র তৈরি।</p>
         </button>
-
-        <button onclick="App.switchTab('commute')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-          <div class="card-art-wrap h-28 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800">
-            <img src="/assets/card-commute.svg" alt="Safe Commute" class="card-art-img w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="p-5 space-y-1.5">
-            <h3 data-i18n="cardCommuteTitle" class="font-bold text-base group-hover:text-civic-primary transition">বাস ভাড়া ও নিরাপদ যাত্রা</h3>
-            <p data-i18n="cardCommuteDesc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">BRTA আনুষ্ঠানিক ভাড়া যাচাই ও GPS লোকেশন SOS SMS।</p>
-          </div>
+        <button onclick="App.switchTab('commute')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+          <span class="text-2xl">🚌</span>
+          <h3 data-i18n="cardCommuteTitle" class="font-bold text-base">বাস ভাড়া ও নিরাপদ যাত্রা</h3>
+          <p data-i18n="cardCommuteDesc" class="text-xs text-slate-500">BRTA আনুষ্ঠানিক ভাড়া যাচাই ও GPS লোকেশন SOS SMS।</p>
         </button>
-
-        <button onclick="App.switchTab('market')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-          <div class="card-art-wrap h-28 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800">
-            <img src="/assets/card-market.svg" alt="Market Prices" class="card-art-img w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="p-5 space-y-1.5">
-            <h3 data-i18n="cardMarketTitle" class="font-bold text-base group-hover:text-civic-primary transition">বাজারদর ও সিন্ডিকেট রিপোর্ট</h3>
-            <p data-i18n="cardMarketDesc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">চাল, ডাল, তেল, পেঁয়াজ, ডিমের সরকারি/TCB দাম যাচাই ও ১ ক্লিকে ১৬১২১ অভিযোগ।</p>
-          </div>
+        <button onclick="App.switchTab('market')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+          <span class="text-2xl">🛒</span>
+          <h3 data-i18n="cardMarketTitle" class="font-bold text-base">বাজারদর ও সিন্ডিকেট রিপোর্ট</h3>
+          <p data-i18n="cardMarketDesc" class="text-xs text-slate-500">চাল, ডাল, তেল, পেঁয়াজ, ডিমের সরকারি/TCB দাম যাচাই ও ১ ক্লিকে ১৬১২১ অভিযোগ।</p>
         </button>
-
-        <button onclick="App.switchTab('leaderboard')" class="service-card group text-left rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card flex flex-col">
-          <div class="card-art-wrap h-28 w-full overflow-hidden border-b border-slate-100 dark:border-slate-800">
-            <img src="/assets/card-leaderboard.svg" alt="Leaderboard" class="card-art-img w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="p-5 space-y-1.5">
-            <h3 data-i18n="cardLeaderTitle" class="font-bold text-base group-hover:text-civic-primary transition">নাগরিক লিডারবোর্ড ও কুইজ</h3>
-            <p data-i18n="cardLeaderDesc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">পয়েন্ট অর্জন করুন, দৈনিক কুইজ খেলুন ও জেলার র‍্যাংক দেখুন।</p>
-          </div>
+        <button onclick="App.switchTab('leaderboard')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+          <span class="text-2xl">🏆</span>
+          <h3 data-i18n="cardLeaderTitle" class="font-bold text-base">নাগরিক লিডারবোর্ড ও কুইজ</h3>
+          <p data-i18n="cardLeaderDesc" class="text-xs text-slate-500">পয়েন্ট অর্জন করুন, দৈনিক কুইজ খেলুন ও জেলার র‍্যাংক দেখুন।</p>
         </button>
-
-        <button onclick="App.openSosModal()" class="service-card group text-left rounded-2xl bg-red-50/60 dark:bg-red-950/30 border border-red-200/90 dark:border-red-900 shadow-card flex flex-col">
-          <div class="card-art-wrap h-28 w-full overflow-hidden border-b border-red-100 dark:border-red-900/50">
-            <img src="/assets/card-sos.svg" alt="Emergency SOS 999" class="card-art-img w-full h-full object-cover" loading="lazy" />
-          </div>
-          <div class="p-5 space-y-1.5">
-            <h3 data-i18n="sosBtn" class="font-bold text-base text-civic-crimson dark:text-red-400">জরুরি SOS / ৯৯৯</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">পুলিশ (৯৯৯), ফায়ার সার্ভিস (১৬১৬৩), দুদক (১০৬), গ্যাস ও অ্যাম্বুলেন্স।</p>
-          </div>
+        <button onclick="App.openSosModal()" class="service-card text-left p-5 rounded-2xl bg-red-50/70 dark:bg-red-950/30 border border-red-200 dark:border-red-900 shadow-card space-y-2">
+          <span class="text-2xl">🚨</span>
+          <h3 data-i18n="sosBtn" class="font-bold text-base text-civic-crimson dark:text-red-400">জরুরি SOS / ৯৯৯</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400">পুলিশ (৯৯৯), ফায়ার সার্ভিস (১৬১৬৩), দুদক (১০৬), গ্যাস ও অ্যাম্বুলেন্স।</p>
         </button>
       </div>
     </section>
