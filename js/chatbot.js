@@ -23,6 +23,10 @@ const Chatbot = {
   init() {
     this.injectWidget();
     this.addWelcomeMessage();
+    if ('speechSynthesis' in window) {
+      this.loadVoices();
+      window.speechSynthesis.onvoiceschanged = () => this.loadVoices();
+    }
   },
 
   injectWidget() {
@@ -177,14 +181,78 @@ const Chatbot = {
     this.handleSend(new Event('submit'));
   },
 
+  _cachedVoices: [],
+  _isSpeaking: false,
+
+  loadVoices() {
+    if (!('speechSynthesis' in window)) return [];
+    const v = window.speechSynthesis.getVoices() || [];
+    if (v.length) this._cachedVoices = v;
+    return this._cachedVoices;
+  },
+
+  pickHumanVoice(preferBangla) {
+    const voices = this.loadVoices();
+    if (!voices.length) return null;
+
+    if (preferBangla) {
+      const bnVoices = voices.filter(v => /^bn/i.test(v.lang) || /bengali|bangla/i.test(v.name));
+      // 1. Prioritize Natural / Neural / Online / Google Bangla (Bangladesh first, then India)
+      const best =
+        bnVoices.find(v => /bn[-_]?bd/i.test(v.lang) && /natural|neural|online|google|nabanita|pradeep/i.test(v.name)) ||
+        bnVoices.find(v => /natural|neural|online|google|tanishaa|bashkar/i.test(v.name)) ||
+        bnVoices.find(v => /bn[-_]?bd/i.test(v.lang)) ||
+        bnVoices[0];
+      if (best) return best;
+    } else {
+      const enVoices = voices.filter(v => /^en/i.test(v.lang));
+      const best =
+        enVoices.find(v => /natural|neural|online|google/i.test(v.name) && /en[-_]?us|en[-_]?gb/i.test(v.lang)) ||
+        enVoices.find(v => /google|natural|samantha|aria|jenny/i.test(v.name)) ||
+        enVoices[0];
+      if (best) return best;
+    }
+    return null;
+  },
+
   speakText(rawText) {
-    if (!('speechSynthesis' in window)) return App.toast('Voice playback not supported.', 'warn');
-    window.speechSynthesis.cancel();
-    const clean = String(rawText || '').replace(/[*`#_]/g, '').trim();
+    if (!('speechSynthesis' in window)) {
+      return App.toast('Voice playback not supported in this browser.', 'warn');
+    }
+
+    // Toggle stop if already speaking
+    if (this._isSpeaking || window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      this._isSpeaking = false;
+      return;
+    }
+
+    // Strip markdown, emojis, URLs, and extra symbols so it sounds like natural human speech
+    const clean = String(rawText || '')
+      .replace(/https?:\/\/\S+/gi, '')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+      .replace(/[*`#_•·]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
     if (!clean) return;
+
+    const isBanglaText = /[\u0980-\u09FF]/.test(clean) || (Store.state?.lang || 'bn') === 'bn';
     const utter = new SpeechSynthesisUtterance(clean);
-    utter.lang = /[\u0980-\u09FF]/.test(clean) ? 'bn-BD' : 'en-US';
-    utter.rate = 1.02;
+    utter.lang = isBanglaText ? 'bn-BD' : 'en-US';
+    utter.rate = isBanglaText ? 0.95 : 0.98;
+    utter.pitch = 1.0;
+
+    const chosen = this.pickHumanVoice(isBanglaText);
+    if (chosen) {
+      utter.voice = chosen;
+      utter.lang = chosen.lang;
+    }
+
+    utter.onstart = () => { this._isSpeaking = true; };
+    utter.onend = () => { this._isSpeaking = false; };
+    utter.onerror = () => { this._isSpeaking = false; };
+
+    window.speechSynthesis.cancel();
     window.speechSynthesis.speak(utter);
   },
 
