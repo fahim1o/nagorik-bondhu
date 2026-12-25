@@ -420,7 +420,6 @@ const App = {
     Services.renderLeaderboard();
     Services.renderGovtFees();
     Services.renderBloodDonors();
-    Services.renderMapHazards();
     Services.renderMyComplaintsList();
     Services.calcBrtaFare();
     this.updateHeaderUserUI();
@@ -432,7 +431,6 @@ const App = {
     const lang = Store.state.lang || 'bn';
     const dict = I18N[lang] || I18N.bn;
     document.documentElement.lang = lang;
-    document.title = lang === 'en' ? 'NagorikBondhu — Smart Bangladesh Citizen Portal' : 'নাগরিকবন্ধু (NagorikBondhu) — স্মার্ট বাংলাদেশ নাগরিক সেবা';
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.dataset.i18n;
       if (dict[key]) el.textContent = dict[key];
