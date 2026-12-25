@@ -71,13 +71,13 @@ const Services = {
 
     const criticalWords = [
       'আগুন', 'fire', 'বিস্ফোরণ', 'blast', 'গ্যাস', 'gas leak', 'বিদ্যুতের তার', 'live wire', 'শক', 'electric',
-      'ধসে', 'collapse', 'ম্যানহোল', 'open manhole', 'দুর্ঘটনা', 'accident', 'মৃত্যু', 'death', 'আহত', 'injured',
+      'ধসে', 'collapse', 'ম্যানহোল', 'open manhole', 'ঢাকনা', 'ডাক না', 'খোলা ম্যানহোল', 'দুর্ঘটনা', 'accident', 'মৃত্যু', 'death', 'আহত', 'injured',
       'জরুরি', 'emergency', 'urgent', 'প্রাণহানি', 'হুমকি', 'threat', 'আক্রমণ', 'attack', 'বন্যা', 'flood'
     ];
     const highWords = [
       'জলাবদ্ধতা', 'waterlogging', 'ঘুষ', 'bribe', 'দুর্নীতি', 'corruption', 'ভাঙা', 'broken', 'বড় গর্ত', 'pothole',
       'ডেঙ্গু', 'dengue', 'হাসপাতাল', 'hospital', 'অন্ধকার', 'dark', 'বিপজ্জনক', 'dangerous', 'বন্ধ', 'blocked',
-      'পানি নেই', 'no water', 'ড্রেন উপচে', 'overflow', 'অবৈধ', 'illegal'
+      'পানি নেই', 'no water', 'ড্রেন', 'drain', 'ড্রেন উপচে', 'overflow', 'পানি জমে', 'ভাঙ্গা', 'গর্ত', 'অবৈধ', 'illegal'
     ];
     const mediumWords = [
       'ময়লা', 'বর্জ্য', 'garbage', 'waste', 'সড়কবাতি', 'streetlight', 'ফগিং', 'fogging', 'অতিরিক্ত দাম', 'overcharge',
@@ -232,6 +232,12 @@ const Services = {
       if (resp.ok) {
         const data = await resp.json();
         if (data && !data.fallback && data.level) {
+          if (data.detectedCategory) {
+            const catEl = document.getElementById('compCategory');
+            if (catEl && Array.from(catEl.options).some(o => o.value === data.detectedCategory)) {
+              catEl.value = data.detectedCategory;
+            }
+          }
           this.pendingEmergency = data;
           this.renderEmergencyBanner(data);
           if (!silent) App.toast(isBn ? `✨ Gemini AI বিশ্লেষণ সম্পন্ন: ${data.level} (${data.score}%)` : `✨ Gemini AI: ${data.level} (${data.score}%)`);

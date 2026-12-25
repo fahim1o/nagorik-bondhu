@@ -611,37 +611,110 @@ const Chatbot = {
     return null;
   },
 
-  // Natural conversational fallback if Gemini API is offline/rate-limited
+  // Natural, problem-aware conversational fallback if Gemini API is offline/rate-limited
   localSmartFallback(text, hasPhoto) {
     const isBn = (Store.state?.lang || 'bn') === 'bn';
-    const q = text.toLowerCase().trim();
+    const q = (text || '').toLowerCase().trim();
 
-    if (!hasPhoto && /^(hi|hello|hey|salam|assalamu|হ্যালো|হাই|সালাম)/.test(q)) {
-      return { reply: isBn ? 'হ্যালো! কেমন আছেন? বলুন আজ আপনাকে কীভাবে সাহায্য করতে পারি?' : 'Hey there! How can I help you today?' };
-    }
-    if (!hasPhoto && /(ki koro|kemon acho|kmn acho|কেমন আছ|কি কর|কী কর)/.test(q)) {
-      return { reply: isBn ? 'আমি ভালো আছি, আর আপনার সাহায্য করার জন্যই এখানে আছি! 😊 আপনার এলাকার কোনো সমস্যা বা সরকারি সেবা নিয়ে কিছু জানতে চান?' : 'Doing great and ready to help! 😊 What can I assist you with today?' };
-    }
-    if (!hasPhoto && /(problem ache|somossa|সমস্যা আছে|অভিযোগ আছে|অভিযোগ জানাবো|অভিযোগ করবো|ovijog|help me)/.test(q) && q.length < 45) {
-      return { reply: isBn ? 'অবশ্যই! কোন এলাকায় (যেমন: মিরপুর ১০, উত্তরা) এবং কী সমস্যা—রাস্তা, ড্রেন, ময়লা নাকি ঘুষ? সংক্ষেপে বলুন বা 📷 ছবি দিন, আমি ফর্ম রেডি করে দিচ্ছি।' : 'Sure! Which area (e.g. Mirpur 10, Uttara) and what issue—road, drain, waste, or bribery? Tell me briefly or attach a 📷 photo.' };
-    }
-    if (!hasPhoto && /(thanks|thank you|ধন্যবাদ|tnx|thnx)/.test(q)) {
-      return { reply: isBn ? 'আপনাকেও ধন্যবাদ! যেকোনো প্রয়োজনে আবার নক করবেন। 😊' : 'You are welcome! Feel free to reach out anytime. 😊' };
-    }
+    // 1. Check concrete civic issues & "what should I do" questions FIRST (never hijack with small talk!)
+    const isManhole = /ম্যানহোল|manhole|ঢাকনা|ডাক\s*না|ঢাক\s*না|dhakna/.test(q);
+    const isFireGasElec = /আগুন|fire|গ্যাস|gas|বিদ্যুতের তার|live wire|শক|কারেন্ট|current|বিদ্যুৎ|bidyut|ট্রান্সফরমার/.test(q);
+    const isDrainWater = /ড্রেন|drain|জলাবদ্ধ|jolaboddho|পানি জমে|পানি নেই|pani|water|ওয়াসা|wasa|উপচে/.test(q);
+    const isWasteDengue = /ময়লা|moyla|বর্জ্য|borjo|আবর্জনা|ডাস্টবিন|garbage|waste|ডেঙ্গু|dengue|মশা|mosha|ফগিং|fogging|দুর্গন্ধ/.test(q);
+    const isRoadLight = /রাস্তা|rasta|road|গর্ত|gorto|pothole|ভাঙা|ভাঙ্গা|সড়কবাতি|লাইট|bati|light|streetlight|ফুটপাত/.test(q);
+    const isCorruption = /ঘুষ|ghush|দুর্নীতি|durniti|bribe|চাঁদা|অনিয়ম/.test(q);
+    const isConsumer = /দাম বেশি|অতিরিক্ত দাম|overcharge|ভেজাল|মেয়াদোত্তীর্ণ|ভোক্তা|price/.test(q);
+    const isIssue = hasPhoto || isManhole || isFireGasElec || isDrainWater || isWasteDengue || isRoadLight || isCorruption || isConsumer;
 
-    const isIssue = hasPhoto || /ম্যানহোল|manhole|রাস্তা|rasta|road|ড্রেন|drain|জলাবদ্ধ|jolaboddho|pani|water|ময়লা|moyla|বর্জ্য|borjo|garbage|ডেঙ্গু|dengue|mosha|মশা|ফগিং|fogging|সড়কবাতি|bati|light|streetlight|ঘুষ|ghush|durniti|bribe|বিদ্যুৎ|current|bidyut|গর্ত|gorto|pothole/.test(q);
     if (isIssue) {
       let category = 'road';
-      if (/ড্রেন|drain|জলাবদ্ধ|water/.test(q)) category = 'water';
-      else if (/ময়লা|বর্জ্য|garbage|ডেঙ্গু|dengue|ফগিং|fogging/.test(q)) category = 'waste';
-      else if (/ঘুষ|bribe|দুর্নীতি/.test(q)) category = 'corruption';
-      else if (/দাম|price|overcharge/.test(q)) category = 'consumer';
-      const critical = /ম্যানহোল|manhole|বিদ্যুতের তার|ধসে|collapse/.test(q);
-      const areaMatch = text.match(/(মিরপুর[\s\-\d]*|ধানমন্ডি[\s\-\d]*|উত্তরা[\s\-\d]*|গুলশান[\s\-\d]*|বনানী|মোহাম্মদপুর[\s\-\d]*|আগ্রাবাদ|Mirpur[\s\-\d]*|Dhanmondi[\s\-\d]*|Uttara[\s\-\d]*|Mohammadpur[\s\-\d]*)/i);
+      let level = 'High';
+      let score = 72;
+      let recommendedDept = 'DNCC / DSCC';
+      let immediateAction = isBn
+        ? 'নিরাপদ দূরত্ব বজায় রাখুন এবং জরুরি হলে ৯৯৯-এ কল করুন।'
+        : 'Maintain safe distance and call 999 if needed.';
+      let reply = '';
+
+      if (isManhole) {
+        category = 'road';
+        level = 'Critical';
+        score = 92;
+        recommendedDept = 'DNCC / DSCC & WASA (16162)';
+        immediateAction = isBn
+          ? 'খোলা ম্যানহোলের পাশে লাঠি/লাল কাপড় দিয়ে সতর্কতা চিহ্ন দিন যাতে কেউ না পড়ে।'
+          : 'Mark the open manhole with a stick/red cloth immediately to prevent accidents.';
+        reply = isBn
+          ? '⚠️ **খোলা ম্যানহোল অত্যন্ত বিপজ্জনক!** এখনই যা করবেন:\n1️⃣ **তাৎক্ষণিক সতর্কতা:** ম্যানহোলের পাশে একটি লাঠি, ডাল বা লাল কাপড় দিয়ে চিহ্নিত করে রাখুন যাতে পথচারী বা রিকশা না পড়ে।\n2️⃣ **জরুরি কল:** বড় ঝুঁকি হলে **৯৯৯** বা সিটি কর্পোরেশন / ওয়াসা (**১৬১৬২**)-এ জানান।\n3️⃣ **অভিযোগ দাখিল:** নিচের বাটন থেকে **সরাসরি দাখিল** বা **ফর্মে অটো-ফিল** করে ছবি ও লোকেশনসহ রিপোর্ট করুন।'
+          : '⚠️ **An open manhole is a Critical hazard!** What to do right now:\n1️⃣ **Mark it:** Place a stick, branch, or red cloth beside it to warn pedestrians and vehicles.\n2️⃣ **Emergency Call:** Call **999** or City Corp / WASA (**16162**) if immediately dangerous.\n3️⃣ **Report Here:** Use **Direct Submit** or **Auto-Fill Form** below with photo & location.';
+      } else if (isFireGasElec) {
+        category = 'road';
+        level = 'Critical';
+        score = 95;
+        recommendedDept = 'Fire Service (16163) / DESCO (16120) / 999';
+        immediateAction = isBn
+          ? 'নিরাপদ দূরত্বে সরে যান, আগুন/গ্যাস/ছেঁড়া তারের কাছে যাবেন না এবং ১৬১৬৩ বা ৯৯৯-এ কল করুন।'
+          : 'Move to a safe distance immediately and call Fire Service (16163) or 999.';
+        reply = isBn
+          ? '🚨 **এটি জীবনহানির ঝুঁকিপূর্ণ জরুরি অবস্থা!** এখনই যা করবেন:\n1️⃣ **নিরাপদ দূরত্ব:** আক্রান্ত স্থান থেকে সবাইকে নিরাপদ দূরত্বে সরিয়ে নিন (ভেজা হাতে বা পানির কাছে যাবেন না)।\n2️⃣ **জরুরি হটলাইন:** ফায়ার সার্ভিস **১৬১৬৩**, জাতীয় জরুরি সেবা **৯৯৯**, বিদ্যুৎ (DESCO **১৬১২০** / DPDC **১৬১১৬**), অথবা তিতাস গ্যাস **১৬৪৯৬**-এ কল করুন।\n3️⃣ **রিপোর্ট করুন:** নিচের বাটন থেকে দ্রুত অভিযোগ নথিভুক্ত করুন।'
+          : '🚨 **Critical Safety Hazard!** Immediate steps:\n1️⃣ **Stay Back:** Keep everyone at a safe distance.\n2️⃣ **Call Immediately:** Fire Service **16163**, Emergency **999**, DESCO **16120** / DPDC **16116**, or Titas Gas **16496**.\n3️⃣ **Log Report:** Submit via the button below.';
+      } else if (isDrainWater) {
+        category = 'water';
+        level = 'High';
+        score = 78;
+        recommendedDept = 'WASA (16162) / City Corporation';
+        immediateAction = isBn
+          ? 'জমা পানিতে বৈদ্যুতিক খুঁটির কাছাকাছি যাবেন না এবং ওয়াসা (১৬১৬২)-এ জানান।'
+          : 'Avoid walking near electric poles in standing water and notify WASA (16162).';
+        reply = isBn
+          ? '💧 **ড্রেন ও জলাবদ্ধতা সমস্যার জন্য যা করবেন:**\n1️⃣ **সতর্কতা:** জলাবদ্ধ রাস্তায় খোলা ম্যানহোল ও বৈদ্যুতিক খুঁটি থেকে দূরে থাকুন।\n2️⃣ **হটলাইন:** ঢাকা ওয়াসা **১৬১৬২** অথবা আপনার সিটি কর্পোরেশনের আঞ্চলিক অফিসে জানাতে পারেন।\n3️⃣ **অভিযোগ দাখিল:** নিচের বাটন থেকে ছবি ও এলাকার নামসহ **সরাসরি দাখিল** বা **ফর্মে অটো-ফিল** করুন।'
+          : '💧 **Steps for Drain / Waterlogging:**\n1️⃣ **Safety:** Stay clear of open manholes and electric poles in standing water.\n2️⃣ **Hotline:** Call WASA (**16162**) or your local City Corporation.\n3️⃣ **Report:** Use **Direct Submit** or **Auto-Fill Form** below with a photo.';
+      } else if (isWasteDengue) {
+        category = 'waste';
+        level = 'High';
+        score = 70;
+        recommendedDept = 'DNCC / DSCC Waste & Health Dept';
+        immediateAction = isBn
+          ? 'বাসার আশেপাশে জমে থাকা পানি পরিষ্কার করুন এবং মশা নিধনে ফগিংয়ের আবেদন করুন।'
+          : 'Clear stagnant water nearby and request municipal waste pickup / fogging.';
+        reply = isBn
+          ? '🗑️ **বর্জ্য ব্যবস্থাপনা / মশা নিধনের জন্য যা করবেন:**\n1️⃣ **পরিচ্ছন্নতা ও ফগিং:** সিটি কর্পোরেশনের বর্জ্য অপসারণ ও ফগিং টিমকে জানাতে ছবি ও ওয়ার্ড/এলাকার নাম দিন।\n2️⃣ **ডেঙ্গু প্রতিরোধ:** আশেপাশে ৩ দিনের বেশি জমে থাকা পানি ফেলে দিন।\n3️⃣ **অভিযোগ দাখিল:** নিচের বাটন থেকে **সরাসরি দাখিল** বা **অভিযোগ ফর্মে অটো-ফিল** করুন।'
+          : '🗑️ **Steps for Waste / Mosquito Control:**\n1️⃣ **Report Location:** Share a photo and area/ward so the municipal cleanup/fogging team can be dispatched.\n2️⃣ **Prevention:** Clear any stagnant water around your premises.\n3️⃣ **Submit:** Use **Direct Submit** or **Auto-Fill Form** below.';
+      } else if (isCorruption) {
+        category = 'corruption';
+        level = 'High';
+        score = 82;
+        recommendedDept = 'ACC / দুদক (106)';
+        immediateAction = isBn
+          ? 'রসিদ, তারিখ বা প্রমাণ সংরক্ষণ করুন এবং দুদক হটলাইন ১০৬-এ কল করুন।'
+          : 'Preserve receipts/evidence and call ACC Hotline 106.';
+        reply = isBn
+          ? '⚖️ **ঘুষ বা দুর্নীতির অভিযোগের জন্য যা করবেন:**\n1️⃣ **প্রমাণ সংরক্ষণ:** সংশ্লিষ্ট অফিস, তারিখ, সময় ও সম্ভব হলে রসিদ বা প্রমাণ সংরক্ষণ করুন।\n2️⃣ **দুদক হটলাইন:** সরাসরি **১০৬** (টোল-ফ্রি) নম্বরে অভিযোগ জানাতে পারেন।\n3️⃣ **নিরাপদ রিপোর্ট:** নিচের বাটন থেকে গোপনীয়ভাবে অভিযোগ দাখিল করুন।'
+          : '⚖️ **Steps for Bribery / Corruption:**\n1️⃣ **Keep Evidence:** Note the office, date, and preserve any receipts or records.\n2️⃣ **ACC Hotline:** Call **106** (toll-free).\n3️⃣ **Report:** Submit confidentially using the button below.';
+      } else if (isConsumer) {
+        category = 'consumer';
+        level = 'Medium';
+        score = 62;
+        recommendedDept = 'DNCRP / ভোক্তা অধিকার (16121)';
+        immediateAction = isBn
+          ? 'ক্যাশ মেমো/রসিদ সংরক্ষণ করুন এবং ১৬১২১-এ অভিযোগ করুন।'
+          : 'Keep the purchase receipt and call Consumer Rights (16121).';
+        reply = isBn
+          ? '🛒 **অতিরিক্ত দাম বা ভেজাল পণ্যের জন্য যা করবেন:**\n1️⃣ **রসিদ রাখুন:** দোকানের ক্যাশ মেমো বা পণ্যের ছবি সংরক্ষণ করুন।\n2️⃣ **ভোক্তা অধিকার:** জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরের হটলাইন **১৬১২১**-এ কল করুন।\n3️⃣ **অভিযোগ দাখিল:** নিচের বাটন থেকে বিস্তারিতসহ অভিযোগ ফর্ম অটো-ফিল করুন।'
+          : '🛒 **Steps for Overcharging / Adulteration:**\n1️⃣ **Keep Receipt:** Save the cash memo or product photo.\n2️⃣ **Hotline:** Call DNCRP at **16121**.\n3️⃣ **Submit:** Auto-fill your complaint below.';
+      } else {
+        category = 'road';
+        level = hasPhoto ? 'High' : 'Medium';
+        score = hasPhoto ? 74 : 60;
+        recommendedDept = 'DNCC / DSCC / LGED';
+        reply = isBn
+          ? '🛣️ **রাস্তা / সড়কবাতি / নাগরিক সমস্যার জন্য যা করবেন:**\n1️⃣ **সঠিক অবস্থান:** এলাকার নাম, রোড নম্বর বা GPS লোকেশন যুক্ত করুন।\n2️⃣ **ছবি প্রমাণ:** স্পষ্ট ছবি যুক্ত করলে সংশ্লিষ্ট দপ্তর দ্রুত ব্যবস্থা নেয়।\n3️⃣ **অভিযোগ দাখিল:** নিচের বাটন থেকে **সরাসরি দাখিল** বা **ফর্মে অটো-ফিল** করুন।'
+          : '🛣️ **Steps for Road / Streetlight / Civic Issue:**\n1️⃣ **Location:** Include the exact area, road number, or GPS.\n2️⃣ **Photo:** Attach a clear photo for faster municipal action.\n3️⃣ **Submit:** Use **Direct Submit** or **Auto-Fill Form** below.';
+      }
+
+      const areaMatch = (text || '').match(/(মিরপুর[\s\-\d]*|ধানমন্ডি[\s\-\d]*|উত্তরা[\s\-\d]*|গুলশান[\s\-\d]*|বনানী|মোহাম্মদপুর[\s\-\d]*|বাড্ডা|মহাখালী|মতিঝিল|ফার্মগেট|যাত্রাবাড়ী|আগ্রাবাদ|সিলেট|চট্টগ্রাম|রাজশাহী|খুলনা|Mirpur[\s\-\d]*|Dhanmondi[\s\-\d]*|Uttara[\s\-\d]*|Mohammadpur[\s\-\d]*)/i);
       return {
-        reply: isBn
-          ? 'বুঝতে পেরেছি! বিষয়টি গুরুত্বের সাথে দেখা দরকার। আপনি চাইলে নিচের বাটন থেকে **সরাসরি দাখিল** করতে পারেন অথবা **অভিযোগ ফর্মে অটো-ফিল** করে নিতে পারেন।'
-          : 'Got it! This needs attention. You can **Direct Submit** right here or **Auto-Fill the Form** below.',
+        reply,
         complaintDraft: {
           detected: true,
           district: 'ঢাকা',
@@ -651,20 +724,57 @@ const Chatbot = {
         },
         emergency: {
           detected: true,
-          level: critical ? 'Critical' : 'High',
-          score: critical ? 88 : 64,
-          recommendedDept: category === 'water' ? 'WASA / DNCC' : category === 'corruption' ? 'ACC (106)' : 'DNCC / DSCC',
-          immediateAction: isBn ? 'নিরাপদ দূরত্ব বজায় রাখুন এবং জরুরি হলে ৯৯৯-এ কল করুন।' : 'Maintain safe distance and call 999 if needed.'
+          level,
+          score,
+          recommendedDept,
+          immediateAction
         }
       };
     }
+
+    // 2. General Govt Service Questions (Passport, NID, Birth Reg, GD, Blood)
+    if (/পাসপোর্ট|passport/.test(q)) {
+      return {
+        reply: isBn
+          ? '🛂 **ই-পাসপোর্ট আবেদন গাইড:**\n• ওয়েবসাইট: `epassport.gov.bd`\n• ফি (৪৮ পাতা, ৫ বছর): রেগুলার **৳৪,০২৫**, এক্সপ্রেস **৳৬,৩২৫**।\n• প্রয়োজনীয় কাগজ: NID বা অনলাইন জন্ম নিবন্ধন ও আবেদন ফর্মের প্রিন্ট কপি।'
+          : '🛂 **e-Passport Guide:** Apply at `epassport.gov.bd`. Regular fee (48 pages, 5 yrs): **৳4,025**. Required: NID or online Birth Certificate.'
+      };
+    }
+    if (/এনআইডি|nid|ভোটার/.test(q)) {
+      return {
+        reply: isBn
+          ? '🪪 **NID সেবা:** `services.nidw.gov.bd` থেকে নতুন আবেদন, সংশোধন বা রি-ইস্যু করতে পারবেন। হেল্পলাইন: **১০৫**।'
+          : '🪪 **NID Services:** Visit `services.nidw.gov.bd` or call Helpline **105**.'
+      };
+    }
+    if (/জিডি|gd|হারানো|পুলিশ|police/.test(q)) {
+      return {
+        reply: isBn
+          ? '👮 **অনলাইন পুলিশ জিডি:** হারানো মোবাইল, NID বা কাগজপত্রের জন্য `gd.police.gov.bd` থেকে ঘরে বসেই জিডি করতে পারেন। জরুরি প্রয়োজনে **৯৯৯** কল করুন।'
+          : '👮 **Online Police GD:** File at `gd.police.gov.bd` for lost items/documents, or call **999** for emergencies.'
+      };
+    }
+
+    // 3. Strict small-talk checks (ONLY short greetings/pleasantries — NEVER match "কি করবো")
+    if (!hasPhoto && /^(hi|hello|hey|salam|assalamu|হ্যালো|হাই|সালাম)[\s!?.]*$/i.test(q)) {
+      return { reply: isBn ? 'হ্যালো! কেমন আছেন? বলুন আজ আপনার এলাকার কোন সমস্যা বা সরকারি সেবা নিয়ে সাহায্য করতে পারি?' : 'Hey there! How can I help you today?' };
+    }
+    if (!hasPhoto && q.length < 32 && !/(করবো|করব|করা উচিত|korbo|kikorbo|সমস্যা|problem)/.test(q) && /(kemon acho|kmn acho|ki koro|কেমন আছ|কেমন আছেন|কি করো|কী করো)/.test(q)) {
+      return { reply: isBn ? 'আমি ভালো আছি, আর আপনার সাহায্য করার জন্যই এখানে আছি! 😊 আপনার এলাকার কোনো সমস্যা বা সরকারি সেবা নিয়ে কিছু জানতে চান?' : 'Doing great and ready to help! 😊 What can I assist you with today?' };
+    }
+    if (!hasPhoto && /(problem ache|somossa|সমস্যা আছে|অভিযোগ আছে|অভিযোগ জানাবো|অভিযোগ করবো|ovijog|help me)/.test(q) && q.length < 48) {
+      return { reply: isBn ? 'অবশ্যই! কোন এলাকায় (যেমন: মিরপুর ১০, উত্তরা) এবং কী সমস্যা—ম্যানহোল, রাস্তা, ড্রেন, ময়লা নাকি ঘুষ? সংক্ষেপে বলুন বা 📷 ছবি দিন, আমি সমাধান ও অভিযোগ ফর্ম রেডি করে দিচ্ছি।' : 'Sure! Which area (e.g. Mirpur 10, Uttara) and what issue—manhole, road, drain, waste, or bribery? Tell me briefly or attach a 📷 photo.' };
+    }
+    if (!hasPhoto && /^(thanks|thank you|ধন্যবাদ|tnx|thnx)[\s!?.]*$/i.test(q)) {
+      return { reply: isBn ? 'আপনাকেও ধন্যবাদ! যেকোনো প্রয়োজনে আবার নক করবেন। 😊' : 'You are welcome! Feel free to reach out anytime. 😊' };
+    }
+
     return {
       reply: isBn
-        ? 'আরেকটু বিস্তারিত বললে আমি আরও ভালোভাবে সাহায্য করতে পারব! কোনো নাগরিক সমস্যা, সরকারি ফি, নাকি জরুরি হেল্পলাইন সম্পর্কে জানতে চান?'
-        : 'Could you share a bit more detail? I can help with civic complaints, govt fees, or emergency info!'
+        ? 'আরেকটু বিস্তারিত বললে আমি সঠিক করণীয় বলে দিতে পারব! যেমন: *"আমার এলাকায় ম্যানহোলের ঢাকনা নেই, কী করবো?"*, *"ড্রেন উপচে পানি জমছে"*, অথবা *"পাসপোর্ট ফি কত?"* — অথবা সরাসরি 📷 ছবি পাঠান!'
+        : 'Could you share a bit more detail? For example: *"Open manhole in my area, what should I do?"*, *"Drain overflowing"*, or attach a 📷 photo!'
     };
   },
-
   async handleSend(e) {
     if (e && e.preventDefault) e.preventDefault();
     const inp = document.getElementById('bondhuInput');
