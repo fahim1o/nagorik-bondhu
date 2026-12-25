@@ -4,158 +4,163 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>NagorikBondhu — Administration</title>
+  <title>NagorikBondhu — Administration Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="/css/style.css" />
 </head>
-<body class="bg-[#F7F6F2] dark:bg-[#121211] text-[#161614] dark:text-[#F2F1EC] antialiased">
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased">
 
-  <!-- ADMIN LOCK SCREEN -->
-  <div id="adminAuthGate" class="min-h-screen flex items-center justify-center p-4 bg-[#121211]">
-    <div class="w-full max-w-md bg-[#1A1A18] border border-[#2A2A26] rounded-lg p-7 space-y-6 text-[#F2F1EC]">
-      <div class="space-y-2">
-        <img src="/assets/logo.png" alt="NagorikBondhu Logo" class="w-10 h-10 rounded-md object-contain bg-white p-0.5 border border-[#2A2A26]" />
-        <h1 class="font-editorial text-2xl font-bold">NagorikBondhu Administration</h1>
-        <p class="text-xs text-[#A3A198]">Restricted to authorized civic officers. Public citizen accounts are blocked.</p>
+  <!-- ADMIN LOCK SCREEN / LOGIN GATE (NO PUBLIC SIGNUP) -->
+  <div id="adminAuthGate" class="min-h-screen flex items-center justify-center p-4 bg-slate-950">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 text-slate-100">
+      <div class="space-y-2 text-center">
+        <img src="/assets/logo.png" alt="NagorikBondhu Logo" class="w-14 h-14 mx-auto rounded-2xl object-contain bg-white p-1 shadow-md border border-slate-700" />
+        <h1 class="text-xl font-extrabold tracking-tight">NagorikBondhu Administration</h1>
+        <p class="text-xs text-slate-400">Restricted to authorized civic officers. Public citizen accounts are automatically blocked.</p>
       </div>
 
       <form onsubmit="AdminApp.handleLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-[#A3A198] mb-1">Official Email</label>
-          <input id="adminEmail" type="email" required placeholder="officer@nagorikbondhu.gov.bd" class="w-full px-3.5 py-2 rounded-md bg-[#121211] border border-[#2A2A26] text-sm text-white" />
+          <label class="block text-xs font-bold text-slate-400 mb-1">Official Administrator Email</label>
+          <input id="adminEmail" type="email" required placeholder="officer@nagorikbondhu.gov.bd" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-[#A3A198] mb-1">Password</label>
-          <input id="adminPassword" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2 rounded-md bg-[#121211] border border-[#2A2A26] text-sm text-white" />
+          <label class="block text-xs font-bold text-slate-400 mb-1">Password</label>
+          <input id="adminPassword" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
         </div>
-        <p id="adminGateError" class="hidden p-3 rounded-md bg-red-950/60 border border-red-900 text-red-300 text-xs font-medium"></p>
-        <button id="adminLoginBtn" type="submit" class="w-full py-2.5 rounded-md bg-[#0F5132] hover:bg-[#0A3B24] text-white text-sm font-semibold transition">Sign In</button>
+        <p id="adminGateError" class="hidden p-3 rounded-xl bg-red-950/70 border border-red-800 text-red-300 text-xs font-semibold"></p>
+        <button id="adminLoginBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-sm transition">Sign In to Admin Console</button>
       </form>
 
-      <div class="pt-4 border-t border-[#2A2A26]">
-        <a href="/" class="text-xs text-[#A3A198] hover:text-white">← Return to Public Portal</a>
+      <div class="pt-4 border-t border-slate-800 text-center">
+        <a href="/" class="text-xs font-semibold text-slate-400 hover:text-emerald-400">← Return to Public Citizen Portal</a>
       </div>
     </div>
   </div>
 
   <!-- ADMIN CONSOLE SHELL -->
   <div id="adminDashboardShell" class="hidden min-h-screen flex">
-    <div id="adminDrawerBackdrop" onclick="AdminApp.toggleMobileDrawer()" class="hidden fixed inset-0 z-30 bg-black/50 lg:hidden"></div>
+    <!-- Mobile Drawer Backdrop -->
+    <div id="adminDrawerBackdrop" onclick="AdminApp.toggleMobileDrawer()" class="hidden fixed inset-0 z-30 bg-slate-950/60 lg:hidden"></div>
 
     <!-- Sidebar -->
-    <aside id="adminSidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-60 bg-[#161614] text-[#F2F1EC] flex flex-col justify-between p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 border-r border-[#2A2A26]">
+    <aside id="adminSidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-100 flex flex-col justify-between p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
       <div class="space-y-6">
         <div class="flex items-center justify-between px-2">
           <div class="flex items-center gap-2.5">
-            <img src="/assets/logo.png" alt="NagorikBondhu Logo" class="w-8 h-8 rounded-md object-contain bg-white p-0.5 shrink-0" />
+            <img src="/assets/logo.png" alt="NagorikBondhu Logo" class="w-9 h-9 rounded-xl object-contain bg-white p-0.5 shrink-0" />
             <div>
-              <p class="font-editorial font-bold text-base leading-tight">Admin Console</p>
-              <p class="text-[11px] text-[#A3A198] font-mono">NagorikBondhu</p>
+              <p class="font-extrabold text-sm leading-tight">Admin Console</p>
+              <p class="text-[11px] text-slate-400">NagorikBondhu v5.0</p>
             </div>
           </div>
-          <button onclick="AdminApp.toggleMobileDrawer()" class="lg:hidden text-[#A3A198]">✕</button>
+          <button onclick="AdminApp.toggleMobileDrawer()" class="lg:hidden text-slate-400">✕</button>
         </div>
 
         <nav class="space-y-1">
-          <button data-sec="overview" onclick="AdminApp.switchSection('overview')" class="admin-nav-btn is-active justify-between"><span>Overview</span></button>
-          <button data-sec="complaints" onclick="AdminApp.switchSection('complaints')" class="admin-nav-btn justify-between"><span>Complaints</span><span id="navBadgeComp" class="hidden px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px] font-mono font-bold">0</span></button>
-          <button data-sec="tickets" onclick="AdminApp.switchSection('tickets')" class="admin-nav-btn justify-between"><span>24h City Tickets</span><span id="navBadgeTkt" class="hidden px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-mono font-bold">0</span></button>
-          <button data-sec="hazards" onclick="AdminApp.switchSection('hazards')" class="admin-nav-btn justify-between"><span>Map Hazards</span><span id="navBadgeHaz" class="hidden px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-mono font-bold">0</span></button>
-          <button data-sec="cityhub" onclick="AdminApp.switchSection('cityhub')" class="admin-nav-btn"><span>City Hub CRUD</span></button>
-          <button data-sec="donors" onclick="AdminApp.switchSection('donors')" class="admin-nav-btn justify-between"><span>Blood Donors</span><span id="navBadgeDonor" class="hidden px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-mono font-bold">0</span></button>
-          <button data-sec="audit" onclick="AdminApp.switchSection('audit')" class="admin-nav-btn"><span>Audit & System</span></button>
+          <button data-sec="overview" onclick="AdminApp.switchSection('overview')" class="admin-nav-btn is-active justify-between"><span>📊 Overview</span></button>
+          <button data-sec="complaints" onclick="AdminApp.switchSection('complaints')" class="admin-nav-btn justify-between"><span>📝 Complaints</span><span id="navBadgeComp" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-mono font-extrabold">0</span></button>
+          <button data-sec="tickets" onclick="AdminApp.switchSection('tickets')" class="admin-nav-btn justify-between"><span>⏱️ 24h City Tickets</span><span id="navBadgeTkt" class="hidden px-2 py-0.5 rounded-full bg-blue-500 text-white text-[10px] font-mono font-extrabold">0</span></button>
+          <button data-sec="hazards" onclick="AdminApp.switchSection('hazards')" class="admin-nav-btn justify-between"><span>🗺️ Map Hazards</span><span id="navBadgeHaz" class="hidden px-2 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-mono font-extrabold">0</span></button>
+          <button data-sec="cityhub" onclick="AdminApp.switchSection('cityhub')" class="admin-nav-btn"><span>🏙️ City Hub CRUD</span></button>
+          <button data-sec="donors" onclick="AdminApp.switchSection('donors')" class="admin-nav-btn justify-between"><span>🩸 Blood Donors</span><span id="navBadgeDonor" class="hidden px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-mono font-extrabold">0</span></button>
+          <button data-sec="audit" onclick="AdminApp.switchSection('audit')" class="admin-nav-btn"><span>🔐 Audit & System</span></button>
         </nav>
       </div>
 
-      <div class="pt-4 border-t border-[#2A2A26] space-y-3">
+      <div class="pt-4 border-t border-slate-800 space-y-3">
         <div class="px-2">
-          <p id="adminProfileName" class="text-xs font-semibold truncate"></p>
-          <p id="adminProfileRole" class="text-[11px] font-mono text-[#4ADE80] truncate"></p>
+          <p id="adminProfileName" class="text-xs font-bold truncate"></p>
+          <p id="adminProfileRole" class="text-[11px] font-mono text-emerald-400 truncate"></p>
         </div>
         <div class="flex gap-2">
-          <button onclick="AdminApp.toggleTheme()" class="flex-1 py-1.5 rounded-md bg-[#242420] hover:bg-[#2E2E29] text-xs font-medium">Theme</button>
-          <button onclick="AdminApp.logout()" class="flex-1 py-1.5 rounded-md border border-red-900 text-red-300 hover:bg-red-950 text-xs font-medium">Sign Out</button>
+          <button onclick="AdminApp.toggleTheme()" class="flex-1 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Theme</button>
+          <button onclick="AdminApp.logout()" class="flex-1 py-2 rounded-lg bg-red-900/60 hover:bg-red-800 text-red-200 text-xs font-bold">Sign Out</button>
         </div>
-        <a href="/" class="block text-center text-[11px] text-[#A3A198] hover:text-white">Public Portal ↗</a>
+        <a href="/" class="block text-center text-[11px] text-slate-400 hover:text-white">Public Portal ↗</a>
       </div>
     </aside>
 
     <!-- Main Workspace -->
     <div class="flex-1 flex flex-col min-w-0">
-      <header class="lg:hidden sticky top-0 z-20 h-14 px-4 bg-white dark:bg-[#1A1A18] border-b border-[#E5E3DC] dark:border-[#2A2A26] flex items-center justify-between">
-        <button onclick="AdminApp.toggleMobileDrawer()" class="px-3 py-1.5 rounded-md border border-[#E5E3DC] dark:border-[#2A2A26] text-xs font-semibold">Menu</button>
-        <span class="font-editorial font-bold text-base">NagorikBondhu Admin</span>
-        <button onclick="AdminApp.logout()" class="text-xs font-semibold text-[#B91C1C]">Exit</button>
+      <header class="lg:hidden sticky top-0 z-20 h-14 px-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <button onclick="AdminApp.toggleMobileDrawer()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm font-bold">☰ Menu</button>
+        <span class="font-extrabold text-sm">NagorikBondhu Admin</span>
+        <button onclick="AdminApp.logout()" class="text-xs font-bold text-civic-crimson">Exit</button>
       </header>
 
-      <main class="flex-1 p-5 sm:p-8 max-w-6xl w-full mx-auto space-y-6">
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
 
         <!-- SECTION: OVERVIEW -->
         <section id="adminSec-overview" class="admin-section space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E3DC] dark:border-[#2A2A26] pb-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="font-editorial text-2xl sm:text-3xl font-bold">Operational Overview</h2>
-              <p class="text-xs text-[#57564F] dark:text-[#A3A198] mt-0.5 flex items-center gap-2">
-                <span class="font-semibold text-[#0F5132] dark:text-[#4ADE80]">Live Firestore Sync</span>
+              <h2 class="text-2xl font-extrabold tracking-tight">Operational Command Overview</h2>
+              <p class="text-xs text-slate-500 mt-0.5 flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>Live Firestore Sync</span>
                 <span>·</span>
-                <span id="admLiveClock" class="font-mono tabular-nums"></span>
+                <span id="admLiveClock" class="font-mono"></span>
               </p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button id="btnAiBrief" onclick="AdminApp.generateAiBrief()" class="px-3.5 py-2 rounded-md bg-[#161614] dark:bg-[#2A2A26] hover:bg-[#0F5132] text-white text-xs font-semibold transition">AI Command Brief</button>
-              <button onclick="AdminApp.exportComplaintsCsv()" class="px-3.5 py-2 rounded-md bg-white dark:bg-[#1A1A18] border border-[#D4D1C7] dark:border-[#2A2A26] hover:border-[#161614] text-xs font-semibold transition">Export CSV</button>
+              <button id="btnAiBrief" onclick="AdminApp.generateAiBrief()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-emerald-700 hover:bg-civic-primary text-white text-xs font-bold shadow-sm transition">✨ AI Command Brief</button>
+              <button onclick="AdminApp.exportComplaintsCsv()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-civic-primary text-xs font-bold transition">📥 Export CSV</button>
             </div>
           </div>
 
-          <div id="admAiBriefBox" class="hidden p-4 rounded-lg bg-white dark:bg-[#1A1A18] border-l-2 border-[#0F5132] border-y border-r border-[#E5E3DC] dark:border-[#2A2A26] space-y-2 text-xs sm:text-sm"></div>
+          <!-- AI Operations Brief Box -->
+          <div id="admAiBriefBox" class="hidden p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-2 text-xs sm:text-sm"></div>
 
-          <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 tabular-nums">
-            <button onclick="AdminApp.switchSection('complaints')" class="service-card text-left p-4 rounded-lg bg-white dark:bg-[#1A1A18] border border-[#E5E3DC] dark:border-[#2A2A26]">
-              <p class="text-xs text-[#57564F] dark:text-[#A3A198]">Total Complaints</p>
-              <p id="admKpiTotalComp" class="text-2xl font-mono font-bold mt-1">0</p>
+          <!-- 6 KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+            <button onclick="AdminApp.switchSection('complaints')" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-civic-primary transition shadow-card">
+              <p class="text-xs font-semibold text-slate-500">Total Complaints</p>
+              <p id="admKpiTotalComp" class="text-2xl font-mono font-extrabold mt-1">0</p>
             </button>
-            <button onclick="AdminApp.switchSection('complaints')" class="service-card text-left p-4 rounded-lg bg-white dark:bg-[#1A1A18] border border-[#E5E3DC] dark:border-[#2A2A26]">
-              <p class="text-xs text-[#57564F] dark:text-[#A3A198]">Pending Review</p>
-              <p id="admKpiPendingComp" class="text-2xl font-mono font-bold mt-1">0</p>
+            <button onclick="AdminApp.switchSection('complaints')" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/80 dark:border-amber-900/60 hover:border-amber-500 transition shadow-card">
+              <p class="text-xs font-semibold text-amber-600">Pending Review</p>
+              <p id="admKpiPendingComp" class="text-2xl font-mono font-extrabold text-amber-600 mt-1">0</p>
             </button>
-            <div class="p-4 rounded-lg bg-white dark:bg-[#1A1A18] border border-[#E5E3DC] dark:border-[#2A2A26]">
-              <div class="flex items-center justify-between"><p class="text-xs text-[#57564F] dark:text-[#A3A198]">Resolved</p><span id="admResolutionRate" class="text-[11px] font-mono font-bold text-[#0F5132] dark:text-[#4ADE80]">0%</span></div>
-              <p id="admKpiResolvedComp" class="text-2xl font-mono font-bold text-[#0F5132] dark:text-[#4ADE80] mt-1">0</p>
-              <div class="w-full h-1 rounded-full bg-[#EFECE4] dark:bg-[#2A2A26] overflow-hidden mt-2"><div id="admResolutionBar" class="h-full bg-[#0F5132] transition-all duration-500" style="width:0%"></div></div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-900/60 shadow-card">
+              <div class="flex items-center justify-between"><p class="text-xs font-semibold text-civic-primary">Resolved Complaints</p><span id="admResolutionRate" class="text-[11px] font-mono font-bold text-civic-primary">0%</span></div>
+              <p id="admKpiResolvedComp" class="text-2xl font-mono font-extrabold text-civic-primary mt-1">0</p>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mt-2"><div id="admResolutionBar" class="h-full bg-civic-primary transition-all duration-500" style="width:0%"></div></div>
             </div>
-            <button onclick="AdminApp.switchSection('tickets')" class="service-card text-left p-4 rounded-lg bg-white dark:bg-[#1A1A18] border border-[#E5E3DC] dark:border-[#2A2A26]">
-              <p class="text-xs text-[#57564F] dark:text-[#A3A198]">Open 24h Tickets</p>
-              <p id="admKpiOpenTickets" class="text-2xl font-mono font-bold mt-1">0</p>
+            <button onclick="AdminApp.switchSection('tickets')" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-civic-primary transition shadow-card">
+              <p class="text-xs font-semibold text-slate-500">Open 24h Tickets</p>
+              <p id="admKpiOpenTickets" class="text-2xl font-mono font-extrabold mt-1">0</p>
             </button>
-            <button onclick="AdminApp.switchSection('hazards')" class="service-card text-left p-4 rounded-lg bg-white dark:bg-[#1A1A18] border border-[#E5E3DC] dark:border-[#2A2A26]">
-              <p class="text-xs text-[#57564F] dark:text-[#A3A198]">Active Map Hazards</p>
-              <p id="admKpiOpenHazards" class="text-2xl font-mono font-bold mt-1">0</p>
+            <button onclick="AdminApp.switchSection('hazards')" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-civic-primary transition shadow-card">
+              <p class="text-xs font-semibold text-slate-500">Active Map Hazards</p>
+              <p id="admKpiOpenHazards" class="text-2xl font-mono font-extrabold mt-1">0</p>
             </button>
-            <button onclick="AdminApp.switchSection('donors')" class="service-card text-left p-4 rounded-lg bg-white dark:bg-[#1A1A18] border border-[#E5E3DC] dark:border-[#2A2A26]">
-              <p class="text-xs text-[#57564F] dark:text-[#A3A198]">Unverified Donors</p>
-              <p id="admKpiPendingDonors" class="text-2xl font-mono font-bold mt-1">0</p>
+            <button onclick="AdminApp.switchSection('donors')" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-civic-primary transition shadow-card">
+              <p class="text-xs font-semibold text-slate-500">Unverified Donors</p>
+              <p id="admKpiPendingDonors" class="text-2xl font-mono font-extrabold mt-1">0</p>
             </button>
           </div>
 
+          <!-- Visual Analytics Strip: Severity & Top Districts -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="p-5 rounded-lg bg-white dark:bg-[#1A1A18] border border-[#E5E3DC] dark:border-[#2A2A26] space-y-3">
-              <h3 class="font-bold text-sm">AI Severity Breakdown</h3>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-3">
+              <h3 class="font-bold text-sm">🤖 AI Emergency Severity Breakdown</h3>
               <div id="admSeverityBreakdown" class="space-y-2.5 text-xs"></div>
             </div>
-            <div class="p-5 rounded-lg bg-white dark:bg-[#1A1A18] border border-[#E5E3DC] dark:border-[#2A2A26] space-y-3">
-              <h3 class="font-bold text-sm">Top Affected Districts</h3>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-3">
+              <h3 class="font-bold text-sm">📍 Top Affected Districts</h3>
               <div id="admDistrictBreakdown" class="space-y-2.5 text-xs"></div>
             </div>
           </div>
 
-          <div class="p-5 rounded-lg bg-white dark:bg-[#1A1A18] border border-[#E5E3DC] dark:border-[#2A2A26] space-y-3">
+          <!-- Pending Queue -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="font-bold text-base">Pending Complaints Queue</h3>
-              <button onclick="AdminApp.switchSection('complaints')" class="text-xs font-semibold text-[#0F5132] dark:text-[#4ADE80] hover:underline">View All →</button>
+              <h3 class="font-bold text-base">Pending Complaints Queue (AI Priority)</h3>
+              <button onclick="AdminApp.switchSection('complaints')" class="text-xs font-bold text-civic-primary hover:underline">View All →</button>
             </div>
             <div id="admOverviewRecent" class="space-y-2.5"></div>
           </div>
@@ -164,20 +169,24 @@
         <!-- SECTION: COMPLAINTS -->
         <section id="adminSec-complaints" class="admin-section hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-editorial text-2xl font-bold">Complaints Management</h2>
+            <h2 class="text-2xl font-extrabold">Complaints Management</h2>
             <div class="flex flex-wrap gap-2">
-              <input id="admCompSearch" type="search" oninput="AdminApp.renderComplaints()" placeholder="Search ID, area, district..." class="px-3 py-1.5 rounded-md border border-[#D4D1C7] dark:border-[#2A2A26] bg-white dark:bg-[#1A1A18] text-xs" />
-              <select id="admCompSort" onchange="AdminApp.renderComplaints()" class="px-3 py-1.5 rounded-md border border-[#D4D1C7] dark:border-[#2A2A26] bg-white dark:bg-[#1A1A18] text-xs font-semibold">
-                <option value="AI_PRIORITY">Sort: AI Priority</option>
-                <option value="NEWEST">Sort: Newest First</option>
+              <input id="admCompSearch" type="search" oninput="AdminApp.renderComplaints()" placeholder="Search ID, area, district..." class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+              <select id="admCompSort" onchange="AdminApp.renderComplaints()" class="px-3 py-2 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+                <option value="AI_PRIORITY">🤖 Sort: AI Emergency Priority</option>
+                <option value="NEWEST">🕒 Sort: Newest First</option>
               </select>
-              <select id="admCompDistrictFilter" onchange="AdminApp.renderComplaints()" class="px-3 py-1.5 rounded-md border border-[#D4D1C7] dark:border-[#2A2A26] bg-white dark:bg-[#1A1A18] text-xs font-semibold">
+              <select id="admCompDistrictFilter" onchange="AdminApp.renderComplaints()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold">
                 <option value="ALL">All Districts</option>
               </select>
-              <select id="admCompStatusFilter" onchange="AdminApp.renderComplaints()" class="px-3 py-1.5 rounded-md border border-[#D4D1C7] dark:border-[#2A2A26] bg-white dark:bg-[#1A1A18] text-xs font-semibold">
-                <option value="ALL">All Statuses</option><option>Submitted</option><option>In Progress</option><option>Resolved</option><option>Rejected</option>
+              <select id="admCompStatusFilter" onchange="AdminApp.renderComplaints()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold">
+                <option value="ALL">All Statuses</option>
+                <option>Submitted</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+                <option>Rejected</option>
               </select>
-              <button onclick="AdminApp.exportComplaintsCsv()" class="px-3.5 py-1.5 rounded-md bg-[#161614] dark:bg-[#2A2A26] text-white text-xs font-semibold">Export CSV</button>
+              <button onclick="AdminApp.exportComplaintsCsv()" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold">Export CSV</button>
             </div>
           </div>
           <div id="admComplaintsList" class="space-y-3"></div>
@@ -185,34 +194,35 @@
 
         <!-- SECTION: 24H CITY TICKETS -->
         <section id="adminSec-tickets" class="admin-section hidden space-y-4">
-          <h2 class="font-editorial text-2xl font-bold">24h City SLA Tickets</h2>
+          <h2 class="text-2xl font-extrabold">24h City SLA Tickets</h2>
           <div id="admTicketsList" class="space-y-3"></div>
         </section>
 
         <!-- SECTION: MAP HAZARDS -->
         <section id="adminSec-hazards" class="admin-section hidden space-y-4">
-          <h2 class="font-editorial text-2xl font-bold">Map Hazards Moderation</h2>
+          <h2 class="text-2xl font-extrabold">Map Hazards Moderation</h2>
           <div id="admHazardsList" class="space-y-3"></div>
         </section>
 
         <!-- SECTION: CITY HUB CRUD -->
         <section id="adminSec-cityhub" class="admin-section hidden space-y-6">
-          <h2 class="font-editorial text-2xl font-bold">City Hub Management</h2>
-          <div class="p-5 rounded-lg bg-white dark:bg-[#1A1A18] border border-[#E5E3DC] dark:border-[#2A2A26] space-y-4">
+          <h2 class="text-2xl font-extrabold">City Hub Management</h2>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
             <h3 class="font-bold text-base">Development Projects</h3>
             <form onsubmit="AdminApp.addProject(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2">
-              <input id="newProjTitle" type="text" required placeholder="Project title (BN/EN)" class="sm:col-span-2 px-3 py-2 rounded-md border border-[#D4D1C7] dark:border-[#2A2A26] bg-[#F7F6F2] dark:bg-[#121211] text-xs" />
-              <select id="newProjArea" class="px-3 py-2 rounded-md border border-[#D4D1C7] dark:border-[#2A2A26] bg-[#F7F6F2] dark:bg-[#121211] text-xs font-semibold">
+              <input id="newProjTitle" type="text" required placeholder="Project title (BN/EN)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs" />
+              <select id="newProjArea" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-bold">
                 <option>DNCC</option><option>DSCC</option><option>CCC</option><option>RCC</option><option>SCC</option><option>KCC</option><option>DISTRICT</option>
               </select>
-              <input id="newProjBudget" type="text" placeholder="Budget (e.g. ৳২০ কোটি)" class="px-3 py-2 rounded-md border border-[#D4D1C7] dark:border-[#2A2A26] bg-[#F7F6F2] dark:bg-[#121211] text-xs" />
+              <input id="newProjBudget" type="text" placeholder="Budget (e.g. ৳২০ কোটি)" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs" />
               <input id="newProjContractor" type="text" placeholder="Contractor" class="hidden" />
-              <button type="submit" class="px-4 py-2 rounded-md bg-[#0F5132] text-white text-xs font-semibold">+ Add Project</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-civic-primary text-white text-xs font-bold">+ Add Project</button>
             </form>
             <div id="admProjectsList" class="space-y-2.5"></div>
           </div>
 
-          <div class="p-5 rounded-lg bg-white dark:bg-[#1A1A18] border border-[#E5E3DC] dark:border-[#2A2A26] space-y-3">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
             <h3 class="font-bold text-base">Road Digging Permits</h3>
             <div id="admDiggingList" class="space-y-2.5"></div>
           </div>
@@ -220,22 +230,26 @@
 
         <!-- SECTION: BLOOD DONORS -->
         <section id="adminSec-donors" class="admin-section hidden space-y-4">
-          <h2 class="font-editorial text-2xl font-bold">Blood Donor Verification</h2>
+          <h2 class="text-2xl font-extrabold">Blood Donor Verification</h2>
           <div id="admDonorsList" class="space-y-3"></div>
         </section>
 
         <!-- SECTION: AUDIT LOGS & SYSTEM TOOLS -->
         <section id="adminSec-audit" class="admin-section hidden space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-editorial text-2xl font-bold">Security Audit Logs</h2>
-            <button onclick="AdminApp.seedInitialData()" class="px-4 py-2 rounded-md bg-[#0F5132] hover:bg-[#0A3B24] text-white text-xs font-semibold">Seed Initial Firestore Data</button>
+            <h2 class="text-2xl font-extrabold">Security Audit Logs & System Tools</h2>
+            <button onclick="AdminApp.seedInitialData()" class="px-4 py-2 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-xs font-bold">Seed Initial Firestore Data</button>
           </div>
-          <div class="rounded-lg bg-white dark:bg-[#1A1A18] border border-[#E5E3DC] dark:border-[#2A2A26] overflow-hidden">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
                 <thead>
-                  <tr class="bg-[#F7F6F2] dark:bg-[#121211] border-b border-[#E5E3DC] dark:border-[#2A2A26] text-[11px] uppercase text-[#78776E]">
-                    <th class="p-3">Timestamp</th><th class="p-3">Officer</th><th class="p-3">Action</th><th class="p-3">Target</th><th class="p-3">Details</th>
+                  <tr class="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase text-slate-500">
+                    <th class="p-3">Timestamp</th>
+                    <th class="p-3">Officer</th>
+                    <th class="p-3">Action</th>
+                    <th class="p-3">Target</th>
+                    <th class="p-3">Details</th>
                   </tr>
                 </thead>
                 <tbody id="admAuditList"></tbody>

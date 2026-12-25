@@ -3,36 +3,22 @@ tailwind.config = {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Tiro Bangla"', '"Newsreader"', 'Georgia', 'serif'],
         sans: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        paper: {
-          DEFAULT: '#F7F6F2',
-          surface: '#FFFFFF',
-          border: '#E5E3DC',
-          dark: '#121211',
-          darkSurface: '#1A1A18',
-          darkBorder: '#2A2A26',
-        },
-        ink: {
-          DEFAULT: '#161614',
-          muted: '#57564F',
-          subtle: '#78776E',
-        },
         civic: {
-          primary: '#0F5132',
-          dark: '#0A3B24',
-          deep: '#072919',
-          soft: '#F0F5F2',
-          crimson: '#B91C1C',
+          primary: '#047857',
+          dark: '#065f46',
+          deep: '#022c22',
+          soft: '#ecfdf5',
+          crimson: '#b91c1c',
         }
       },
       boxShadow: {
-        none: 'none',
-        subtle: '0 1px 2px rgba(22, 22, 20, 0.04)',
-        dropdown: '0 8px 24px rgba(22, 22, 20, 0.10)',
+        card: '0 1px 3px rgba(15,23,42,0.06), 0 6px 20px -10px rgba(15,23,42,0.08)',
+        cardHover: '0 10px 28px -12px rgba(4,120,87,0.22), 0 2px 6px rgba(15,23,42,0.05)',
+        nav: '0 -4px 20px -6px rgba(15,23,42,0.12)',
       }
     }
   }
