@@ -7,47 +7,45 @@
   <meta name="description" content="বাংলাদেশের ১২টি সিটি কর্পোরেশন ও ৬৪ জেলার সমন্বিত নাগরিক সেবা, জরুরি ৯৯৯ ডিসপ্যাচ, অভিযোগ ট্র্যাকার ও মানচিত্র।" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#057A55" />
+  <meta name="theme-color" content="#006A4E" />
   <link rel="apple-touch-icon" href="/assets/logo.png" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
-<body class="text-gray-900 dark:text-gray-100 antialiased selection:bg-emerald-200 dark:selection:bg-emerald-900">
+<body class="text-[#1A1D1B] dark:text-[#F1F3F2] antialiased">
 
-  <!-- TOP UTILITY BAR -->
-  <div class="hidden sm:block bg-[#064E3B] dark:bg-[#06291F] text-emerald-50">
-    <div class="max-w-7xl mx-auto px-5 h-9 flex items-center justify-between text-xs">
-      <div class="flex items-center gap-3">
-        <span data-i18n="heroBadge" class="font-semibold">১২ সিটি কর্পোরেশন · ৬৪ জেলা</span>
-        <span class="opacity-40">|</span>
-        <span class="text-emerald-100/90 hidden md:inline">জরুরি ৯৯৯ · ভোক্তা অধিকার ১৬১২১ · দুদক ১০৬</span>
+  <!-- TOP NATIONAL STRIP -->
+  <div class="bg-[#003B2B] text-white border-b border-[#00291E]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2.5 truncate">
+        <span data-i18n="heroBadge" class="font-semibold">বাংলাদেশ নাগরিক সেবা · ১২ সিটি কর্পোরেশন ও ৬৪ জেলা</span>
       </div>
-      <div class="flex items-center gap-2">
-        <div class="flex items-center border border-emerald-700/80 rounded-md overflow-hidden text-[11px] font-semibold">
-          <button onclick="App.setFontScale(100)" class="px-2 py-0.5 hover:bg-emerald-800 transition" title="Small text">A-</button>
-          <button onclick="App.setFontScale(112)" class="px-2 py-0.5 border-x border-emerald-700/80 hover:bg-emerald-800 transition" title="Default text">A</button>
-          <button onclick="App.setFontScale(125)" class="px-2 py-0.5 hover:bg-emerald-800 transition" title="Large text">A+</button>
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex items-center border border-white/25 rounded overflow-hidden text-[11px] font-semibold">
+          <button onclick="App.setFontScale(100)" class="px-2 py-0.5 hover:bg-white/10" title="ছোট লেখা">অ-</button>
+          <button onclick="App.setFontScale(112)" class="px-2 py-0.5 border-x border-white/25 hover:bg-white/10" title="স্বাভাবিক লেখা">অ</button>
+          <button onclick="App.setFontScale(125)" class="px-2 py-0.5 hover:bg-white/10" title="বড় লেখা">অ+</button>
         </div>
-        <button id="pwaInstallBtn" onclick="App.installPwa()" class="hidden px-2.5 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold transition">অ্যাপ ইনস্টল</button>
-        <button id="langToggleBtn" onclick="App.toggleLanguage()" class="px-2 py-0.5 rounded-md border border-emerald-700/80 text-[11px] font-semibold hover:bg-emerald-800 transition">EN</button>
-        <button id="themeToggleBtn" onclick="App.toggleTheme()" class="w-6 h-6 rounded-md border border-emerald-700/80 flex items-center justify-center text-xs hover:bg-emerald-800 transition" aria-label="Toggle Theme">🌙</button>
+        <button id="pwaInstallBtn" onclick="App.installPwa()" class="hidden px-2.5 py-0.5 rounded bg-white text-[#003B2B] text-[11px] font-bold">অ্যাপ</button>
+        <button id="langToggleBtn" onclick="App.toggleLanguage()" class="px-2 py-0.5 rounded border border-white/25 text-[11px] font-semibold hover:bg-white/10">EN</button>
+        <button id="themeToggleBtn" onclick="App.toggleTheme()" class="w-6 h-6 rounded border border-white/25 flex items-center justify-center text-xs hover:bg-white/10" aria-label="Toggle Theme">🌙</button>
       </div>
     </div>
   </div>
 
-  <!-- MAIN NAVBAR -->
-  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#161D1A]/95 backdrop-blur-sm border-b border-gray-200 dark:border-[#24302B]">
-    <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
-      <button onclick="App.switchTab('home')" class="flex items-center gap-2.5 text-left shrink-0">
-        <img src="/assets/logo.png" alt="NagorikBondhu Logo" class="w-9 h-9 rounded-lg object-contain bg-white p-0.5 border border-gray-200 dark:border-[#24302B] shrink-0" />
+  <!-- INSTITUTIONAL HEADER -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-[#181D1B] border-b border-[#D9DDD9] dark:border-[#2B3330]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button onclick="App.switchTab('home')" class="flex items-center gap-3 text-left shrink-0">
+        <img src="/assets/logo.png" alt="নাগরিকবন্ধু লোগো" class="w-9 h-9 rounded object-contain bg-white p-0.5 border border-[#D9DDD9] dark:border-[#2B3330] shrink-0" />
         <div>
-          <span data-i18n="brandName" class="block font-editorial font-bold text-lg leading-tight text-gray-900 dark:text-white">নাগরিকবন্ধু</span>
-          <span data-i18n="brandTag" class="hidden sm:block text-[11px] font-medium text-gray-500 dark:text-gray-400 leading-tight">বাংলাদেশ নাগরিক সেবা পোর্টাল</span>
+          <span data-i18n="brandName" class="block font-bold text-lg leading-tight text-[#1A1D1B] dark:text-white">নাগরিকবন্ধু</span>
+          <span data-i18n="brandTag" class="hidden sm:block text-[11px] text-[#525A55] dark:text-[#9CA3AF] leading-tight">সমন্বিত নাগরিক সেবা ও অভিযোগ পোর্টাল</span>
         </div>
       </button>
 
@@ -59,266 +57,290 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button onclick="App.openSosModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-soft transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <button onclick="App.openSosModal()" class="px-3 py-1.5 rounded bg-[#C81E1E] hover:bg-[#A61818] text-white text-xs font-bold transition">
           <span data-i18n="sosBtnShort">জরুরি ৯৯৯</span>
         </button>
 
-        <button onclick="App.handleHeaderAuthClick()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-[#0E1311] border border-gray-200 dark:border-[#24302B] hover:border-civic-primary text-xs sm:text-sm font-semibold transition">
-          <span id="headerAuthAvatar" class="hidden w-5 h-5 rounded-full bg-civic-primary text-white text-[10px] flex items-center justify-center font-bold"></span>
+        <button onclick="App.handleHeaderAuthClick()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[#F4F5F4] dark:bg-[#111413] border border-[#CFD5D1] dark:border-[#2B3330] hover:border-[#006A4E] text-xs sm:text-sm font-semibold transition">
+          <span id="headerAuthAvatar" class="hidden w-5 h-5 rounded-full bg-[#006A4E] text-white text-[10px] flex items-center justify-center font-bold"></span>
           <span id="headerAuthLabel" class="max-w-[140px] truncate">লগইন</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="max-w-7xl mx-auto px-5 pt-6 sm:pt-8 main-mobile-pad space-y-10">
+  <!-- ===================== TAB 1: HOME (FULL-BLEED NATIONAL MASTHEAD + STRUCTURED CONTENT) ===================== -->
+  <section id="tab-home" class="tab-panel">
 
-    <!-- ===================== TAB 1: HOME ===================== -->
-    <section id="tab-home" class="tab-panel space-y-10">
-
-      <!-- HERO + LIVE SUMMARY ROW -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- Left 8 Cols: Welcoming Hero Card -->
-        <div class="lg:col-span-8 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] p-6 sm:p-8 shadow-soft flex flex-col justify-between gap-6">
-          <div class="space-y-3">
-            <h1 data-i18n="heroTitle" class="font-editorial text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white leading-tight">আপনার এলাকার নাগরিক সেবা ও অভিযোগ, এখন হাতের নাগালে</h1>
-            <p data-i18n="heroSub" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl">ভাঙা রাস্তা বা জলাবদ্ধতার অভিযোগ জানান, সরকারি ফি ও TCB বাজারদর যাচাই করুন, কিংবা জরুরি রক্তদাতা খুঁজুন সহজেই।</p>
+    <!-- FULL-WIDTH BOTTLE GREEN NATIONAL MASTHEAD (GOV.UK / MyGov style — zero SaaS card boxes) -->
+    <div class="bg-[#006A4E] dark:bg-[#004A36] text-white border-b-4 border-[#C81E1E]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left 8 Cols: Title + Sturdy Attached Search -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="space-y-2">
+            <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl font-bold leading-snug tracking-tight">বাংলাদেশের সকল নাগরিক সেবা ও অভিযোগ এখন এক ঠিকানায়</h1>
+            <p data-i18n="heroSub" class="text-sm sm:text-base text-emerald-50/90 max-w-2xl">রাস্তাঘাট ও এলাকার সমস্যা জানান, সরকারি সেবার নির্ধারিত ফি দেখুন, নিত্যপণ্যের বাজারদর যাচাই করুন কিংবা জরুরি রক্তদাতা খুঁজুন।</p>
           </div>
 
-          <!-- Search Bar + Quick Tap Chips -->
-          <div class="space-y-2.5">
-            <div class="relative">
-              <div class="flex items-center bg-[#F6F7F5] dark:bg-[#0E1311] border border-gray-300 dark:border-[#24302B] focus-within:border-civic-primary focus-within:bg-white dark:focus-within:bg-[#161D1A] rounded-xl px-4 py-3 transition">
-                <svg class="w-4 h-4 text-gray-400 mr-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input id="heroSearchInput" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="খুঁজুন: পাসপোর্ট ফি, ৯৯৯, জিডি, রক্তদাতা, বাস ভাড়া, ম্যাপ..." class="w-full bg-transparent text-sm sm:text-base focus:outline-none placeholder:text-gray-400" />
-                <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono text-gray-400 bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] rounded">Ctrl K</kbd>
-              </div>
-              <div id="heroSearchResults" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] rounded-xl shadow-dropdown overflow-hidden z-30"></div>
+          <!-- Real Portal Search Bar with Solid Attached Button -->
+          <div class="relative max-w-xl">
+            <div class="flex rounded overflow-hidden bg-white text-[#1A1D1B] border-2 border-white focus-within:border-[#FBBF24]">
+              <input id="heroSearchInput" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="খুঁজুন: পাসপোর্ট ফি, ৯৯৯, জিডি, রক্তদাতা, বাস ভাড়া..." class="flex-1 px-4 py-3 text-sm sm:text-base bg-white text-[#1A1D1B] focus:outline-none placeholder:text-gray-500" />
+              <button type="button" onclick="document.getElementById('heroSearchInput').focus()" class="px-5 bg-[#1A1D1B] hover:bg-black text-white text-sm font-bold shrink-0 transition">খুঁজুন</button>
             </div>
-
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-xs text-gray-500 mr-1">দ্রুত যান:</span>
-              <button type="button" onclick="App.switchTab('fees')" class="quick-chip">ই-পাসপোর্ট ফি</button>
-              <button type="button" onclick="App.switchTab('market')" class="quick-chip">TCB বাজারদর</button>
-              <button type="button" onclick="App.switchTab('health')" class="quick-chip">রক্তদাতা খুঁজুন</button>
-              <button type="button" onclick="App.switchTab('commute')" class="quick-chip">BRTA বাস ভাড়া</button>
-              <button type="button" onclick="App.switchTab('legal')" class="quick-chip">পুলিশ জিডি</button>
-            </div>
+            <div id="heroSearchResults" class="hidden absolute left-0 right-0 top-full mt-1 bg-white dark:bg-[#181D1B] text-[#1A1D1B] dark:text-[#F1F3F2] border border-[#CFD5D1] dark:border-[#2B3330] rounded shadow-dropdown overflow-hidden z-30"></div>
           </div>
 
-          <!-- Primary CTA Buttons -->
-          <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <button onclick="App.switchTab('complaints')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-sm font-bold shadow-soft transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              <span data-i18n="quickComplaint">অভিযোগ দাখিল করুন</span>
-            </button>
-            <button onclick="App.switchTab('cityhub')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-[#0E1311] hover:bg-gray-200 dark:hover:bg-[#1F2925] text-gray-800 dark:text-gray-100 text-sm font-semibold transition">
-              <span data-i18n="quickCity">সিটি ও জেলা হাব</span>
-            </button>
-            <button onclick="App.switchTab('map')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-[#0E1311] hover:bg-gray-200 dark:hover:bg-[#1F2925] text-gray-800 dark:text-gray-100 text-sm font-semibold transition">
-              <span data-i18n="navMap">লাইভ মানচিত্র</span>
-            </button>
+          <!-- Popular Direct Links -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-emerald-100">
+            <span class="font-semibold text-white">জনপ্রিয়:</span>
+            <button type="button" onclick="App.switchTab('fees')" class="underline underline-offset-4 hover:text-white">ই-পাসপোর্ট ফি</button>
+            <button type="button" onclick="App.switchTab('market')" class="underline underline-offset-4 hover:text-white">TCB বাজারদর</button>
+            <button type="button" onclick="App.switchTab('health')" class="underline underline-offset-4 hover:text-white">রক্তদাতা ডিরেক্টরি</button>
+            <button type="button" onclick="App.switchTab('commute')" class="underline underline-offset-4 hover:text-white">BRTA বাস ভাড়া</button>
+            <button type="button" onclick="App.switchTab('legal')" class="underline underline-offset-4 hover:text-white">পুলিশ জিডি</button>
           </div>
         </div>
 
-        <!-- Right 4 Cols: Scannable Status Overview -->
-        <div class="lg:col-span-4 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] p-6 shadow-soft flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 data-i18n="kpiTitle" class="font-bold text-base text-gray-900 dark:text-white">অভিযোগের বর্তমান চিত্র</h2>
-              <button onclick="App.switchTab('complaints')" data-i18n="detailsBtn" class="text-xs font-semibold text-civic-primary dark:text-emerald-400 hover:underline">সব দেখুন →</button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 tabular-nums">
-              <div class="p-3.5 rounded-xl bg-[#F6F7F5] dark:bg-[#0E1311] border border-gray-200/70 dark:border-[#24302B]">
-                <p data-i18n="kpiTotal" class="text-xs text-gray-500 dark:text-gray-400">মোট অভিযোগ</p>
-                <p id="kpiTotal" class="text-2xl font-mono font-bold mt-1">0</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-[#F6F7F5] dark:bg-[#0E1311] border border-gray-200/70 dark:border-[#24302B]">
-                <p class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span data-i18n="kpiPending">বিবেচনাধীন</span></p>
-                <p id="kpiPending" class="text-2xl font-mono font-bold mt-1">0</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-[#F6F7F5] dark:bg-[#0E1311] border border-gray-200/70 dark:border-[#24302B]">
-                <p class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span><span data-i18n="kpiProgress">প্রক্রিয়াধীন</span></p>
-                <p id="kpiInProgress" class="text-2xl font-mono font-bold mt-1">0</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-[#F0FDF4] dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-900/50">
-                <p class="text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span><span data-i18n="kpiResolved">সমাধানকৃত</span></p>
-                <p id="kpiResolved" class="text-2xl font-mono font-bold text-civic-primary dark:text-emerald-400 mt-1">0</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-gray-100 dark:border-[#24302B] flex items-center justify-between gap-2">
-            <button onclick="App.switchTab('market')" class="flex-1 py-2 px-3 rounded-lg bg-[#F6F7F5] dark:bg-[#0E1311] hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-xs font-semibold text-gray-700 dark:text-gray-200 transition text-center">TCB বাজারদর</button>
-            <button onclick="App.openSosModal()" class="flex-1 py-2 px-3 rounded-lg bg-red-50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-950/50 text-xs font-semibold text-red-700 dark:text-red-300 transition text-center">জরুরি ৯৯৯</button>
+        <!-- Right 4 Cols: Direct Citizen Action Panel (Clear & Useful) -->
+        <div class="lg:col-span-4 bg-[#00513B] dark:bg-[#003B2B] border border-white/15 rounded p-5 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-200">সরাসরি নাগরিক সেবা</p>
+          <div class="divide-y divide-white/15 text-sm">
+            <button onclick="App.switchTab('complaints')" class="w-full py-2.5 flex items-center justify-between text-left hover:text-emerald-200 transition font-semibold">
+              <span data-i18n="quickComplaint">নতুন অভিযোগ দাখিল করুন</span>
+              <span>→</span>
+            </button>
+            <button onclick="App.switchTab('cityhub')" class="w-full py-2.5 flex items-center justify-between text-left hover:text-emerald-200 transition font-semibold">
+              <span data-i18n="quickCity">সিটি কর্পোরেশন ও জেলা হাব</span>
+              <span>→</span>
+            </button>
+            <button onclick="App.switchTab('health')" class="w-full py-2.5 flex items-center justify-between text-left hover:text-emerald-200 transition font-semibold">
+              <span data-i18n="quickBlood">জরুরি রক্তদাতা খুঁজুন</span>
+              <span>→</span>
+            </button>
+            <button onclick="App.openSosModal()" class="w-full pt-2.5 flex items-center justify-between text-left text-red-200 hover:text-white transition font-bold">
+              <span data-i18n="sosBtn">জরুরি ৯৯৯ / SOS সহায়তা</span>
+              <span>→</span>
+            </button>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- POPULAR SERVICES (Clean SVG Icons, Clear Descriptions, Subtle Hover) -->
+    <!-- COMPACT HORIZONTAL REGISTRY STATS STRIP (Real public ledger look, not a SaaS box) -->
+    <div class="bg-white dark:bg-[#181D1B] border-b border-[#D9DDD9] dark:border-[#2B3330]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span data-i18n="kpiTitle" class="text-sm font-bold text-[#1A1D1B] dark:text-white">অভিযোগ নিষ্পত্তির সারসংক্ষেপ</span>
+          <button onclick="App.switchTab('complaints')" data-i18n="detailsBtn" class="text-xs font-semibold text-[#006A4E] dark:text-[#4ADE80] hover:underline">(বিস্তারিত দেখুন)</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 tabular-nums">
+          <div class="flex items-baseline gap-2">
+            <span id="kpiTotal" class="font-mono text-xl font-bold text-[#1A1D1B] dark:text-white">0</span>
+            <span data-i18n="kpiTotal" class="text-xs text-[#525A55] dark:text-[#9CA3AF]">মোট অভিযোগ</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="kpiPending" class="font-mono text-xl font-bold text-amber-700 dark:text-amber-400">0</span>
+            <span data-i18n="kpiPending" class="text-xs text-[#525A55] dark:text-[#9CA3AF]">বিবেচনাধীন</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="kpiInProgress" class="font-mono text-xl font-bold text-blue-700 dark:text-blue-400">0</span>
+            <span data-i18n="kpiProgress" class="text-xs text-[#525A55] dark:text-[#9CA3AF]">প্রক্রিয়াধীন</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="kpiResolved" class="font-mono text-xl font-bold text-[#006A4E] dark:text-[#4ADE80]">0</span>
+            <span data-i18n="kpiResolved" class="text-xs text-[#525A55] dark:text-[#9CA3AF]">সমাধানকৃত</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOME BODY CONTENT -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-10 space-y-10">
+
+      <!-- SECTION 1: 4 PRIMARY CITIZEN TASKS (Top-ruled institutional tiles) -->
       <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 data-i18n="popularServices" class="font-editorial text-2xl font-bold text-gray-900 dark:text-white">জনপ্রিয় নাগরিক সেবাসমূহ</h2>
-          <button onclick="App.switchTab('services')" data-i18n="viewAllBtn" class="text-xs sm:text-sm font-semibold text-civic-primary dark:text-emerald-400 hover:underline">সব সেবা দেখুন →</button>
+        <div class="flex items-baseline justify-between">
+          <h2 data-i18n="popularServices" class="text-xl sm:text-2xl font-bold text-[#1A1D1B] dark:text-white">প্রধান নাগরিক সেবাসমূহ</h2>
+          <button onclick="App.switchTab('services')" data-i18n="viewAllBtn" class="text-sm font-semibold text-[#006A4E] dark:text-[#4ADE80] hover:underline">সব সেবা দেখুন →</button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <button onclick="App.switchTab('cityhub')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft flex items-start gap-4">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-400 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button onclick="App.switchTab('cityhub')" class="portal-tile text-left bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] border-t-4 border-t-[#006A4E] rounded p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h3 data-i18n="cardCityTitle" class="font-bold text-base text-[#1A1D1B] dark:text-white">সিটি ও জেলা হাব</h3>
+              <p data-i18n="cardCityDesc" class="text-xs sm:text-sm text-[#525A55] dark:text-[#9CA3AF]">১২ সিটি কর্পোরেশন, ২৪ ঘণ্টা টিকিট, হোল্ডিং ট্যাক্স, মশক নিধন ও প্রকল্প।</p>
             </div>
-            <div class="space-y-1">
-              <h3 data-i18n="cardCityTitle" class="font-bold text-base text-gray-900 dark:text-white">সিটি ও জেলা সেবা হাব</h3>
-              <p data-i18n="cardCityDesc" class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">১২ সিটি কর্পোরেশন, ২৪ ঘণ্টা টিকিট, ট্যাক্স, মশক নিধন ও প্রকল্প।</p>
-            </div>
+            <span class="text-xs font-bold text-[#006A4E] dark:text-[#4ADE80]">হাব দেখুন →</span>
           </button>
 
-          <button onclick="App.switchTab('complaints')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft flex items-start gap-4">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-400 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+          <button onclick="App.switchTab('complaints')" class="portal-tile text-left bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] border-t-4 border-t-[#006A4E] rounded p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h3 data-i18n="cardCompTitle" class="font-bold text-base text-[#1A1D1B] dark:text-white">অভিযোগ ও প্রতিকার</h3>
+              <p data-i18n="cardCompDesc" class="text-xs sm:text-sm text-[#525A55] dark:text-[#9CA3AF]">ছবিসহ অভিযোগ দাখিল, AI জরুরি মাত্রা নির্ণয় ও লাইভ সমাধান ট্র্যাকিং।</p>
             </div>
-            <div class="space-y-1">
-              <h3 data-i18n="cardCompTitle" class="font-bold text-base text-gray-900 dark:text-white">অভিযোগ ও প্রতিকার</h3>
-              <p data-i18n="cardCompDesc" class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">ছবিসহ অভিযোগ দাখিল, AI বিশ্লেষণ ও লাইভ ট্র্যাকিং।</p>
-            </div>
+            <span class="text-xs font-bold text-[#006A4E] dark:text-[#4ADE80]">অভিযোগ করুন →</span>
           </button>
 
-          <button onclick="App.switchTab('map')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft flex items-start gap-4">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-400 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <button onclick="App.switchTab('map')" class="portal-tile text-left bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] border-t-4 border-t-[#006A4E] rounded p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h3 data-i18n="cardMapTitle" class="font-bold text-base text-[#1A1D1B] dark:text-white">লাইভ সমস্যা মানচিত্র</h3>
+              <p data-i18n="cardMapDesc" class="text-xs sm:text-sm text-[#525A55] dark:text-[#9CA3AF]">ভাঙা রাস্তা, জলাবদ্ধতা বা বর্জ্য ম্যাপে পিন করুন ও আপভোট দিন।</p>
             </div>
-            <div class="space-y-1">
-              <h3 data-i18n="cardMapTitle" class="font-bold text-base text-gray-900 dark:text-white">লাইভ সমস্যা মানচিত্র</h3>
-              <p data-i18n="cardMapDesc" class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">রাস্তা, বর্জ্য বা ড্রেনেজ সমস্যা ম্যাপে পিন ও আপভোট করুন।</p>
-            </div>
+            <span class="text-xs font-bold text-[#006A4E] dark:text-[#4ADE80]">মানচিত্র খুলুন →</span>
           </button>
 
-          <button onclick="App.switchTab('health')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft flex items-start gap-4">
-            <div class="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          <button onclick="App.switchTab('health')" class="portal-tile text-left bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] border-t-4 border-t-[#C81E1E] rounded p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h3 data-i18n="cardHealthTitle" class="font-bold text-base text-[#1A1D1B] dark:text-white">স্বাস্থ্য ও রক্তদাতা</h3>
+              <p data-i18n="cardHealthDesc" class="text-xs sm:text-sm text-[#525A55] dark:text-[#9CA3AF]">জেলাভিত্তিক প্রস্তুত রক্তদাতা খুঁজুন ও সরকারি হাসপাতালের টেস্ট ফি দেখুন।</p>
             </div>
-            <div class="space-y-1">
-              <h3 data-i18n="cardHealthTitle" class="font-bold text-base text-gray-900 dark:text-white">স্বাস্থ্য ও রক্তদাতা</h3>
-              <p data-i18n="cardHealthDesc" class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">ভেরিফায়েড রক্তদাতা খুঁজুন ও সরকারি হাসপাতালের টেস্ট ফি দেখুন।</p>
-            </div>
-          </button>
-
-          <button onclick="App.switchTab('fees')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft flex items-start gap-4">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-400 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>
-            </div>
-            <div class="space-y-1">
-              <h3 data-i18n="cardFeesTitle" class="font-bold text-base text-gray-900 dark:text-white">সরকারি ফি ও কাগজপত্র</h3>
-              <p data-i18n="cardFeesDesc" class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">পাসপোর্ট, NID, জন্ম নিবন্ধন ও ড্রাইভিং লাইসেন্সের নির্ধারিত ফি।</p>
-            </div>
-          </button>
-
-          <button onclick="App.switchTab('legal')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft flex items-start gap-4">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-400 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
-            </div>
-            <div class="space-y-1">
-              <h3 data-i18n="cardLegalTitle" class="font-bold text-base text-gray-900 dark:text-white">পুলিশ জিডি ও আইনি সহায়তা</h3>
-              <p data-i18n="cardLegalDesc" class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">হারানো মোবাইল/NID জিডি খসড়া ও বিনামূল্যে হেল্পলাইন ১৬৪৩০।</p>
-            </div>
+            <span class="text-xs font-bold text-[#C81E1E] dark:text-red-400">রক্তদাতা খুঁজুন →</span>
           </button>
         </div>
       </div>
 
-      <!-- DAILY TOOLS STRIP -->
-      <div class="space-y-3">
-        <h3 class="text-sm font-bold text-gray-600 dark:text-gray-400">দৈনন্দিন ব্যবহার্য টুলস</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <button onclick="App.switchTab('land')" class="service-card text-left p-4 rounded-xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft flex items-center justify-between gap-3">
-            <div>
-              <h4 data-i18n="cardLandTitle" class="font-bold text-sm">জমি ও বাড়িভাড়া চুক্তি</h4>
-              <p data-i18n="cardLandDesc" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">শতক-কাঠা-বিঘা ও চুক্তিপত্র</p>
-            </div>
-            <span class="text-gray-400 text-sm">→</span>
-          </button>
+      <!-- SECTION 2: TWO-COLUMN STRUCTURED SERVICE DIRECTORY (Real GOV.UK index pattern) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Left Group: Fees, Legal & Land -->
+        <div class="bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] rounded overflow-hidden">
+          <div class="px-5 py-3.5 bg-[#EEF3F0] dark:bg-[#1F2724] border-b border-[#D9DDD9] dark:border-[#2B3330]">
+            <h3 class="font-bold text-sm text-[#003B2B] dark:text-[#E5ECE8]">সরকারি ফি, কাগজপত্র ও আইনি সেবা</h3>
+          </div>
+          <div class="divide-y divide-[#E5E9E6] dark:divide-[#262E2B]">
+            <button onclick="App.switchTab('fees')" class="dir-link w-full text-left px-5 py-4 flex items-center justify-between gap-4">
+              <div>
+                <p data-i18n="cardFeesTitle" class="font-bold text-sm text-[#006A4E] dark:text-[#4ADE80]">সরকারি ফি ও প্রয়োজনীয় কাগজপত্র</p>
+                <p data-i18n="cardFeesDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF] mt-0.5">ই-পাসপোর্ট, NID, জন্ম নিবন্ধন, নামজারি ও ড্রাইভিং লাইসেন্সের নির্ধারিত ফি।</p>
+              </div>
+              <span class="text-[#525A55] shrink-0">→</span>
+            </button>
+            <button onclick="App.switchTab('legal')" class="dir-link w-full text-left px-5 py-4 flex items-center justify-between gap-4">
+              <div>
+                <p data-i18n="cardLegalTitle" class="font-bold text-sm text-[#006A4E] dark:text-[#4ADE80]">পুলিশ জিডি খসড়া ও আইনি সহায়তা (১৬৪৩০)</p>
+                <p data-i18n="cardLegalDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF] mt-0.5">হারানো মোবাইল/NID জিডি ড্রাফট ও বিনামূল্যে সরকারি আইনজীবী সহায়তা।</p>
+              </div>
+              <span class="text-[#525A55] shrink-0">→</span>
+            </button>
+            <button onclick="App.switchTab('land')" class="dir-link w-full text-left px-5 py-4 flex items-center justify-between gap-4">
+              <div>
+                <p data-i18n="cardLandTitle" class="font-bold text-sm text-[#006A4E] dark:text-[#4ADE80]">জমি পরিমাপ ও বাড়িভাড়া চুক্তিপত্র</p>
+                <p data-i18n="cardLandDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF] mt-0.5">শতক-কাঠা-বিঘা ক্যালকুলেটর এবং প্রিন্টযোগ্য ভাড়াটিয়া চুক্তিপত্র।</p>
+              </div>
+              <span class="text-[#525A55] shrink-0">→</span>
+            </button>
+          </div>
+        </div>
 
-          <button onclick="App.switchTab('commute')" class="service-card text-left p-4 rounded-xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft flex items-center justify-between gap-3">
-            <div>
-              <h4 data-i18n="cardCommuteTitle" class="font-bold text-sm">বাস ভাড়া ও নিরাপদ যাত্রা</h4>
-              <p data-i18n="cardCommuteDesc" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">BRTA ভাড়া ও GPS SOS SMS</p>
-            </div>
-            <span class="text-gray-400 text-sm">→</span>
-          </button>
-
-          <button onclick="App.switchTab('market')" class="service-card text-left p-4 rounded-xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft flex items-center justify-between gap-3">
-            <div>
-              <h4 data-i18n="cardMarketTitle" class="font-bold text-sm">বাজারদর ও ১৬১২১ রিপোর্ট</h4>
-              <p data-i18n="cardMarketDesc" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">TCB দর যাচাই ও অভিযোগ</p>
-            </div>
-            <span class="text-gray-400 text-sm">→</span>
-          </button>
-
-          <button onclick="App.switchTab('leaderboard')" class="service-card text-left p-4 rounded-xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft flex items-center justify-between gap-3">
-            <div>
-              <h4 data-i18n="cardLeaderTitle" class="font-bold text-sm">নাগরিক লিডারবোর্ড ও কুইজ</h4>
-              <p data-i18n="cardLeaderDesc" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">সাপ্তাহিক মিশন ও জেলা র‍্যাংক</p>
-            </div>
-            <span class="text-gray-400 text-sm">→</span>
-          </button>
+        <!-- Right Group: Market, Commute & Community -->
+        <div class="bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] rounded overflow-hidden">
+          <div class="px-5 py-3.5 bg-[#EEF3F0] dark:bg-[#1F2724] border-b border-[#D9DDD9] dark:border-[#2B3330]">
+            <h3 class="font-bold text-sm text-[#003B2B] dark:text-[#E5ECE8]">বাজারদর, যাতায়াত ও নাগরিক অংশগ্রহণ</h3>
+          </div>
+          <div class="divide-y divide-[#E5E9E6] dark:divide-[#262E2B]">
+            <button onclick="App.switchTab('market')" class="dir-link w-full text-left px-5 py-4 flex items-center justify-between gap-4">
+              <div>
+                <p data-i18n="cardMarketTitle" class="font-bold text-sm text-[#006A4E] dark:text-[#4ADE80]">TCB বাজারদর যাচাই ও ১৬১২১ অভিযোগ</p>
+                <p data-i18n="cardMarketDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF] mt-0.5">চাল, ডাল, তেল, পেঁয়াজ ও ডিমের সরকারি দর মিলিয়ে নিন এবং অতিরিক্ত দামে রিপোর্ট করুন।</p>
+              </div>
+              <span class="text-[#525A55] shrink-0">→</span>
+            </button>
+            <button onclick="App.switchTab('commute')" class="dir-link w-full text-left px-5 py-4 flex items-center justify-between gap-4">
+              <div>
+                <p data-i18n="cardCommuteTitle" class="font-bold text-sm text-[#006A4E] dark:text-[#4ADE80]">BRTA বাস ভাড়া যাচাই ও নিরাপদ যাত্রা</p>
+                <p data-i18n="cardCommuteDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF] mt-0.5">রুট অনুযায়ী সরকারি বাস ভাড়া, স্টুডেন্ট হাফ পাস এবং লাইভ GPS SOS SMS।</p>
+              </div>
+              <span class="text-[#525A55] shrink-0">→</span>
+            </button>
+            <button onclick="App.switchTab('leaderboard')" class="dir-link w-full text-left px-5 py-4 flex items-center justify-between gap-4">
+              <div>
+                <p data-i18n="cardLeaderTitle" class="font-bold text-sm text-[#006A4E] dark:text-[#4ADE80]">নাগরিক লিডারবোর্ড, মিশন ও দৈনিক কুইজ</p>
+                <p data-i18n="cardLeaderDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF] mt-0.5">সচেতন নাগরিক হিসেবে পয়েন্ট অর্জন করুন ও জেলার র‍্যাংকিং দেখুন।</p>
+              </div>
+              <span class="text-[#525A55] shrink-0">→</span>
+            </button>
+          </div>
         </div>
       </div>
-    </section>
+
+      <!-- SECTION 3: NATIONAL EMERGENCY HELPLINES STRIP (Directly clickable tel: numbers) -->
+      <div class="bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] rounded p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E5E9E6] dark:border-[#262E2B]">
+          <h3 class="font-bold text-sm text-[#1A1D1B] dark:text-white">জাতীয় জরুরি ও সরকারি হেল্পলাইন (সরাসরি কল করুন)</h3>
+          <button onclick="App.openSosModal()" class="text-xs font-bold text-[#C81E1E] dark:text-red-400 hover:underline">সব জরুরি সেবা দেখুন →</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 tabular-nums">
+          <a href="tel:999" class="p-3 rounded bg-[#FEF2F2] dark:bg-red-950/30 border border-red-200 dark:border-red-900 hover:border-[#C81E1E] transition block">
+            <span class="block font-mono text-lg font-bold text-[#C81E1E] dark:text-red-400">৯৯৯</span>
+            <span class="block text-xs text-[#525A55] dark:text-[#B4BCB8]">পুলিশ, ফায়ার ও অ্যাম্বুলেন্স</span>
+          </a>
+          <a href="tel:333" class="p-3 rounded bg-[#F4F5F4] dark:bg-[#111413] border border-[#D9DDD9] dark:border-[#2B3330] hover:border-[#006A4E] transition block">
+            <span class="block font-mono text-lg font-bold text-[#006A4E] dark:text-[#4ADE80]">৩৩৩</span>
+            <span class="block text-xs text-[#525A55] dark:text-[#B4BCB8]">জাতীয় তথ্য বাতায়ন</span>
+          </a>
+          <a href="tel:16121" class="p-3 rounded bg-[#F4F5F4] dark:bg-[#111413] border border-[#D9DDD9] dark:border-[#2B3330] hover:border-[#006A4E] transition block">
+            <span class="block font-mono text-lg font-bold text-[#006A4E] dark:text-[#4ADE80]">১৬১২১</span>
+            <span class="block text-xs text-[#525A55] dark:text-[#B4BCB8]">জাতীয় ভোক্তা অধিকার</span>
+          </a>
+          <a href="tel:106" class="p-3 rounded bg-[#F4F5F4] dark:bg-[#111413] border border-[#D9DDD9] dark:border-[#2B3330] hover:border-[#006A4E] transition block">
+            <span class="block font-mono text-lg font-bold text-[#006A4E] dark:text-[#4ADE80]">১০৬</span>
+            <span class="block text-xs text-[#525A55] dark:text-[#B4BCB8]">দুর্নীতি দমন কমিশন</span>
+          </a>
+          <a href="tel:16430" class="p-3 rounded bg-[#F4F5F4] dark:bg-[#111413] border border-[#D9DDD9] dark:border-[#2B3330] hover:border-[#006A4E] transition block">
+            <span class="block font-mono text-lg font-bold text-[#006A4E] dark:text-[#4ADE80]">১৬৪৩০</span>
+            <span class="block text-xs text-[#525A55] dark:text-[#B4BCB8]">সরকারি আইনি সহায়তা</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTAINER FOR OTHER TABS -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 main-mobile-pad space-y-6">
 
     <!-- ===================== TAB 2: ALL SERVICES DIRECTORY ===================== -->
     <section id="tab-services" class="tab-panel hidden space-y-6">
-      <div>
-        <h2 data-i18n="servicesDirTitle" class="font-editorial text-2xl sm:text-3xl font-bold">সকল নাগরিক সেবা</h2>
-        <p data-i18n="servicesDirSub" class="text-sm text-gray-500 dark:text-gray-400 mt-1">প্রয়োজনীয় সেবা নির্বাচন করুন — সবকিছু বাংলা ও ইংরেজিতে সাজানো।</p>
+      <div class="border-b border-[#D9DDD9] dark:border-[#2B3330] pb-4">
+        <h2 data-i18n="servicesDirTitle" class="text-2xl sm:text-3xl font-bold">সকল নাগরিক সেবা</h2>
+        <p data-i18n="servicesDirSub" class="text-sm text-[#525A55] dark:text-[#9CA3AF] mt-1">প্রয়োজনীয় সেবা নির্বাচন করুন — সবকিছু বাংলা ও ইংরেজিতে সহজভাবে সাজানো।</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <button onclick="App.switchTab('cityhub')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-1.5">
-          <span class="text-xs font-semibold text-civic-primary dark:text-emerald-400">সিটি ও জেলা</span>
+        <button onclick="App.switchTab('cityhub')" class="portal-tile text-left p-5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] border-t-4 border-t-[#006A4E] space-y-1.5">
           <h3 data-i18n="cardCityTitle" class="font-bold text-base">সিটি ও জেলা সেবা হাব</h3>
-          <p data-i18n="cardCityDesc" class="text-xs text-gray-500 dark:text-gray-400">১২ সিটি কর্পোরেশন, ২৪ ঘণ্টা টিকিট, ট্যাক্স, মশক নিধন ও প্রকল্প।</p>
+          <p data-i18n="cardCityDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF]">১২ সিটি কর্পোরেশন, ২৪ ঘণ্টা টিকিট, ট্যাক্স, মশক নিধন ও প্রকল্প।</p>
         </button>
-        <button onclick="App.switchTab('health')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-1.5">
-          <span class="text-xs font-semibold text-red-600 dark:text-red-400">স্বাস্থ্য</span>
+        <button onclick="App.switchTab('health')" class="portal-tile text-left p-5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] border-t-4 border-t-[#C81E1E] space-y-1.5">
           <h3 data-i18n="cardHealthTitle" class="font-bold text-base">স্বাস্থ্য ও রক্তদাতা</h3>
-          <p data-i18n="cardHealthDesc" class="text-xs text-gray-500 dark:text-gray-400">ভেরিফায়েড রক্তদাতা খুঁজুন ও সরকারি হাসপাতালের টেস্ট ফি দেখুন।</p>
+          <p data-i18n="cardHealthDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF]">ভেরিফায়েড রক্তদাতা খুঁজুন ও সরকারি হাসপাতালের টেস্ট ফি দেখুন।</p>
         </button>
-        <button onclick="App.switchTab('fees')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-1.5">
-          <span class="text-xs font-semibold text-civic-primary dark:text-emerald-400">কাগজপত্র</span>
+        <button onclick="App.switchTab('fees')" class="portal-tile text-left p-5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] border-t-4 border-t-[#006A4E] space-y-1.5">
           <h3 data-i18n="cardFeesTitle" class="font-bold text-base">সরকারি ফি ও কাগজপত্র</h3>
-          <p data-i18n="cardFeesDesc" class="text-xs text-gray-500 dark:text-gray-400">পাসপোর্ট, NID, জন্ম নিবন্ধন ও ড্রাইভিং লাইসেন্সের সরকারি ফি।</p>
+          <p data-i18n="cardFeesDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF]">পাসপোর্ট, NID, জন্ম নিবন্ধন ও ড্রাইভিং লাইসেন্সের সরকারি ফি।</p>
         </button>
-        <button onclick="App.switchTab('legal')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-1.5">
-          <span class="text-xs font-semibold text-civic-primary dark:text-emerald-400">আইন ও নিরাপত্তা</span>
+        <button onclick="App.switchTab('legal')" class="portal-tile text-left p-5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-1.5">
           <h3 data-i18n="cardLegalTitle" class="font-bold text-base">পুলিশ জিডি ও আইনি সহায়তা</h3>
-          <p data-i18n="cardLegalDesc" class="text-xs text-gray-500 dark:text-gray-400">হারানো মোবাইল/NID জিডি খসড়া ও বিনামূল্যে আইনি হেল্পলাইন ১৬৪৩০।</p>
+          <p data-i18n="cardLegalDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF]">হারানো মোবাইল/NID জিডি খসড়া ও বিনামূল্যে আইনি হেল্পলাইন ১৬৪৩০।</p>
         </button>
-        <button onclick="App.switchTab('land')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-1.5">
-          <span class="text-xs font-semibold text-civic-primary dark:text-emerald-400">ভূমি ও আবাসন</span>
+        <button onclick="App.switchTab('land')" class="portal-tile text-left p-5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-1.5">
           <h3 data-i18n="cardLandTitle" class="font-bold text-base">জমি ও বাড়িভাড়া চুক্তি</h3>
-          <p data-i18n="cardLandDesc" class="text-xs text-gray-500 dark:text-gray-400">শতক-কাঠা-বিঘা হিসাব ও আদর্শ ভাড়াটিয়া চুক্তিপত্র তৈরি।</p>
+          <p data-i18n="cardLandDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF]">শতক-কাঠা-বিঘা হিসাব ও আদর্শ ভাড়াটিয়া চুক্তিপত্র তৈরি।</p>
         </button>
-        <button onclick="App.switchTab('commute')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-1.5">
-          <span class="text-xs font-semibold text-civic-primary dark:text-emerald-400">যাতায়াত</span>
+        <button onclick="App.switchTab('commute')" class="portal-tile text-left p-5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-1.5">
           <h3 data-i18n="cardCommuteTitle" class="font-bold text-base">বাস ভাড়া ও নিরাপদ যাত্রা</h3>
-          <p data-i18n="cardCommuteDesc" class="text-xs text-gray-500 dark:text-gray-400">BRTA আনুষ্ঠানিক ভাড়া যাচাই ও GPS লোকেশন SOS SMS।</p>
+          <p data-i18n="cardCommuteDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF]">BRTA আনুষ্ঠানিক ভাড়া যাচাই ও GPS লোকেশন SOS SMS।</p>
         </button>
-        <button onclick="App.switchTab('market')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-1.5">
-          <span class="text-xs font-semibold text-amber-700 dark:text-amber-400">ভোক্তা অধিকার</span>
+        <button onclick="App.switchTab('market')" class="portal-tile text-left p-5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-1.5">
           <h3 data-i18n="cardMarketTitle" class="font-bold text-base">বাজারদর ও সিন্ডিকেট রিপোর্ট</h3>
-          <p data-i18n="cardMarketDesc" class="text-xs text-gray-500 dark:text-gray-400">চাল, ডাল, তেল, পেঁয়াজ, ডিমের সরকারি/TCB দাম যাচাই ও ১৬১২১ অভিযোগ।</p>
+          <p data-i18n="cardMarketDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF]">চাল, ডাল, তেল, পেঁয়াজ, ডিমের সরকারি/TCB দাম যাচাই ও ১৬১২১ অভিযোগ।</p>
         </button>
-        <button onclick="App.switchTab('leaderboard')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-1.5">
-          <span class="text-xs font-semibold text-civic-primary dark:text-emerald-400">কমিউনিটি</span>
+        <button onclick="App.switchTab('leaderboard')" class="portal-tile text-left p-5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-1.5">
           <h3 data-i18n="cardLeaderTitle" class="font-bold text-base">নাগরিক লিডারবোর্ড ও কুইজ</h3>
-          <p data-i18n="cardLeaderDesc" class="text-xs text-gray-500 dark:text-gray-400">পয়েন্ট অর্জন করুন, দৈনিক কুইজ খেলুন ও জেলার র‍্যাংক দেখুন।</p>
+          <p data-i18n="cardLeaderDesc" class="text-xs text-[#525A55] dark:text-[#9CA3AF]">পয়েন্ট অর্জন করুন, দৈনিক কুইজ খেলুন ও জেলার র‍্যাংক দেখুন।</p>
         </button>
-        <button onclick="App.openSosModal()" class="service-card text-left p-5 rounded-2xl bg-red-50/60 dark:bg-red-950/25 border border-red-200 dark:border-red-900 shadow-soft space-y-1.5">
-          <span class="text-xs font-bold text-red-600 dark:text-red-400">জরুরি হেল্পলাইন</span>
-          <h3 data-i18n="sosBtn" class="font-bold text-base text-red-700 dark:text-red-300">জরুরি SOS / ৯৯৯</h3>
-          <p class="text-xs text-gray-600 dark:text-gray-400">পুলিশ (৯৯৯), ফায়ার সার্ভিস (১৬১৬৩), দুদক (১০৬), গ্যাস ও অ্যাম্বুলেন্স।</p>
+        <button onclick="App.openSosModal()" class="portal-tile text-left p-5 rounded bg-[#FEF2F2] dark:bg-red-950/30 border border-red-200 dark:border-red-900 space-y-1.5">
+          <h3 data-i18n="sosBtn" class="font-bold text-base text-[#C81E1E] dark:text-red-400">জরুরি SOS / ৯৯৯</h3>
+          <p class="text-xs text-[#525A55] dark:text-[#B4BCB8]">পুলিশ (৯৯৯), ফায়ার সার্ভিস (১৬১৬৩), দুদক (১০৬), গ্যাস ও অ্যাম্বুলেন্স।</p>
         </button>
       </div>
     </section>
@@ -326,21 +348,21 @@
     <!-- ===================== TAB 3: COMPLAINTS ===================== -->
     <section id="tab-complaints" class="tab-panel hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-4">
-          <div class="border-b border-gray-100 dark:border-[#24302B] pb-3">
-            <h2 data-i18n="compFormTitle" class="font-editorial text-2xl font-bold">আনুষ্ঠানিক নাগরিক অভিযোগ</h2>
-            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">সমস্যার ছবি ও বিবরণ দিন — AI জরুরি মাত্রা নির্ণয় করে সংশ্লিষ্ট কর্তৃপক্ষ ঠিক করে দেবে।</p>
+        <div class="lg:col-span-7 p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-4">
+          <div class="border-b border-[#E5E9E6] dark:border-[#262E2B] pb-3">
+            <h2 data-i18n="compFormTitle" class="text-xl sm:text-2xl font-bold">আনুষ্ঠানিক নাগরিক অভিযোগ</h2>
+            <p class="text-xs text-[#525A55] dark:text-[#9CA3AF] mt-0.5">সমস্যার ছবি ও বিবরণ দিন — স্বয়ংক্রিয়ভাবে জরুরি মাত্রা ও সংশ্লিষ্ট কর্তৃপক্ষ নির্ধারিত হবে।</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label data-i18n="compDistrictLabel" class="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">জেলা</label>
-              <select id="compDistrict" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm">
+              <label data-i18n="compDistrictLabel" class="block text-xs font-semibold text-[#525A55] dark:text-[#9CA3AF] mb-1">জেলা</label>
+              <select id="compDistrict" class="w-full px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm">
                 <option value="ঢাকা">ঢাকা</option><option value="চট্টগ্রাম">চট্টগ্রাম</option><option value="রাজশাহী">রাজশাহী</option><option value="খুলনা">খুলনা</option><option value="সিলেট">সিলেট</option><option value="বরিশাল">বরিশাল</option><option value="রংপুর">রংপুর</option><option value="ময়মনসিংহ">ময়মনসিংহ</option><option value="নোয়াখালী">নোয়াখালী</option><option value="কুমিল্লা">কুমিল্লা</option><option value="গাজীপুর">গাজীপুর</option><option value="নারায়ণগঞ্জ">নারায়ণগঞ্জ</option><option value="কক্সবাজার">কক্সবাজার</option><option value="বগুড়া">বগুড়া</option><option value="যশোর">যশোর</option><option value="টাঙ্গাইল">টাঙ্গাইল</option><option value="ফরিদপুর">ফরিদপুর</option><option value="দিনাজপুর">দিনাজপুর</option><option value="পাবনা">পাবনা</option><option value="নরসিংদী">নরসিংদী</option><option value="কিশোরগঞ্জ">কিশোরগঞ্জ</option><option value="মানিকগঞ্জ">মানিকগঞ্জ</option><option value="মুন্সীগঞ্জ">মুন্সীগঞ্জ</option><option value="গোপালগঞ্জ">গোপালগঞ্জ</option><option value="মাদারীপুর">মাদারীপুর</option><option value="রাজবাড়ী">রাজবাড়ী</option><option value="শরীয়তপুর">শরীয়তপুর</option><option value="ব্রাহ্মণবাড়িয়া">ব্রাহ্মণবাড়িয়া</option><option value="চাঁদপুর">চাঁদপুর</option><option value="ফেনী">ফেনী</option><option value="লক্ষ্মীপুর">লক্ষ্মীপুর</option><option value="বান্দরবান">বান্দরবান</option><option value="খাগড়াছড়ি">খাগড়াছড়ি</option><option value="রাঙ্গামাটি">রাঙ্গামাটি</option><option value="সিরাজগঞ্জ">সিরাজগঞ্জ</option><option value="নাটোর">নাটোর</option><option value="নওগাঁ">নওগাঁ</option><option value="চাঁপাইনবাবগঞ্জ">চাঁপাইনবাবগঞ্জ</option><option value="জয়পুরহাট">জয়পুরহাট</option><option value="সাতক্ষীরা">সাতক্ষীরা</option><option value="বাগেরহাট">বাগেরহাট</option><option value="কুষ্টিয়া">কুষ্টিয়া</option><option value="চুয়াডাঙ্গা">চুয়াডাঙ্গা</option><option value="ঝিনাইদহ">ঝিনাইদহ</option><option value="মাগুরা">মাগুরা</option><option value="মেহেরপুর">মেহেরপুর</option><option value="নড়াইল">নড়াইল</option><option value="মৌলভীবাজার">মৌলভীবাজার</option><option value="হবিগঞ্জ">হবিগঞ্জ</option><option value="সুনামগঞ্জ">সুনামগঞ্জ</option><option value="ভোলা">ভোলা</option><option value="পটুয়াখালী">পটুয়াখালী</option><option value="পিরোজপুর">পিরোজপুর</option><option value="বরগুনা">বরগুনা</option><option value="ঝালকাঠি">ঝালকাঠি</option><option value="গাইবান্ধা">গাইবান্ধা</option><option value="কুড়িগ্রাম">কুড়িগ্রাম</option><option value="লালমনিরহাট">লালমনিরহাট</option><option value="নীলফামারী">নীলফামারী</option><option value="পঞ্চগড়">পঞ্চগড়</option><option value="ঠাকুরগাঁও">ঠাকুরগাঁও</option><option value="জামালপুর">জামালপুর</option><option value="নেত্রকোণা">নেত্রকোণা</option><option value="শেরপুর">শেরপুর</option>
               </select>
             </div>
             <div>
-              <label data-i18n="compCategoryLabel" class="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">সমস্যার ধরন</label>
-              <select id="compCategory" onchange="Services.analyzeComplaintEmergency()" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm">
+              <label data-i18n="compCategoryLabel" class="block text-xs font-semibold text-[#525A55] dark:text-[#9CA3AF] mb-1">সমস্যার ধরন</label>
+              <select id="compCategory" onchange="Services.analyzeComplaintEmergency()" class="w-full px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm">
                 <option value="road" data-i18n="catRoad">ভাঙা রাস্তা / সড়ক</option>
                 <option value="water" data-i18n="catWater">জলাবদ্ধতা / ড্রেনেজ / ওয়াসা</option>
                 <option value="waste" data-i18n="catWaste">বর্জ্য ও মশক নিধন</option>
@@ -350,70 +372,69 @@
             </div>
           </div>
           <div>
-            <label data-i18n="compAreaLabel" class="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">এলাকা / ওয়ার্ড / সড়ক</label>
-            <input id="compArea" type="text" data-i18n-placeholder="compAreaPlaceholder" placeholder="যেমন: মিরপুর-১০, ওয়ার্ড ০৩" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-            <p id="errCompArea" class="hidden text-xs text-red-600 font-semibold mt-1"></p>
+            <label data-i18n="compAreaLabel" class="block text-xs font-semibold text-[#525A55] dark:text-[#9CA3AF] mb-1">এলাকা / ওয়ার্ড / সড়ক</label>
+            <input id="compArea" type="text" data-i18n-placeholder="compAreaPlaceholder" placeholder="যেমন: মিরপুর-১০, ওয়ার্ড ০৩" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+            <p id="errCompArea" class="hidden text-xs text-[#C81E1E] font-semibold mt-1"></p>
           </div>
           <div>
-            <label data-i18n="compDescLabel" class="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">সমস্যার বিস্তারিত বিবরণ</label>
-            <textarea id="compDesc" rows="3" oninput="Services.analyzeComplaintEmergency()" data-i18n-placeholder="compDescPlaceholder" placeholder="সমস্যাটি কোথায় এবং কতদিন ধরে চলছে তা সংক্ষেপে লিখুন..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm"></textarea>
-            <p id="errCompDesc" class="hidden text-xs text-red-600 font-semibold mt-1"></p>
+            <label data-i18n="compDescLabel" class="block text-xs font-semibold text-[#525A55] dark:text-[#9CA3AF] mb-1">সমস্যার বিস্তারিত বিবরণ</label>
+            <textarea id="compDesc" rows="3" oninput="Services.analyzeComplaintEmergency()" data-i18n-placeholder="compDescPlaceholder" placeholder="সমস্যাটি কোথায় এবং কতদিন ধরে চলছে তা সংক্ষেপে লিখুন..." class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm"></textarea>
+            <p id="errCompDesc" class="hidden text-xs text-[#C81E1E] font-semibold mt-1"></p>
           </div>
 
           <div class="space-y-2">
-            <label data-i18n="compPhotoLabel" class="block text-xs font-semibold text-gray-700 dark:text-gray-300">সমস্যার ছবি সংযুক্ত করুন (আবশ্যক *)</label>
-            <label for="compPhotoInput" class="flex items-center justify-center gap-2 w-full px-4 py-3.5 rounded-xl border-2 border-dashed border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] hover:border-civic-primary cursor-pointer transition text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-300">
-              <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <label data-i18n="compPhotoLabel" class="block text-xs font-semibold text-[#1A1D1B] dark:text-[#F1F3F2]">সমস্যার ছবি সংযুক্ত করুন (আবশ্যক *)</label>
+            <label for="compPhotoInput" class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded border-2 border-dashed border-[#B4BCB8] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] hover:border-[#006A4E] cursor-pointer transition text-xs sm:text-sm font-medium text-[#525A55] dark:text-[#9CA3AF]">
               <span data-i18n="compPhotoHint">ছবি নির্বাচন করুন বা ক্যামেরা দিয়ে তুলুন (JPG/PNG)</span>
               <input id="compPhotoInput" type="file" accept="image/*" onchange="Services.handleComplaintPhoto(event)" class="hidden" />
             </label>
-            <p id="errCompPhoto" class="hidden text-xs text-red-600 font-semibold"></p>
+            <p id="errCompPhoto" class="hidden text-xs text-[#C81E1E] font-semibold"></p>
             <div id="compPhotoPreviewWrap" class="hidden relative inline-block mt-2">
-              <img id="compPhotoPreviewImg" src="" alt="Uploaded preview" class="h-32 w-auto rounded-xl border border-gray-200 dark:border-[#24302B] object-cover" />
-              <button type="button" onclick="Services.clearComplaintPhoto()" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center" title="ছবি মুছুন">✕</button>
+              <img id="compPhotoPreviewImg" src="" alt="Uploaded preview" class="h-32 w-auto rounded border border-[#D9DDD9] dark:border-[#2B3330] object-cover" />
+              <button type="button" onclick="Services.clearComplaintPhoto()" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#C81E1E] text-white text-xs font-bold flex items-center justify-center" title="ছবি মুছুন">✕</button>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <span data-i18n="compAiLabel" class="text-xs text-gray-500 dark:text-gray-400">স্বয়ংক্রিয় জরুরি মাত্রা নির্ণয় (টেক্সট ও ছবি)</span>
-            <button id="btnRunGeminiAI" type="button" onclick="Services.runGeminiAnalysis(false)" class="px-3.5 py-1.5 rounded-lg bg-gray-900 dark:bg-emerald-700 hover:bg-civic-primary text-white text-xs font-semibold transition">
+            <span data-i18n="compAiLabel" class="text-xs text-[#525A55] dark:text-[#9CA3AF]">স্বয়ংক্রিয় জরুরি মাত্রা নির্ণয় (টেক্সট ও ছবি)</span>
+            <button id="btnRunGeminiAI" type="button" onclick="Services.runGeminiAnalysis(false)" class="px-3.5 py-1.5 rounded bg-[#1A1D1B] dark:bg-[#006A4E] hover:bg-[#00513B] text-white text-xs font-semibold transition">
               <span data-i18n="compAiBtn">AI বিশ্লেষণ করুন</span>
             </button>
           </div>
-          <div id="aiEmergencyBanner" class="hidden p-3.5 rounded-xl border text-xs sm:text-sm space-y-2"></div>
-          <button onclick="Services.generateComplaintDraft()" data-i18n="compDraftBtn" class="w-full py-2.5 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-sm font-bold shadow-soft transition">আনুষ্ঠানিক অভিযোগ খসড়া তৈরি করুন</button>
+          <div id="aiEmergencyBanner" class="hidden p-3.5 rounded border text-xs sm:text-sm space-y-2"></div>
+          <button onclick="Services.generateComplaintDraft()" data-i18n="compDraftBtn" class="w-full py-2.5 rounded bg-[#006A4E] hover:bg-[#00513B] text-white text-sm font-bold transition">আনুষ্ঠানিক অভিযোগ খসড়া তৈরি করুন</button>
 
-          <div id="compDraftContainer" class="hidden pt-4 border-t border-gray-200 dark:border-[#24302B] space-y-3">
-            <span id="compMetaBadge" class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 text-xs font-mono font-bold"></span>
-            <textarea id="compDraftText" rows="7" class="w-full p-3.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm leading-relaxed"></textarea>
+          <div id="compDraftContainer" class="hidden pt-4 border-t border-[#E5E9E6] dark:border-[#262E2B] space-y-3">
+            <span id="compMetaBadge" class="inline-block px-2.5 py-1 rounded bg-[#EEF6F3] dark:bg-emerald-950/60 text-[#006A4E] dark:text-[#4ADE80] text-xs font-mono font-bold"></span>
+            <textarea id="compDraftText" rows="7" class="w-full p-3.5 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm leading-relaxed"></textarea>
             <div class="flex flex-wrap gap-2">
-              <button onclick="Services.saveComplaint()" data-i18n="compSubmitBtn" class="px-4 py-2 rounded-xl bg-civic-primary text-white text-xs sm:text-sm font-bold hover:bg-civic-dark">দাখিল ও ট্র্যাক করুন (+৩০ পয়েন্ট)</button>
-              <button onclick="Services.downloadText('complaint.txt', document.getElementById('compDraftText').value)" data-i18n="btnDownload" class="px-3.5 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] text-xs font-semibold">ডাউনলোড</button>
-              <button onclick="Services.printText(document.getElementById('compDraftText').value)" data-i18n="btnPrint" class="px-3.5 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] text-xs font-semibold">প্রিন্ট</button>
+              <button onclick="Services.saveComplaint()" data-i18n="compSubmitBtn" class="px-4 py-2 rounded bg-[#006A4E] text-white text-xs sm:text-sm font-bold hover:bg-[#00513B]">দাখিল ও ট্র্যাক করুন (+৩০ পয়েন্ট)</button>
+              <button onclick="Services.downloadText('complaint.txt', document.getElementById('compDraftText').value)" data-i18n="btnDownload" class="px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] text-xs font-semibold">ডাউনলোড</button>
+              <button onclick="Services.printText(document.getElementById('compDraftText').value)" data-i18n="btnPrint" class="px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] text-xs font-semibold">প্রিন্ট</button>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-5 space-y-5">
-          <div class="p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3">
+          <div class="p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3">
             <h3 data-i18n="myComplaintsTitle" class="font-bold text-base">আমার দাখিলকৃত অভিযোগ ও ট্র্যাকিং</h3>
             <div class="flex gap-2">
-              <input id="compTrackInput" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();Services.trackComplaintById();}" placeholder="ট্র্যাকিং আইডি (যেমন: NB-2026-5020)" class="flex-1 px-3 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-xs font-mono" />
-              <button type="button" onclick="Services.trackComplaintById()" class="px-3.5 py-2 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-xs font-bold shrink-0 transition">ট্র্যাক</button>
+              <input id="compTrackInput" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();Services.trackComplaintById();}" placeholder="ট্র্যাকিং আইডি (যেমন: NB-2026-5020)" class="flex-1 px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs font-mono" />
+              <button type="button" onclick="Services.trackComplaintById()" class="px-3.5 py-2 rounded bg-[#006A4E] hover:bg-[#00513B] text-white text-xs font-bold shrink-0">ট্র্যাক</button>
             </div>
             <div id="compTrackResult" class="hidden"></div>
             <div id="myComplaintsTrackList" class="space-y-3"></div>
           </div>
 
-          <div class="p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3">
+          <div class="p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3">
             <h3 data-i18n="helpdeskTitle" class="font-bold text-base">দ্রুত সহায়তা গাইড</h3>
             <div class="flex flex-wrap gap-2">
-              <button onclick="Services.answerHelpdesk('birth')" data-i18n="helpBirth" class="quick-chip">জন্ম নিবন্ধন</button>
-              <button onclick="Services.answerHelpdesk('passport')" data-i18n="helpPassport" class="quick-chip">ই-পাসপোর্ট</button>
-              <button onclick="Services.answerHelpdesk('road')" data-i18n="helpRoad" class="quick-chip">রাস্তা ও ড্রেনেজ</button>
-              <button onclick="Services.answerHelpdesk('docs')" data-i18n="helpDocs" class="quick-chip">প্রয়োজনীয় কাগজপত্র</button>
+              <button onclick="Services.answerHelpdesk('birth')" data-i18n="helpBirth" class="px-3 py-1.5 rounded border border-[#D9DDD9] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs font-semibold hover:border-[#006A4E]">জন্ম নিবন্ধন</button>
+              <button onclick="Services.answerHelpdesk('passport')" data-i18n="helpPassport" class="px-3 py-1.5 rounded border border-[#D9DDD9] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs font-semibold hover:border-[#006A4E]">ই-পাসপোর্ট</button>
+              <button onclick="Services.answerHelpdesk('road')" data-i18n="helpRoad" class="px-3 py-1.5 rounded border border-[#D9DDD9] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs font-semibold hover:border-[#006A4E]">রাস্তা ও ড্রেনেজ</button>
+              <button onclick="Services.answerHelpdesk('docs')" data-i18n="helpDocs" class="px-3 py-1.5 rounded border border-[#D9DDD9] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs font-semibold hover:border-[#006A4E]">প্রয়োজনীয় কাগজপত্র</button>
             </div>
-            <p id="helpdeskOutput" data-i18n="helpDefault" class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 bg-[#F6F7F5] dark:bg-[#0E1311] p-3.5 rounded-xl border border-gray-200/80 dark:border-[#24302B]">উপরের যেকোনো বিষয়ে ক্লিক করে তাৎক্ষণিক নির্দেশনা দেখুন।</p>
+            <p id="helpdeskOutput" data-i18n="helpDefault" class="text-xs sm:text-sm text-[#525A55] dark:text-[#9CA3AF] bg-[#F4F5F4] dark:bg-[#111413] p-3.5 rounded border border-[#E5E9E6] dark:border-[#262E2B]">উপরের যেকোনো বিষয়ে ক্লিক করে তাৎক্ষণিক নির্দেশনা দেখুন।</p>
           </div>
         </div>
       </div>
@@ -421,39 +442,39 @@
 
     <!-- ===================== TAB 4: SMART ISSUE MAP ===================== -->
     <section id="tab-map" class="tab-panel hidden space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#D9DDD9] dark:border-[#2B3330] pb-3">
         <div>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold">লাইভ সমস্যা মানচিত্র</h2>
-          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">ম্যাপে ক্লিক করে লোকেশন নির্বাচন করুন; ১০০ মিটারের মধ্যে একই সমস্যা থাকলে স্বয়ংক্রিয়ভাবে আপভোট হবে।</p>
+          <h2 class="text-2xl font-bold">লাইভ সমস্যা মানচিত্র</h2>
+          <p class="text-xs sm:text-sm text-[#525A55] dark:text-[#9CA3AF]">ম্যাপে ক্লিক করে লোকেশন নির্বাচন করুন; ১০০ মিটারের মধ্যে একই সমস্যা থাকলে স্বয়ংক্রিয়ভাবে আপভোট হবে।</p>
         </div>
         <div class="flex gap-2">
-          <select id="mapFilterCat" onchange="Services.renderMapHazards()" class="px-3 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] bg-white dark:bg-[#161D1A] text-xs font-semibold">
+          <select id="mapFilterCat" onchange="Services.renderMapHazards()" class="px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-white dark:bg-[#181D1B] text-xs font-semibold">
             <option value="ALL">সব ধরন</option><option value="রাস্তা">রাস্তা</option><option value="জলাবদ্ধতা">জলাবদ্ধতা</option><option value="আবর্জনা">আবর্জনা</option><option value="বিদ্যুৎ">বিদ্যুৎ</option>
           </select>
-          <select id="mapFilterStatus" onchange="Services.renderMapHazards()" class="px-3 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] bg-white dark:bg-[#161D1A] text-xs font-semibold">
+          <select id="mapFilterStatus" onchange="Services.renderMapHazards()" class="px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-white dark:bg-[#181D1B] text-xs font-semibold">
             <option value="ALL">সব স্ট্যাটাস</option><option value="Open">Open</option><option value="In Progress">In Progress</option><option value="Resolved">Resolved</option>
           </select>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-8 p-2.5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft">
+        <div class="lg:col-span-8 p-2 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330]">
           <div id="issueMap"></div>
         </div>
         <div class="lg:col-span-4 space-y-4">
-          <div class="p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3">
+          <div class="p-5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3">
             <h3 class="font-bold text-sm">নতুন সমস্যা পিন করুন (+২০ পয়েন্ট)</h3>
-            <input id="hazTitle" type="text" placeholder="সমস্যার সংক্ষিপ্ত শিরোনাম" class="w-full px-3 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-            <select id="hazCat" class="w-full px-3 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm">
+            <input id="hazTitle" type="text" placeholder="সমস্যার সংক্ষিপ্ত শিরোনাম" class="w-full px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+            <select id="hazCat" class="w-full px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm">
               <option value="রাস্তা">ভাঙা রাস্তা / ম্যানহোল</option><option value="জলাবদ্ধতা">জলাবদ্ধতা</option><option value="আবর্জনা">আবর্জনা / বর্জ্য</option><option value="বিদ্যুৎ">বিদ্যুৎ / সড়কবাতি</option>
             </select>
             <div class="grid grid-cols-2 gap-2">
-              <input id="hazLat" type="text" value="23.8103" placeholder="Lat" class="px-3 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-xs font-mono" />
-              <input id="hazLng" type="text" value="90.4125" placeholder="Lng" class="px-3 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-xs font-mono" />
+              <input id="hazLat" type="text" value="23.8103" placeholder="Lat" class="px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs font-mono" />
+              <input id="hazLng" type="text" value="90.4125" placeholder="Lng" class="px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs font-mono" />
             </div>
-            <button onclick="Services.pinHazard()" class="w-full py-2.5 rounded-xl bg-civic-primary text-white text-sm font-bold hover:bg-civic-dark transition">মানচিত্রে পিন করুন</button>
+            <button onclick="Services.pinHazard()" class="w-full py-2.5 rounded bg-[#006A4E] text-white text-sm font-bold hover:bg-[#00513B]">মানচিত্রে পিন করুন</button>
           </div>
-          <div class="p-5 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-2.5 max-h-80 overflow-y-auto">
+          <div class="p-5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-2.5 max-h-80 overflow-y-auto">
             <h3 class="font-bold text-sm">চিহ্নিত সমস্যাসমূহ</h3>
             <div id="hazardListBox" class="space-y-2"></div>
           </div>
@@ -463,24 +484,24 @@
 
     <!-- ===================== SUB-PAGE: CITY & DISTRICT HUB ===================== -->
     <section id="tab-cityhub" class="tab-panel hidden space-y-5">
-      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-civic-primary dark:text-emerald-400 hover:underline">← সকল সেবায় ফিরে যান</button>
+      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-[#006A4E] dark:text-[#4ADE80] hover:underline">← সকল সেবায় ফিরে যান</button>
 
-      <div class="p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-4">
+      <div class="p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="font-editorial text-2xl font-bold">১২ সিটি কর্পোরেশন ও ৬৪ জেলা হাব</h2>
+          <h2 class="text-2xl font-bold">১২ সিটি কর্পোরেশন ও ৬৪ জেলা হাব</h2>
           <div class="flex gap-2">
-            <button id="hubModeCityBtn" onclick="Services.setHubMode('city')" class="px-4 py-2 rounded-xl text-sm font-semibold">১২ সিটি কর্পোরেশন</button>
-            <button id="hubModeDistrictBtn" onclick="Services.setHubMode('district')" class="px-4 py-2 rounded-xl text-sm font-semibold">৬৪ জেলা</button>
+            <button id="hubModeCityBtn" onclick="Services.setHubMode('city')" class="px-4 py-2 rounded text-sm font-semibold">১২ সিটি কর্পোরেশন</button>
+            <button id="hubModeDistrictBtn" onclick="Services.setHubMode('district')" class="px-4 py-2 rounded text-sm font-semibold">৬৪ জেলা</button>
           </div>
         </div>
         <div id="hubCitySelectorWrap" class="space-y-2">
           <div id="hubCitySelectorBox" class="flex flex-wrap gap-2"></div>
         </div>
         <div id="hubDistrictSelectorWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <select id="hubDivisionSelect" onchange="Services.onDivisionChange()" class="px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm font-semibold"></select>
-          <select id="hubDistrictSelect" onchange="Services.onDistrictChange()" class="px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm font-semibold"></select>
+          <select id="hubDivisionSelect" onchange="Services.onDivisionChange()" class="px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm font-semibold"></select>
+          <select id="hubDistrictSelect" onchange="Services.onDistrictChange()" class="px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm font-semibold"></select>
         </div>
-        <div id="hubAuthorityCard" class="p-4 rounded-xl bg-[#F6F7F5] dark:bg-[#0E1311] border border-gray-200 dark:border-[#24302B]"></div>
+        <div id="hubAuthorityCard" class="p-4 rounded bg-[#F4F5F4] dark:bg-[#111413] border border-[#D9DDD9] dark:border-[#2B3330]"></div>
       </div>
 
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -492,64 +513,64 @@
       </div>
 
       <div id="citySubPanel-projects" class="city-sub-panel grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-4">
+        <div class="lg:col-span-7 p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-4">
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-bold text-base">উন্নয়ন প্রকল্প মনিটর</h3>
-            <select id="hubProjectFilter" onchange="Services.renderProjects()" class="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-xs font-semibold">
+            <select id="hubProjectFilter" onchange="Services.renderProjects()" class="px-3 py-1.5 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs font-semibold">
               <option value="ALL">সব প্রকল্প</option><option value="SELECTED">নির্বাচিত এলাকা</option>
             </select>
           </div>
           <div id="cityProjectsList" class="space-y-3"></div>
         </div>
-        <div class="lg:col-span-5 p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-4">
+        <div class="lg:col-span-5 p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-base">ডেঙ্গু ফগিং ও বর্জ্য শিডিউল</h3>
-            <button onclick="Services.dispatchSanitationReport()" class="text-xs font-semibold text-red-600 hover:underline">রিপোর্ট করুন</button>
+            <button onclick="Services.dispatchSanitationReport()" class="text-xs font-semibold text-[#C81E1E] hover:underline">রিপোর্ট করুন</button>
           </div>
           <div id="sanitationMonitorList" class="space-y-3"></div>
         </div>
       </div>
 
-      <div id="citySubPanel-digging" class="city-sub-panel hidden p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-4">
+      <div id="citySubPanel-digging" class="city-sub-panel hidden p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-4">
         <h3 class="font-bold text-base">সড়ক খনন পারমিট ট্র্যাকার</h3>
         <div id="diggingTrackerList" class="space-y-3"></div>
       </div>
 
       <div id="citySubPanel-tax" class="city-sub-panel hidden grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3">
+        <div class="p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3">
           <h3 class="font-bold text-base">হোল্ডিং ট্যাক্স ও ট্রেড লাইসেন্স ক্যালকুলেটর</h3>
-          <select id="taxCalcType" onchange="Services.calcCityFees()" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm">
+          <select id="taxCalcType" onchange="Services.calcCityFees()" class="w-full px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm">
             <option value="holding_res">আবাসিক হোল্ডিং ট্যাক্স</option><option value="holding_com">বাণিজ্যিক হোল্ডিং ট্যাক্স</option><option value="trade_small">ক্ষুদ্র ব্যবসা ট্রেড লাইসেন্স</option><option value="trade_med">মাঝারি ব্যবসা ট্রেড লাইসেন্স</option><option value="trade_ltd">লিমিটেড কোম্পানি ট্রেড লাইসেন্স</option>
           </select>
-          <input id="taxCalcSqft" type="number" value="1200" oninput="Services.calcCityFees()" placeholder="আয়তন (বর্গফুট)" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-          <input id="taxCalcSignboard" type="number" value="12" oninput="Services.calcCityFees()" placeholder="সাইনবোর্ড (বর্গফুট)" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
+          <input id="taxCalcSqft" type="number" value="1200" oninput="Services.calcCityFees()" placeholder="আয়তন (বর্গফুট)" class="w-full px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+          <input id="taxCalcSignboard" type="number" value="12" oninput="Services.calcCityFees()" placeholder="সাইনবোর্ড (বর্গফুট)" class="w-full px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
           <label class="flex items-center gap-2 text-sm cursor-pointer">
-            <input id="taxCalcRebate" type="checkbox" checked onchange="Services.calcCityFees()" class="accent-[#057A55] w-4 h-4" />
+            <input id="taxCalcRebate" type="checkbox" checked onchange="Services.calcCityFees()" class="accent-[#006A4E] w-4 h-4" />
             <span>অগ্রিম পরিশোধ (১০% রেয়াত)</span>
           </label>
         </div>
-        <div id="taxCalcOutput" class="p-6 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900 space-y-3 flex flex-col justify-center tabular-nums"></div>
+        <div id="taxCalcOutput" class="p-6 rounded bg-[#EEF6F3] dark:bg-emerald-950/25 border border-[#B8D8CC] dark:border-emerald-900 space-y-3 flex flex-col justify-center tabular-nums"></div>
       </div>
 
       <div id="citySubPanel-tickets" class="city-sub-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-5 p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3">
+        <div class="lg:col-span-5 p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3">
           <h3 class="font-bold text-base">নতুন ২৪ ঘণ্টা সিটি টিকিট</h3>
-          <select id="ccTicketType" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm">
+          <select id="ccTicketType" class="w-full px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm">
             <option value="নষ্ট সড়কবাতি (Streetlight)">নষ্ট সড়কবাতি (24h SLA)</option><option value="খোলা ম্যানহোল / ড্রেন ঢাকনা">খোলা ম্যানহোল / ড্রেন (24h SLA)</option><option value="বর্জ্য অপসারণ / ফগিং">বর্জ্য অপসারণ / ফগিং (24h SLA)</option><option value="ফুটপাত দখলমুক্ত করা">ফুটপাত দখলমুক্ত করা (48h SLA)</option>
           </select>
-          <input id="ccTicketLocation" type="text" placeholder="ওয়ার্ড, রোড নম্বর ও ল্যান্ডমার্ক" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-          <button onclick="Services.submitCityTicket()" class="w-full py-2.5 rounded-xl bg-civic-primary text-white text-sm font-bold hover:bg-civic-dark">টিকিট দাখিল করুন (+১৫ পয়েন্ট)</button>
+          <input id="ccTicketLocation" type="text" placeholder="ওয়ার্ড, রোড নম্বর ও ল্যান্ডমার্ক" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+          <button onclick="Services.submitCityTicket()" class="w-full py-2.5 rounded bg-[#006A4E] text-white text-sm font-bold hover:bg-[#00513B]">টিকিট দাখিল করুন (+১৫ পয়েন্ট)</button>
         </div>
-        <div class="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3">
+        <div class="lg:col-span-7 p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3">
           <h3 class="font-bold text-base">আমার সিটি টিকিটসমূহ</h3>
           <div id="cityTicketsList" class="space-y-3"></div>
         </div>
       </div>
 
-      <div id="citySubPanel-budget" class="city-sub-panel hidden p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-4">
+      <div id="citySubPanel-budget" class="city-sub-panel hidden p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-4">
         <div>
           <h3 class="font-bold text-base">নাগরিক ওয়ার্ড বাজেট অগ্রাধিকার জরিপ</h3>
-          <p class="text-xs text-gray-500">আপনার ওয়ার্ডের পরবর্তী উন্নয়ন বাজেটে কোন খাতকে সবচেয়ে বেশি গুরুত্ব দেওয়া উচিত?</p>
+          <p class="text-xs text-[#525A55]">আপনার ওয়ার্ডের পরবর্তী উন্নয়ন বাজেটে কোন খাতকে সবচেয়ে বেশি গুরুত্ব দেওয়া উচিত?</p>
         </div>
         <div id="wardBudgetPollBox" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
@@ -557,68 +578,68 @@
 
     <!-- ===================== SUB-PAGE: HEALTH & BLOOD ===================== -->
     <section id="tab-health" class="tab-panel hidden space-y-6">
-      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-civic-primary dark:text-emerald-400 hover:underline">← সকল সেবায় ফিরে যান</button>
+      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-[#006A4E] dark:text-[#4ADE80] hover:underline">← সকল সেবায় ফিরে যান</button>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-4">
+        <div class="lg:col-span-7 p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="font-editorial text-2xl font-bold">জরুরি রক্তদাতা ডিরেক্টরি</h2>
-              <p id="bloodStatsLine" class="text-xs text-gray-500 mt-0.5"></p>
+              <h2 class="text-2xl font-bold">জরুরি রক্তদাতা ডিরেক্টরি</h2>
+              <p id="bloodStatsLine" class="text-xs text-[#525A55] mt-0.5"></p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <select id="bloodFilterGroup" onchange="Services.renderBloodDonors()" class="px-3 py-1.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-xs font-semibold">
+              <select id="bloodFilterGroup" onchange="Services.renderBloodDonors()" class="px-3 py-1.5 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs font-semibold">
                 <option value="ALL">সব গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
               </select>
-              <select id="bloodFilterDistrict" onchange="Services.renderBloodDonors()" class="px-3 py-1.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-xs font-semibold">
+              <select id="bloodFilterDistrict" onchange="Services.renderBloodDonors()" class="px-3 py-1.5 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs font-semibold">
                 <option value="ALL">সব জেলা</option><option value="ঢাকা">ঢাকা</option><option value="চট্টগ্রাম">চট্টগ্রাম</option><option value="রাজশাহী">রাজশাহী</option><option value="খুলনা">খুলনা</option><option value="সিলেট">সিলেট</option><option value="বরিশাল">বরিশাল</option><option value="রংপুর">রংপুর</option><option value="ময়মনসিংহ">ময়মনসিংহ</option><option value="নোয়াখালী">নোয়াখালী</option><option value="কুমিল্লা">কুমিল্লা</option><option value="গাজীপুর">গাজীপুর</option><option value="নারায়ণগঞ্জ">নারায়ণগঞ্জ</option><option value="কক্সবাজার">কক্সবাজার</option><option value="বগুড়া">বগুড়া</option><option value="যশোর">যশোর</option><option value="টাঙ্গাইল">টাঙ্গাইল</option><option value="ফরিদপুর">ফরিদপুর</option><option value="দিনাজপুর">দিনাজপুর</option><option value="পাবনা">পাবনা</option><option value="নরসিংদী">নরসিংদী</option><option value="কিশোরগঞ্জ">কিশোরগঞ্জ</option><option value="মানিকগঞ্জ">মানিকগঞ্জ</option><option value="মুন্সীগঞ্জ">মুন্সীগঞ্জ</option><option value="গোপালগঞ্জ">গোপালগঞ্জ</option><option value="মাদারীপুর">মাদারীপুর</option><option value="রাজবাড়ী">রাজবাড়ী</option><option value="শরীয়তপুর">শরীয়তপুর</option><option value="ব্রাহ্মণবাড়িয়া">ব্রাহ্মণবাড়িয়া</option><option value="চাঁদপুর">চাঁদপুর</option><option value="ফেনী">ফেনী</option><option value="লক্ষ্মীপুর">লক্ষ্মীপুর</option><option value="বান্দরবান">বান্দরবান</option><option value="খাগড়াছড়ি">খাগড়াছড়ি</option><option value="রাঙ্গামাটি">রাঙ্গামাটি</option><option value="সিরাজগঞ্জ">সিরাজগঞ্জ</option><option value="নাটোর">নাটোর</option><option value="নওগাঁ">নওগাঁ</option><option value="চাঁপাইনবাবগঞ্জ">চাঁপাইনবাবগঞ্জ</option><option value="জয়পুরহাট">জয়পুরহাট</option><option value="সাতক্ষীরা">সাতক্ষীরা</option><option value="বাগেরহাট">বাগেরহাট</option><option value="কুষ্টিয়া">কুষ্টিয়া</option><option value="চুয়াডাঙ্গা">চুয়াডাঙ্গা</option><option value="ঝিনাইদহ">ঝিনাইদহ</option><option value="মাগুরা">মাগুরা</option><option value="মেহেরপুর">মেহেরপুর</option><option value="নড়াইল">নড়াইল</option><option value="মৌলভীবাজার">মৌলভীবাজার</option><option value="হবিগঞ্জ">হবিগঞ্জ</option><option value="সুনামগঞ্জ">সুনামগঞ্জ</option><option value="ভোলা">ভোলা</option><option value="পটুয়াখালী">পটুয়াখালী</option><option value="পিরোজপুর">পিরোজপুর</option><option value="বরগুনা">বরগুনা</option><option value="ঝালকাঠি">ঝালকাঠি</option><option value="গাইবান্ধা">গাইবান্ধা</option><option value="কুড়িগ্রাম">কুড়িগ্রাম</option><option value="লালমনিরহাট">লালমনিরহাট</option><option value="নীলফামারী">নীলফামারী</option><option value="পঞ্চগড়">পঞ্চগড়</option><option value="ঠাকুরগাঁও">ঠাকুরগাঁও</option><option value="জামালপুর">জামালপুর</option><option value="নেত্রকোণা">নেত্রকোণা</option><option value="শেরপুর">শেরপুর</option>
               </select>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <input id="bloodSearchInput" type="search" oninput="Services.renderBloodDonors()" placeholder="এলাকা বা নাম দিয়ে খুঁজুন (যেমন: মিরপুর, সাভার)..." class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-xs sm:text-sm" />
-            <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-xs font-semibold text-civic-primary dark:text-emerald-300 cursor-pointer select-none">
-              <input id="bloodOnlyReady" type="checkbox" onchange="Services.renderBloodDonors()" class="accent-[#057A55] w-3.5 h-3.5" />
+            <input id="bloodSearchInput" type="search" oninput="Services.renderBloodDonors()" placeholder="এলাকা বা নাম দিয়ে খুঁজুন (যেমন: মিরপুর, সাভার)..." class="flex-1 min-w-[180px] px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs sm:text-sm" />
+            <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-[#EEF6F3] dark:bg-emerald-950/40 border border-[#B8D8CC] dark:border-emerald-900 text-xs font-semibold text-[#006A4E] dark:text-emerald-300 cursor-pointer select-none">
+              <input id="bloodOnlyReady" type="checkbox" onchange="Services.renderBloodDonors()" class="accent-[#006A4E] w-3.5 h-3.5" />
               <span>শুধু প্রস্তুত রক্তদাতা</span>
             </label>
           </div>
           <div id="bloodDonorList" class="space-y-2.5"></div>
         </div>
 
-        <div class="lg:col-span-5 p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3 h-fit">
+        <div class="lg:col-span-5 p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3 h-fit">
           <h3 class="font-bold text-base">রক্তদাতা হিসেবে নিবন্ধন (+১০০ পয়েন্ট)</h3>
-          <input id="donorName" type="text" placeholder="আপনার পূর্ণ নাম" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-          <p id="errDonorName" class="hidden text-xs text-red-600 font-semibold"></p>
+          <input id="donorName" type="text" placeholder="আপনার পূর্ণ নাম" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+          <p id="errDonorName" class="hidden text-xs text-[#C81E1E] font-semibold"></p>
           <div class="grid grid-cols-2 gap-2">
-            <select id="donorGroup" class="px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm font-semibold">
+            <select id="donorGroup" class="px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm font-semibold">
               <option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
             </select>
-            <select id="donorDistrict" class="px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm">
+            <select id="donorDistrict" class="px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm">
               <option value="ঢাকা">ঢাকা</option><option value="চট্টগ্রাম">চট্টগ্রাম</option><option value="রাজশাহী">রাজশাহী</option><option value="খুলনা">খুলনা</option><option value="সিলেট">সিলেট</option><option value="বরিশাল">বরিশাল</option><option value="রংপুর">রংপুর</option><option value="ময়মনসিংহ">ময়মনসিংহ</option><option value="নোয়াখালী">নোয়াখালী</option><option value="কুমিল্লা">কুমিল্লা</option><option value="গাজীপুর">গাজীপুর</option><option value="নারায়ণগঞ্জ">নারায়ণগঞ্জ</option><option value="কক্সবাজার">কক্সবাজার</option><option value="বগুড়া">বগুড়া</option><option value="যশোর">যশোর</option><option value="টাঙ্গাইল">টাঙ্গাইল</option><option value="ফরিদপুর">ফরিদপুর</option><option value="দিনাজপুর">দিনাজপুর</option><option value="পাবনা">পাবনা</option><option value="নরসিংদী">নরসিংদী</option><option value="কিশোরগঞ্জ">কিশোরগঞ্জ</option><option value="মানিকগঞ্জ">মানিকগঞ্জ</option><option value="মুন্সীগঞ্জ">মুন্সীগঞ্জ</option><option value="গোপালগঞ্জ">গোপালগঞ্জ</option><option value="মাদারীপুর">মাদারীপুর</option><option value="রাজবাড়ী">রাজবাড়ী</option><option value="শরীয়তপুর">শরীয়তপুর</option><option value="ব্রাহ্মণবাড়িয়া">ব্রাহ্মণবাড়িয়া</option><option value="চাঁদপুর">চাঁদপুর</option><option value="ফেনী">ফেনী</option><option value="লক্ষ্মীপুর">লক্ষ্মীপুর</option><option value="বান্দরবান">বান্দরবান</option><option value="খাগড়াছড়ি">খাগড়াছড়ি</option><option value="রাঙ্গামাটি">রাঙ্গামাটি</option><option value="সিরাজগঞ্জ">সিরাজগঞ্জ</option><option value="নাটোর">নাটোর</option><option value="নওগাঁ">নওগাঁ</option><option value="চাঁপাইনবাবগঞ্জ">চাঁপাইনবাবগঞ্জ</option><option value="জয়পুরহাট">জয়পুরহাট</option><option value="সাতক্ষীরা">সাতক্ষীরা</option><option value="বাগেরহাট">বাগেরহাট</option><option value="কুষ্টিয়া">কুষ্টিয়া</option><option value="চুয়াডাঙ্গা">চুয়াডাঙ্গা</option><option value="ঝিনাইদহ">ঝিনাইদহ</option><option value="মাগুরা">মাগুরা</option><option value="মেহেরপুর">মেহেরপুর</option><option value="নড়াইল">নড়াইল</option><option value="মৌলভীবাজার">মৌলভীবাজার</option><option value="হবিগঞ্জ">হবিগঞ্জ</option><option value="সুনামগঞ্জ">সুনামগঞ্জ</option><option value="ভোলা">ভোলা</option><option value="পটুয়াখালী">পটুয়াখালী</option><option value="পিরোজপুর">পিরোজপুর</option><option value="বরগুনা">বরগুনা</option><option value="ঝালকাঠি">ঝালকাঠি</option><option value="গাইবান্ধা">গাইবান্ধা</option><option value="কুড়িগ্রাম">কুড়িগ্রাম</option><option value="লালমনিরহাট">লালমনিরহাট</option><option value="নীলফামারী">নীলফামারী</option><option value="পঞ্চগড়">পঞ্চগড়</option><option value="ঠাকুরগাঁও">ঠাকুরগাঁও</option><option value="জামালপুর">জামালপুর</option><option value="নেত্রকোণা">নেত্রকোণা</option><option value="শেরপুর">শেরপুর</option>
             </select>
           </div>
-          <input id="donorArea" type="text" placeholder="এলাকা / উপজেলা (যেমন: মিরপুর-১০, সাভার)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-          <input id="donorPhone" type="tel" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-          <p id="errDonorPhone" class="hidden text-xs text-red-600 font-semibold"></p>
+          <input id="donorArea" type="text" placeholder="এলাকা / উপজেলা (যেমন: মিরপুর-১০, সাভার)" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+          <input id="donorPhone" type="tel" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+          <p id="errDonorPhone" class="hidden text-xs text-[#C81E1E] font-semibold"></p>
           <div class="space-y-1">
-            <label for="donorLastDate" class="block text-xs font-semibold text-gray-600 dark:text-gray-400">সর্বশেষ রক্তদানের তারিখ (না দিলে নতুন রক্তদাতা)</label>
-            <input id="donorLastDate" type="date" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
+            <label for="donorLastDate" class="block text-xs font-semibold text-[#525A55] dark:text-[#9CA3AF]">সর্বশেষ রক্তদানের তারিখ (না দিলে নতুন রক্তদাতা)</label>
+            <input id="donorLastDate" type="date" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
           </div>
-          <button onclick="Services.registerDonor()" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-soft transition">রক্তদাতা হিসেবে যুক্ত হোন</button>
-          <p class="text-[11px] text-gray-500">নিবন্ধনের পর আপনি যেকোনো সময় আপনার তারিখ আপডেট করতে বা নাম মুছে ফেলতে পারবেন।</p>
+          <button onclick="Services.registerDonor()" class="w-full py-2.5 rounded bg-[#C81E1E] hover:bg-[#A61818] text-white text-sm font-bold transition">রক্তদাতা হিসেবে যুক্ত হোন</button>
+          <p class="text-[11px] text-[#525A55]">নিবন্ধনের পর আপনি যেকোনো সময় আপনার তারিখ আপডেট করতে বা নাম মুছে ফেলতে পারবেন।</p>
         </div>
       </div>
 
-      <div class="p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3">
+      <div class="p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3">
         <h3 class="font-bold text-base">সরকারি হাসপাতালের নির্ধারিত টেস্ট ফি</h3>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm border-collapse tabular-nums">
             <thead>
-              <tr class="border-b border-gray-200 dark:border-[#24302B] text-xs uppercase text-gray-500">
+              <tr class="border-b border-[#D9DDD9] dark:border-[#2B3330] text-xs uppercase text-[#525A55]">
                 <th class="p-3">পরীক্ষা / সেবা</th><th class="p-3">সরকারি ফি</th><th class="p-3">প্রযোজ্য হাসপাতাল</th>
               </tr>
             </thead>
-            <tbody id="hospitalFeesBody" class="divide-y divide-gray-100 dark:divide-[#24302B]"></tbody>
+            <tbody id="hospitalFeesBody" class="divide-y divide-[#E5E9E6] dark:divide-[#262E2B]"></tbody>
           </table>
         </div>
       </div>
@@ -626,23 +647,23 @@
 
     <!-- ===================== SUB-PAGE: GOVT FEES ===================== -->
     <section id="tab-fees" class="tab-panel hidden space-y-5">
-      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-civic-primary dark:text-emerald-400 hover:underline">← সকল সেবায় ফিরে যান</button>
+      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-[#006A4E] dark:text-[#4ADE80] hover:underline">← সকল সেবায় ফিরে যান</button>
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold">সরকারি সেবার নির্ধারিত ফি ও চেকলিস্ট</h2>
-          <p id="feesSubLine" class="text-xs sm:text-sm text-gray-500 mt-0.5">দালাল এড়িয়ে সরাসরি সরকারি ফি, সময়সীমা ও প্রয়োজনীয় কাগজপত্র যাচাই করুন।</p>
+          <h2 class="text-2xl font-bold">সরকারি সেবার নির্ধারিত ফি ও চেকলিস্ট</h2>
+          <p id="feesSubLine" class="text-xs sm:text-sm text-[#525A55] mt-0.5">দালাল এড়িয়ে সরাসরি সরকারি ফি, সময়সীমা ও প্রয়োজনীয় কাগজপত্র যাচাই করুন।</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <input id="feeSearchInput" type="search" oninput="Services.renderGovtFees()" placeholder="সেবা খুঁজুন (পাসপোর্ট, NID, নামজারি)..." class="px-3.5 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] bg-white dark:bg-[#161D1A] text-xs sm:text-sm" />
-          <select id="feeCatFilter" onchange="Services.renderGovtFees()" class="px-3 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] bg-white dark:bg-[#161D1A] text-xs font-semibold">
+          <input id="feeSearchInput" type="search" oninput="Services.renderGovtFees()" placeholder="সেবা খুঁজুন (পাসপোর্ট, NID, নামজারি)..." class="px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-white dark:bg-[#181D1B] text-xs sm:text-sm" />
+          <select id="feeCatFilter" onchange="Services.renderGovtFees()" class="px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-white dark:bg-[#181D1B] text-xs font-semibold">
             <option value="ALL">সব সেবা</option><option value="identity">পরিচয় ও ভ্রমণ</option><option value="land">জমি ও ব্যবসা</option><option value="police">পুলিশ ও কর</option>
           </select>
         </div>
       </div>
 
-      <div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-        <p class="text-amber-900 dark:text-amber-200 font-medium">সরকারি নির্ধারিত ফির বাইরে কাউকে অতিরিক্ত টাকা দেবেন না। সর্বদা A-Challan / EkPay / ব্যাংক রসিদ নিন।</p>
-        <a href="tel:106" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold shrink-0">দুদক ১০৬</a>
+      <div class="p-3.5 rounded bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-600 border-y border-r border-amber-200 dark:border-amber-900 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <p class="text-amber-950 dark:text-amber-200 font-medium">সরকারি নির্ধারিত ফির বাইরে কাউকে অতিরিক্ত টাকা দেবেন না। সর্বদা A-Challan / EkPay / ব্যাংক রসিদ নিন।</p>
+        <a href="tel:106" class="px-3 py-1.5 rounded bg-[#C81E1E] text-white text-xs font-bold shrink-0">দুদক ১০৬</a>
       </div>
 
       <div id="govtFeesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -650,35 +671,35 @@
 
     <!-- ===================== SUB-PAGE: LEGAL & POLICE GD ===================== -->
     <section id="tab-legal" class="tab-panel hidden space-y-5">
-      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-civic-primary dark:text-emerald-400 hover:underline">← সকল সেবায় ফিরে যান</button>
+      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-[#006A4E] dark:text-[#4ADE80] hover:underline">← সকল সেবায় ফিরে যান</button>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3">
-          <h2 class="font-editorial text-2xl font-bold">অনলাইন পুলিশ জিডি (GD) খসড়া</h2>
-          <select id="gdType" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm">
+        <div class="lg:col-span-7 p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3">
+          <h2 class="text-2xl font-bold">অনলাইন পুলিশ জিডি (GD) খসড়া</h2>
+          <select id="gdType" class="w-full px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm">
             <option value="phone">মোবাইল ফোন হারানো</option><option value="nid">NID / গুরুত্বপূর্ণ সনদ হারানো</option><option value="threat">নিরাপত্তা ও হুমকি সংক্রান্ত</option>
           </select>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input id="gdThana" type="text" placeholder="থানার নাম (যেমন: ধানমন্ডি থানা)" class="px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-            <input id="gdName" type="text" placeholder="আবেদনকারীর নাম" class="px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
+            <input id="gdThana" type="text" placeholder="থানার নাম (যেমন: ধানমন্ডি থানা)" class="px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+            <input id="gdName" type="text" placeholder="আবেদনকারীর নাম" class="px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
           </div>
-          <textarea id="gdDetails" rows="3" placeholder="ঘটনার তারিখ, স্থান, IMEI/সনদ নম্বর ইত্যাদি লিখুন..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm"></textarea>
-          <button onclick="Services.generateGd()" class="w-full py-2.5 rounded-xl bg-civic-primary text-white text-sm font-bold">জিডি খসড়া তৈরি করুন</button>
-          <div id="gdOutputBox" class="hidden space-y-2 pt-3 border-t border-gray-200 dark:border-[#24302B]">
-            <textarea id="gdDraftArea" rows="7" class="w-full p-3 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm"></textarea>
+          <textarea id="gdDetails" rows="3" placeholder="ঘটনার তারিখ, স্থান, IMEI/সনদ নম্বর ইত্যাদি লিখুন..." class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm"></textarea>
+          <button onclick="Services.generateGd()" class="w-full py-2.5 rounded bg-[#006A4E] text-white text-sm font-bold">জিডি খসড়া তৈরি করুন</button>
+          <div id="gdOutputBox" class="hidden space-y-2 pt-3 border-t border-[#E5E9E6] dark:border-[#262E2B]">
+            <textarea id="gdDraftArea" rows="7" class="w-full p-3 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm"></textarea>
             <div class="flex gap-2">
-              <button onclick="Services.downloadText('police-gd.txt', document.getElementById('gdDraftArea').value)" class="px-3.5 py-2 rounded-xl bg-civic-primary text-white text-xs font-bold">ডাউনলোড</button>
-              <button onclick="Services.printText(document.getElementById('gdDraftArea').value)" class="px-3.5 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] text-xs font-semibold">প্রিন্ট</button>
+              <button onclick="Services.downloadText('police-gd.txt', document.getElementById('gdDraftArea').value)" class="px-3.5 py-2 rounded bg-[#006A4E] text-white text-xs font-bold">ডাউনলোড</button>
+              <button onclick="Services.printText(document.getElementById('gdDraftArea').value)" class="px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] text-xs font-semibold">প্রিন্ট</button>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-5 p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 space-y-3 h-fit">
-          <span class="px-2.5 py-1 rounded-full bg-civic-primary text-white text-xs font-semibold">বিনামূল্যে সরকারি আইনি সেবা</span>
-          <h3 class="font-editorial text-xl font-bold">জাতীয় আইনগত সহায়তা হেল্পলাইন — ১৬৪৩০</h3>
-          <p class="text-sm text-gray-600 dark:text-gray-300">অসচ্ছল ও বিচারপ্রার্থী নাগরিকরা সরকারি খরচে আইনজীবী ও আইনি পরামর্শ পেতে টোল-ফ্রি কল করুন।</p>
+        <div class="lg:col-span-5 p-6 rounded bg-[#EEF6F3] dark:bg-emerald-950/30 border border-[#B8D8CC] dark:border-emerald-900 space-y-3 h-fit">
+          <span class="px-2 py-0.5 rounded bg-[#006A4E] text-white text-xs font-semibold">বিনামূল্যে সরকারি আইনি সেবা</span>
+          <h3 class="text-xl font-bold">জাতীয় আইনগত সহায়তা হেল্পলাইন — ১৬৪৩০</h3>
+          <p class="text-sm text-[#374151] dark:text-[#B4BCB8]">অসচ্ছল ও বিচারপ্রার্থী নাগরিকরা সরকারি খরচে আইনজীবী ও আইনি পরামর্শ পেতে টোল-ফ্রি কল করুন।</p>
           <div class="flex flex-wrap gap-2 pt-2">
-            <a href="tel:16430" class="px-4 py-2.5 rounded-xl bg-civic-primary text-white text-sm font-bold">১৬৪৩০ কল করুন</a>
-            <a href="https://gd.police.gov.bd" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white dark:bg-[#161D1A] border border-gray-300 dark:border-[#24302B] text-sm font-semibold">অনলাইন GD পোর্টাল ↗</a>
+            <a href="tel:16430" class="px-4 py-2 rounded bg-[#006A4E] text-white text-sm font-bold">১৬৪৩০ কল করুন</a>
+            <a href="https://gd.police.gov.bd" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded bg-white dark:bg-[#181D1B] border border-[#C5CBC7] dark:border-[#2B3330] text-sm font-semibold">অনলাইন GD পোর্টাল ↗</a>
           </div>
         </div>
       </div>
@@ -686,36 +707,36 @@
 
     <!-- ===================== SUB-PAGE: LAND & RENT ===================== -->
     <section id="tab-land" class="tab-panel hidden space-y-5">
-      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-civic-primary dark:text-emerald-400 hover:underline">← সকল সেবায় ফিরে যান</button>
+      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-[#006A4E] dark:text-[#4ADE80] hover:underline">← সকল সেবায় ফিরে যান</button>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-4">
-          <h2 class="font-editorial text-2xl font-bold">জমি পরিমাপ ক্যালকুলেটর</h2>
+        <div class="p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-4">
+          <h2 class="text-2xl font-bold">জমি পরিমাপ ক্যালকুলেটর</h2>
           <div class="grid grid-cols-2 gap-3">
-            <input id="landVal" type="number" value="5" oninput="Services.convertLand()" class="px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm font-mono font-bold" />
-            <select id="landUnit" onchange="Services.convertLand()" class="px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm font-semibold">
+            <input id="landVal" type="number" value="5" oninput="Services.convertLand()" class="px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm font-mono font-bold" />
+            <select id="landUnit" onchange="Services.convertLand()" class="px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm font-semibold">
               <option value="shotok">শতক (Decimal)</option><option value="katha">কাঠা (Katha)</option><option value="bigha">বিঘা (Bigha)</option><option value="sqft">বর্গফুট (Sq.Ft)</option>
             </select>
           </div>
           <div class="grid grid-cols-2 gap-3 text-center tabular-nums">
-            <div class="p-3.5 rounded-xl bg-[#F6F7F5] dark:bg-[#0E1311] border border-gray-200 dark:border-[#24302B]"><p class="text-xs text-gray-500">শতক</p><p id="resShotok" class="font-mono text-lg font-bold text-civic-primary dark:text-emerald-400">0</p></div>
-            <div class="p-3.5 rounded-xl bg-[#F6F7F5] dark:bg-[#0E1311] border border-gray-200 dark:border-[#24302B]"><p class="text-xs text-gray-500">কাঠা</p><p id="resKatha" class="font-mono text-lg font-bold text-civic-primary dark:text-emerald-400">0</p></div>
-            <div class="p-3.5 rounded-xl bg-[#F6F7F5] dark:bg-[#0E1311] border border-gray-200 dark:border-[#24302B]"><p class="text-xs text-gray-500">বিঘা</p><p id="resBigha" class="font-mono text-lg font-bold text-civic-primary dark:text-emerald-400">0</p></div>
-            <div class="p-3.5 rounded-xl bg-[#F6F7F5] dark:bg-[#0E1311] border border-gray-200 dark:border-[#24302B]"><p class="text-xs text-gray-500">বর্গফুট</p><p id="resSqft" class="font-mono text-lg font-bold text-civic-primary dark:text-emerald-400">0</p></div>
+            <div class="p-3 rounded bg-[#F4F5F4] dark:bg-[#111413] border border-[#D9DDD9] dark:border-[#2B3330]"><p class="text-xs text-[#525A55]">শতক</p><p id="resShotok" class="font-mono text-lg font-bold text-[#006A4E] dark:text-[#4ADE80]">0</p></div>
+            <div class="p-3 rounded bg-[#F4F5F4] dark:bg-[#111413] border border-[#D9DDD9] dark:border-[#2B3330]"><p class="text-xs text-[#525A55]">কাঠা</p><p id="resKatha" class="font-mono text-lg font-bold text-[#006A4E] dark:text-[#4ADE80]">0</p></div>
+            <div class="p-3 rounded bg-[#F4F5F4] dark:bg-[#111413] border border-[#D9DDD9] dark:border-[#2B3330]"><p class="text-xs text-[#525A55]">বিঘা</p><p id="resBigha" class="font-mono text-lg font-bold text-[#006A4E] dark:text-[#4ADE80]">0</p></div>
+            <div class="p-3 rounded bg-[#F4F5F4] dark:bg-[#111413] border border-[#D9DDD9] dark:border-[#2B3330]"><p class="text-xs text-[#525A55]">বর্গফুট</p><p id="resSqft" class="font-mono text-lg font-bold text-[#006A4E] dark:text-[#4ADE80]">0</p></div>
           </div>
         </div>
 
-        <div class="p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3">
-          <h2 class="font-editorial text-2xl font-bold">বাড়িভাড়া চুক্তিপত্র তৈরি</h2>
+        <div class="p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3">
+          <h2 class="text-2xl font-bold">বাড়িভাড়া চুক্তিপত্র তৈরি</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input id="rentLandlord" type="text" placeholder="বাড়িওয়ালার নাম" class="px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-            <input id="rentTenant" type="text" placeholder="ভাড়াটিয়ার নাম" class="px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-            <input id="rentAmount" type="number" placeholder="মাসিক ভাড়া (টাকা)" class="px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-            <input id="rentAdvance" type="number" placeholder="অগ্রিম জামানত (টাকা)" class="px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
+            <input id="rentLandlord" type="text" placeholder="বাড়িওয়ালার নাম" class="px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+            <input id="rentTenant" type="text" placeholder="ভাড়াটিয়ার নাম" class="px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+            <input id="rentAmount" type="number" placeholder="মাসিক ভাড়া (টাকা)" class="px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+            <input id="rentAdvance" type="number" placeholder="অগ্রিম জামানত (টাকা)" class="px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
           </div>
-          <button onclick="Services.generateRentAgreement()" class="w-full py-2.5 rounded-xl bg-civic-primary text-white text-sm font-bold">চুক্তিপত্র তৈরি করুন</button>
+          <button onclick="Services.generateRentAgreement()" class="w-full py-2.5 rounded bg-[#006A4E] text-white text-sm font-bold">চুক্তিপত্র তৈরি করুন</button>
           <div id="rentOutputBox" class="hidden space-y-2 pt-2">
-            <textarea id="rentDraftArea" rows="6" class="w-full p-3 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm"></textarea>
-            <button onclick="Services.printText(document.getElementById('rentDraftArea').value)" class="px-4 py-2 rounded-xl border border-gray-300 dark:border-[#24302B] text-xs font-semibold">প্রিন্ট করুন</button>
+            <textarea id="rentDraftArea" rows="6" class="w-full p-3 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm"></textarea>
+            <button onclick="Services.printText(document.getElementById('rentDraftArea').value)" class="px-4 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] text-xs font-semibold">প্রিন্ট করুন</button>
           </div>
         </div>
       </div>
@@ -723,91 +744,91 @@
 
     <!-- ===================== SUB-PAGE: COMMUTE & GPS SOS ===================== -->
     <section id="tab-commute" class="tab-panel hidden space-y-5">
-      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-civic-primary dark:text-emerald-400 hover:underline">← সকল সেবায় ফিরে যান</button>
+      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-[#006A4E] dark:text-[#4ADE80] hover:underline">← সকল সেবায় ফিরে যান</button>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-4">
+        <div class="lg:col-span-7 p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h2 class="font-editorial text-2xl font-bold">BRTA বাস ভাড়া যাচাইকারী</h2>
-              <p class="text-xs sm:text-sm text-gray-500 mt-0.5">কোথা থেকে কোথায় যাবেন লিখুন—সরকারি ভাড়া ও দূরত্ব সাথে সাথেই বের হবে।</p>
+              <h2 class="text-2xl font-bold">BRTA বাস ভাড়া যাচাইকারী</h2>
+              <p class="text-xs sm:text-sm text-[#525A55] mt-0.5">কোথা থেকে কোথায় যাবেন লিখুন—সরকারি ভাড়া ও দূরত্ব সাথে সাথেই বের হবে।</p>
             </div>
-            <span id="brtaRouteTypePill" class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-[11px] font-semibold text-civic-primary dark:text-emerald-300">মহানগর রুট</span>
+            <span id="brtaRouteTypePill" class="px-2.5 py-1 rounded bg-[#EEF6F3] dark:bg-emerald-950/50 border border-[#B8D8CC] dark:border-emerald-800 text-[11px] font-semibold text-[#006A4E] dark:text-emerald-300">মহানগর রুট</span>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-[#F6F7F5] dark:bg-[#0E1311] border border-gray-200 dark:border-[#24302B] space-y-2.5">
+          <div class="p-3.5 rounded bg-[#F4F5F4] dark:bg-[#111413] border border-[#D9DDD9] dark:border-[#2B3330] space-y-2.5">
             <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2 items-end">
               <div class="relative">
-                <label for="brtaFrom" class="block text-[11px] font-semibold text-gray-500 mb-1">কোথা থেকে (শুরু)</label>
-                <input id="brtaFrom" type="text" autocomplete="off" value="মিরপুর-১০" onfocus="Services.openPlaceSuggest('from')" onclick="Services.openPlaceSuggest('from')" oninput="Services.onRoutePlaceInput('from')" onblur="setTimeout(() => Services.closePlaceSuggest('from'), 150)" placeholder="বাংলা বা English: Mirpur, Dhaka..." class="w-full px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-white dark:bg-[#161D1A] text-sm font-medium" />
-                <div id="brtaFromSuggest" class="hidden absolute left-0 right-0 top-full mt-1 z-40 max-h-56 overflow-y-auto rounded-xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-dropdown divide-y divide-gray-100 dark:divide-[#24302B]"></div>
+                <label for="brtaFrom" class="block text-[11px] font-semibold text-[#525A55] mb-1">কোথা থেকে (শুরু)</label>
+                <input id="brtaFrom" type="text" autocomplete="off" value="মিরপুর-১০" onfocus="Services.openPlaceSuggest('from')" onclick="Services.openPlaceSuggest('from')" oninput="Services.onRoutePlaceInput('from')" onblur="setTimeout(() => Services.closePlaceSuggest('from'), 150)" placeholder="বাংলা বা English: Mirpur, Dhaka..." class="w-full px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-white dark:bg-[#181D1B] text-sm font-medium" />
+                <div id="brtaFromSuggest" class="hidden absolute left-0 right-0 top-full mt-1 z-40 max-h-56 overflow-y-auto rounded bg-white dark:bg-[#181D1B] border border-[#C5CBC7] dark:border-[#2B3330] shadow-dropdown divide-y divide-[#E5E9E6] dark:divide-[#262E2B]"></div>
               </div>
-              <button type="button" onclick="Services.swapBrtaRoute()" title="রুট অদল-বদল করুন" class="h-10 w-10 mx-auto rounded-xl bg-white dark:bg-[#161D1A] border border-gray-300 dark:border-[#24302B] hover:border-civic-primary flex items-center justify-center text-sm font-bold transition">⇄</button>
+              <button type="button" onclick="Services.swapBrtaRoute()" title="রুট অদল-বদল করুন" class="h-9 w-9 mx-auto rounded bg-white dark:bg-[#181D1B] border border-[#C5CBC7] dark:border-[#2B3330] hover:border-[#006A4E] flex items-center justify-center text-sm font-bold">⇄</button>
               <div class="relative">
-                <label for="brtaTo" class="block text-[11px] font-semibold text-gray-500 mb-1">কোথায় যাবেন (গন্তব্য)</label>
-                <input id="brtaTo" type="text" autocomplete="off" value="ফার্মগেট" onfocus="Services.openPlaceSuggest('to')" onclick="Services.openPlaceSuggest('to')" oninput="Services.onRoutePlaceInput('to')" onblur="setTimeout(() => Services.closePlaceSuggest('to'), 150)" placeholder="বাংলা বা English: Farmgate, Ctg..." class="w-full px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-white dark:bg-[#161D1A] text-sm font-medium" />
-                <div id="brtaToSuggest" class="hidden absolute left-0 right-0 top-full mt-1 z-40 max-h-56 overflow-y-auto rounded-xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-dropdown divide-y divide-gray-100 dark:divide-[#24302B]"></div>
+                <label for="brtaTo" class="block text-[11px] font-semibold text-[#525A55] mb-1">কোথায় যাবেন (গন্তব্য)</label>
+                <input id="brtaTo" type="text" autocomplete="off" value="ফার্মগেট" onfocus="Services.openPlaceSuggest('to')" onclick="Services.openPlaceSuggest('to')" oninput="Services.onRoutePlaceInput('to')" onblur="setTimeout(() => Services.closePlaceSuggest('to'), 150)" placeholder="বাংলা বা English: Farmgate, Ctg..." class="w-full px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-white dark:bg-[#181D1B] text-sm font-medium" />
+                <div id="brtaToSuggest" class="hidden absolute left-0 right-0 top-full mt-1 z-40 max-h-56 overflow-y-auto rounded bg-white dark:bg-[#181D1B] border border-[#C5CBC7] dark:border-[#2B3330] shadow-dropdown divide-y divide-[#E5E9E6] dark:divide-[#262E2B]"></div>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-1.5 pt-1">
-              <span class="text-[11px] text-gray-400 mr-1">জনপ্রিয়:</span>
-              <button type="button" onclick="Services.setQuickRoute('মিরপুর-১০','ফার্মগেট')" class="quick-chip">মিরপুর-১০ → ফার্মগেট</button>
-              <button type="button" onclick="Services.setQuickRoute('উত্তরা','শাহবাগ')" class="quick-chip">উত্তরা → শাহবাগ</button>
-              <button type="button" onclick="Services.setQuickRoute('সাভার','গাবতলী')" class="quick-chip">সাভার → গাবতলী</button>
-              <button type="button" onclick="Services.setQuickRoute('ঢাকা','চট্টগ্রাম')" class="quick-chip">ঢাকা → চট্টগ্রাম</button>
-              <button type="button" onclick="Services.setQuickRoute('ঢাকা','সিলেট')" class="quick-chip">ঢাকা → সিলেট</button>
-              <button type="button" onclick="Services.setQuickRoute('ঢাকা','রাজশাহী')" class="quick-chip">ঢাকা → রাজশাহী</button>
-              <button type="button" onclick="Services.setQuickRoute('ঢাকা','কক্সবাজার')" class="quick-chip">ঢাকা → কক্সবাজার</button>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1 text-[11px]">
+              <span class="text-[#525A55] mr-1">জনপ্রিয়:</span>
+              <button type="button" onclick="Services.setQuickRoute('মিরপুর-১০','ফার্মগেট')" class="px-2 py-0.5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] hover:border-[#006A4E] font-medium">মিরপুর-১০ → ফার্মগেট</button>
+              <button type="button" onclick="Services.setQuickRoute('উত্তরা','শাহবাগ')" class="px-2 py-0.5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] hover:border-[#006A4E] font-medium">উত্তরা → শাহবাগ</button>
+              <button type="button" onclick="Services.setQuickRoute('সাভার','গাবতলী')" class="px-2 py-0.5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] hover:border-[#006A4E] font-medium">সাভার → গাবতলী</button>
+              <button type="button" onclick="Services.setQuickRoute('ঢাকা','চট্টগ্রাম')" class="px-2 py-0.5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] hover:border-[#006A4E] font-medium">ঢাকা → চট্টগ্রাম</button>
+              <button type="button" onclick="Services.setQuickRoute('ঢাকা','সিলেট')" class="px-2 py-0.5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] hover:border-[#006A4E] font-medium">ঢাকা → সিলেট</button>
+              <button type="button" onclick="Services.setQuickRoute('ঢাকা','রাজশাহী')" class="px-2 py-0.5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] hover:border-[#006A4E] font-medium">ঢাকা → রাজশাহী</button>
+              <button type="button" onclick="Services.setQuickRoute('ঢাকা','কক্সবাজার')" class="px-2 py-0.5 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] hover:border-[#006A4E] font-medium">ঢাকা → কক্সবাজার</button>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label for="brtaCity" class="block text-xs font-semibold text-gray-600 mb-1">বাসের ধরন</label>
-              <select id="brtaCity" onchange="Services.calcBrtaFare()" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-xs sm:text-sm">
+              <label for="brtaCity" class="block text-xs font-semibold text-[#525A55] mb-1">বাসের ধরন</label>
+              <select id="brtaCity" onchange="Services.calcBrtaFare()" class="w-full px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs sm:text-sm">
                 <option value="2.42">মহানগর বাস (৳২.৪২/কি.মি.)</option><option value="2.32">মিনিবাস (৳২.৩২/কি.মি.)</option><option value="2.12">দূরপাল্লা (৳২.১২/কি.মি.)</option>
               </select>
             </div>
             <div>
-              <label for="brtaKm" class="block text-xs font-semibold text-gray-600 mb-1">দূরত্ব (কি.মি.)</label>
-              <input id="brtaKm" type="number" min="1" step="0.5" value="7" oninput="Services.calcBrtaFare()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm font-mono font-bold" />
+              <label for="brtaKm" class="block text-xs font-semibold text-[#525A55] mb-1">দূরত্ব (কি.মি.)</label>
+              <input id="brtaKm" type="number" min="1" step="0.5" value="7" oninput="Services.calcBrtaFare()" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm font-mono font-bold" />
             </div>
             <div>
-              <label for="brtaCharged" class="block text-xs font-semibold text-gray-600 mb-1">নেওয়া ভাড়া (৳)</label>
-              <input id="brtaCharged" type="number" min="0" value="25" oninput="Services.calcBrtaFare()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm font-mono font-bold" />
+              <label for="brtaCharged" class="block text-xs font-semibold text-[#525A55] mb-1">নেওয়া ভাড়া (৳)</label>
+              <input id="brtaCharged" type="number" min="0" value="25" oninput="Services.calcBrtaFare()" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm font-mono font-bold" />
             </div>
           </div>
 
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-xs sm:text-sm font-semibold text-civic-primary dark:text-emerald-300 cursor-pointer select-none">
-            <input id="brtaHalfPass" type="checkbox" onchange="Services.calcBrtaFare()" class="accent-[#057A55] w-4 h-4" />
+          <label class="flex items-center gap-2.5 p-3 rounded bg-[#EEF6F3] dark:bg-emerald-950/30 border border-[#B8D8CC] dark:border-emerald-900 text-xs sm:text-sm font-semibold text-[#006A4E] dark:text-emerald-300 cursor-pointer select-none">
+            <input id="brtaHalfPass" type="checkbox" onchange="Services.calcBrtaFare()" class="accent-[#006A4E] w-4 h-4" />
             <span>শিক্ষার্থী হাফ পাস (৫০% ছাড় — স্টুডেন্ট আইডি কার্ডসহ)</span>
           </label>
-          <div id="brtaResultBox" class="p-4 rounded-xl bg-[#F6F7F5] dark:bg-[#0E1311] border border-gray-200 dark:border-[#24302B] space-y-2"></div>
+          <div id="brtaResultBox" class="p-4 rounded bg-[#F4F5F4] dark:bg-[#111413] border border-[#D9DDD9] dark:border-[#2B3330] space-y-2"></div>
         </div>
 
-        <div class="lg:col-span-5 p-6 rounded-2xl bg-red-50/60 dark:bg-red-950/25 border border-red-200 dark:border-red-900 shadow-soft space-y-4">
+        <div class="lg:col-span-5 p-6 rounded bg-[#FEF2F2] dark:bg-red-950/25 border border-red-200 dark:border-red-900 space-y-4">
           <div>
-            <h2 class="font-editorial text-2xl font-bold text-red-700 dark:text-red-400">নিরাপদ যাত্রা GPS SOS</h2>
-            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mt-0.5">যাত্রাপথে অনিরাপদ মনে হলে এক ক্লিকে লাইভ লোকেশন ও বাসের তথ্য পরিবার বা ৯৯৯-এ পাঠান।</p>
+            <h2 class="text-2xl font-bold text-[#C81E1E] dark:text-red-400">নিরাপদ যাত্রা GPS SOS</h2>
+            <p class="text-xs sm:text-sm text-[#525A55] dark:text-[#B4BCB8] mt-0.5">যাত্রাপথে অনিরাপদ মনে হলে এক ক্লিকে লাইভ লোকেশন ও বাসের তথ্য পরিবার বা ৯৯৯-এ পাঠান।</p>
           </div>
           <div>
-            <label for="sosContact" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">বিশ্বস্ত জরুরি কন্টাক্ট নম্বর</label>
+            <label for="sosContact" class="block text-xs font-semibold text-[#374151] dark:text-[#D1D5DB] mb-1">বিশ্বস্ত জরুরি কন্টাক্ট নম্বর</label>
             <div class="flex gap-2">
-              <input id="sosContact" type="tel" placeholder="পরিবার/বন্ধুর নম্বর (খালি রাখলে 999)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-white dark:bg-[#0E1311] text-sm" />
-              <button type="button" onclick="Services.saveTrustedSosContact()" class="px-3.5 py-2.5 rounded-xl bg-gray-900 dark:bg-gray-700 text-white text-xs font-semibold shrink-0">সেভ</button>
+              <input id="sosContact" type="tel" placeholder="পরিবার/বন্ধুর নম্বর (খালি রাখলে 999)" class="flex-1 px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-white dark:bg-[#111413] text-sm" />
+              <button type="button" onclick="Services.saveTrustedSosContact()" class="px-3.5 py-2 rounded bg-[#1A1D1B] text-white text-xs font-semibold shrink-0">সেভ</button>
             </div>
           </div>
           <div>
-            <label for="sosVehicleNote" class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">গাড়ি / বাসের নাম ও নম্বর (ঐচ্ছিক)</label>
-            <input id="sosVehicleNote" type="text" placeholder="যেমন: প্রজাপতি বাস, ঢাকা মেট্রো ব-১১-৪৫২১" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-white dark:bg-[#0E1311] text-sm" />
+            <label for="sosVehicleNote" class="block text-xs font-semibold text-[#374151] dark:text-[#D1D5DB] mb-1">গাড়ি / বাসের নাম ও নম্বর (ঐচ্ছিক)</label>
+            <input id="sosVehicleNote" type="text" placeholder="যেমন: প্রজাপতি বাস, ঢাকা মেট্রো ব-১১-৪৫২১" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-white dark:bg-[#111413] text-sm" />
           </div>
           <div class="space-y-2 pt-1">
-            <button type="button" onclick="Services.sendSosLocation('sms')" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-soft transition">লাইভ GPS লোকেশন SMS পাঠান</button>
+            <button type="button" onclick="Services.sendSosLocation('sms')" class="w-full py-2.5 rounded bg-[#C81E1E] hover:bg-[#A61818] text-white text-sm font-bold">লাইভ GPS লোকেশন SMS পাঠান</button>
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="Services.sendSosLocation('whatsapp')" class="py-2.5 px-3 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-xs font-semibold transition">WhatsApp লোকেশন</button>
-              <button type="button" onclick="Services.sendSosLocation('copy')" class="py-2.5 px-3 rounded-xl bg-white dark:bg-[#161D1A] border border-gray-300 dark:border-[#24302B] text-xs font-semibold transition">লোকেশন কপি</button>
+              <button type="button" onclick="Services.sendSosLocation('whatsapp')" class="py-2 px-3 rounded bg-[#006A4E] hover:bg-[#00513B] text-white text-xs font-semibold">WhatsApp লোকেশন</button>
+              <button type="button" onclick="Services.sendSosLocation('copy')" class="py-2 px-3 rounded bg-white dark:bg-[#181D1B] border border-[#C5CBC7] dark:border-[#2B3330] text-xs font-semibold">লোকেশন কপি</button>
             </div>
-            <a href="tel:999" class="block w-full text-center py-2.5 rounded-xl bg-gray-900 dark:bg-gray-800 text-white text-xs font-semibold">সরাসরি ৯৯৯ কল করুন</a>
+            <a href="tel:999" class="block w-full text-center py-2 rounded bg-[#1A1D1B] text-white text-xs font-semibold">সরাসরি ৯৯৯ কল করুন</a>
           </div>
         </div>
       </div>
@@ -815,54 +836,54 @@
 
     <!-- ===================== SUB-PAGE: MARKET PRICE VERIFIER ===================== -->
     <section id="tab-market" class="tab-panel hidden space-y-5">
-      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-civic-primary dark:text-emerald-400 hover:underline">← সকল সেবায় ফিরে যান</button>
+      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-[#006A4E] dark:text-[#4ADE80] hover:underline">← সকল সেবায় ফিরে যান</button>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-4">
+        <div class="lg:col-span-7 p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="font-editorial text-2xl font-bold">নিত্যপণ্যের সরকারি / TCB বাজারদর</h2>
-              <p class="text-xs text-gray-500">নির্ধারিত দামের চেয়ে বেশি চাইলে ভোক্তা অধিকার (১৬১২১)-এ অভিযোগ করুন।</p>
+              <h2 class="text-2xl font-bold">নিত্যপণ্যের সরকারি / TCB বাজারদর</h2>
+              <p class="text-xs text-[#525A55]">নির্ধারিত দামের চেয়ে বেশি চাইলে ভোক্তা অধিকার (১৬১২১)-এ অভিযোগ করুন।</p>
             </div>
-            <a href="tel:16121" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold">১৬১২১ কল</a>
+            <a href="tel:16121" class="px-3 py-1.5 rounded bg-[#C81E1E] text-white text-xs font-bold">১৬১২১ কল</a>
           </div>
           <div id="marketPriceGrid" class="space-y-2.5 tabular-nums"></div>
         </div>
 
-        <div class="lg:col-span-5 p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3 h-fit">
+        <div class="lg:col-span-5 p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3 h-fit">
           <h3 class="font-bold text-base">অতিরিক্ত দাম যাচাই ও রিপোর্ট</h3>
           <div>
-            <label class="block text-xs font-semibold text-gray-500 mb-1">পণ্য নির্বাচন করুন</label>
-            <select id="marketItemSelect" onchange="Services.checkMarketOvercharge()" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm"></select>
+            <label class="block text-xs font-semibold text-[#525A55] mb-1">পণ্য নির্বাচন করুন</label>
+            <select id="marketItemSelect" onchange="Services.checkMarketOvercharge()" class="w-full px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm"></select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-500 mb-1">দোকানে চাওয়া দাম (টাকা)</label>
-            <input id="marketAskedPrice" type="number" oninput="Services.checkMarketOvercharge()" placeholder="যেমন: ৯৫" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm font-mono" />
+            <label class="block text-xs font-semibold text-[#525A55] mb-1">দোকানে চাওয়া দাম (টাকা)</label>
+            <input id="marketAskedPrice" type="number" oninput="Services.checkMarketOvercharge()" placeholder="যেমন: ৯৫" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm font-mono" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-500 mb-1">বাজার / দোকানের নাম ও এলাকা</label>
-            <input id="marketShopName" type="text" placeholder="যেমন: মিরপুর-১০ কাঁচাবাজার, দোকান ১২" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
+            <label class="block text-xs font-semibold text-[#525A55] mb-1">বাজার / দোকানের নাম ও এলাকা</label>
+            <input id="marketShopName" type="text" placeholder="যেমন: মিরপুর-১০ কাঁচাবাজার, দোকান ১২" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
           </div>
           <div id="marketCheckOutput"></div>
-          <button type="button" onclick="Services.reportMarketSyndicate()" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-soft transition">ভোক্তা অধিকার (১৬১২১) অভিযোগ করুন</button>
+          <button type="button" onclick="Services.reportMarketSyndicate()" class="w-full py-2.5 rounded bg-[#C81E1E] hover:bg-[#A61818] text-white text-sm font-bold">ভোক্তা অধিকার (১৬১২১) অভিযোগ করুন</button>
         </div>
       </div>
     </section>
 
     <!-- ===================== SUB-PAGE: LEADERBOARD & QUIZ ===================== -->
     <section id="tab-leaderboard" class="tab-panel hidden space-y-5">
-      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-civic-primary dark:text-emerald-400 hover:underline">← সকল সেবায় ফিরে যান</button>
-      <div id="lbMyRankBanner" class="p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft"></div>
+      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-semibold text-[#006A4E] dark:text-[#4ADE80] hover:underline">← সকল সেবায় ফিরে যান</button>
+      <div id="lbMyRankBanner" class="p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330]"></div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-7 space-y-5">
-          <div class="p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-4">
+          <div class="p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="font-bold text-base">সচেতন নাগরিক র‍্যাংকিং</h3>
               <div class="flex gap-2">
-                <select id="lbPeriodFilter" onchange="Services.renderLeaderboard()" class="px-2.5 py-1.5 rounded-lg border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-xs font-semibold">
+                <select id="lbPeriodFilter" onchange="Services.renderLeaderboard()" class="px-2.5 py-1.5 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs font-semibold">
                   <option value="monthly">এই মাস</option><option value="all">সর্বকালের</option>
                 </select>
-                <select id="lbDistrictFilter" onchange="Services.renderLeaderboard()" class="px-2.5 py-1.5 rounded-lg border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-xs font-semibold">
+                <select id="lbDistrictFilter" onchange="Services.renderLeaderboard()" class="px-2.5 py-1.5 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-xs font-semibold">
                   <option value="ALL">সব জেলা</option><option>ঢাকা</option><option>চট্টগ্রাম</option><option>সিলেট</option><option>রাজশাহী</option><option>খুলনা</option>
                 </select>
               </div>
@@ -870,27 +891,27 @@
             <div id="leaderboardList" class="space-y-2.5"></div>
           </div>
 
-          <div class="p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3">
+          <div class="p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-base">জেলা ভিত্তিক র‍্যাংকিং</h3>
-              <span id="topDistrictBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 text-xs font-semibold"></span>
+              <span id="topDistrictBadge" class="px-2.5 py-0.5 rounded bg-[#EEF6F3] dark:bg-emerald-950/60 text-[#006A4E] dark:text-emerald-300 text-xs font-semibold"></span>
             </div>
             <div id="districtBattleList" class="space-y-3"></div>
           </div>
         </div>
 
         <div class="lg:col-span-5 space-y-5">
-          <div class="p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3">
+          <div class="p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3">
             <h3 class="font-bold text-base">সাপ্তাহিক মিশন</h3>
             <div id="weeklyMissionsBox" class="space-y-2.5"></div>
           </div>
-          <div class="p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3">
+          <div class="p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3">
             <h3 class="font-bold text-base">দৈনিক নাগরিক কুইজ (+১৫ পয়েন্ট)</h3>
             <p id="quizQuestionText" class="text-sm font-semibold"></p>
             <div id="quizOptionsBox" class="space-y-2"></div>
             <div id="quizFeedbackBox" class="hidden"></div>
           </div>
-          <div class="p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-2">
+          <div class="p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-2">
             <h3 class="font-bold text-base">সাম্প্রতিক কার্যক্রম</h3>
             <div id="liveActivityFeed"></div>
           </div>
@@ -900,40 +921,40 @@
 
     <!-- ===================== SUB-PAGE: CITIZEN PROFILE ===================== -->
     <section id="tab-profile" class="tab-panel hidden space-y-5">
-      <div id="profileGuestBox" class="p-8 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft text-center space-y-3">
-        <h2 class="font-editorial text-2xl font-bold">নাগরিক প্রোফাইল</h2>
-        <p class="text-sm text-gray-500">আপনার অভিযোগ, সিটি টিকিট, পয়েন্ট ও প্রোফাইল তথ্য দেখতে লগইন করুন।</p>
-        <button onclick="App.openAuthModal('login')" class="px-5 py-2.5 rounded-xl bg-civic-primary text-white text-sm font-bold">লগইন / নিবন্ধন করুন</button>
+      <div id="profileGuestBox" class="p-8 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] text-center space-y-3">
+        <h2 class="text-2xl font-bold">নাগরিক প্রোফাইল</h2>
+        <p class="text-sm text-[#525A55]">আপনার অভিযোগ, সিটি টিকিট, পয়েন্ট ও প্রোফাইল তথ্য দেখতে লগইন করুন।</p>
+        <button onclick="App.openAuthModal('login')" class="px-5 py-2.5 rounded bg-[#006A4E] text-white text-sm font-bold">লগইন / নিবন্ধন করুন</button>
       </div>
 
       <div id="profileMainBox" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-4">
+        <div class="lg:col-span-5 p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <h2 id="profDisplayName" class="font-editorial text-xl font-bold"></h2>
-              <p id="profDisplayMeta" class="text-xs text-civic-primary dark:text-emerald-400 font-semibold"></p>
+              <h2 id="profDisplayName" class="text-xl font-bold"></h2>
+              <p id="profDisplayMeta" class="text-xs text-[#006A4E] dark:text-[#4ADE80] font-semibold"></p>
             </div>
-            <button onclick="App.logout()" class="px-3.5 py-1.5 rounded-xl border border-red-300 dark:border-red-900 text-red-600 text-xs font-semibold">লগআউট</button>
+            <button onclick="App.logout()" class="px-3.5 py-1.5 rounded border border-[#C81E1E] text-[#C81E1E] text-xs font-semibold">লগআউট</button>
           </div>
-          <div class="space-y-3 pt-2 border-t border-gray-200 dark:border-[#24302B]">
-            <input id="editProfName" type="text" placeholder="পূর্ণ নাম" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
+          <div class="space-y-3 pt-2 border-t border-[#E5E9E6] dark:border-[#262E2B]">
+            <input id="editProfName" type="text" placeholder="পূর্ণ নাম" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
             <div class="grid grid-cols-2 gap-2">
-              <select id="editProfDistrict" class="px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm">
+              <select id="editProfDistrict" class="px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm">
                 <option>ঢাকা</option><option>চট্টগ্রাম</option><option>সিলেট</option><option>রাজশাহী</option><option>খুলনা</option><option>বরিশাল</option><option>রংপুর</option><option>ময়মনসিংহ</option>
               </select>
-              <select id="editProfBlood" class="px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm">
+              <select id="editProfBlood" class="px-3 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm">
                 <option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
               </select>
             </div>
             <label class="flex items-center gap-2 text-sm cursor-pointer">
-              <input id="editProfDonor" type="checkbox" class="accent-[#057A55] w-4 h-4" />
+              <input id="editProfDonor" type="checkbox" class="accent-[#006A4E] w-4 h-4" />
               <span>সক্রিয় রক্তদাতা হিসেবে প্রদর্শন করুন</span>
             </label>
-            <button onclick="Services.saveProfileSettings()" class="w-full py-2.5 rounded-xl bg-civic-primary text-white text-sm font-bold">পরিবর্তন সংরক্ষণ করুন</button>
+            <button onclick="Services.saveProfileSettings()" class="w-full py-2.5 rounded bg-[#006A4E] text-white text-sm font-bold">পরিবর্তন সংরক্ষণ করুন</button>
           </div>
         </div>
 
-        <div class="lg:col-span-7 p-6 rounded-2xl bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] shadow-soft space-y-3">
+        <div class="lg:col-span-7 p-6 rounded bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] space-y-3">
           <h3 class="font-bold text-base">আমার অভিযোগের ইতিহাস</h3>
           <div id="profileComplaintsBox" class="space-y-2.5"></div>
         </div>
@@ -941,14 +962,14 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="pt-6 pb-4 border-t border-gray-200 dark:border-[#24302B] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+    <footer class="pt-6 pb-4 border-t border-[#D9DDD9] dark:border-[#2B3330] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#525A55] dark:text-[#9CA3AF]">
       <p data-i18n="footerNote">জাতীয় জরুরি সেবা ৯৯৯ · তথ্য বাতায়ন ৩৩৩ · দুদক ১০৬ · ভোক্তা অধিকার ১৬১২১</p>
-      <p class="font-medium">নাগরিকবন্ধু · বাংলাদেশ</p>
+      <p class="font-semibold">নাগরিকবন্ধু · বাংলাদেশ</p>
     </footer>
   </main>
 
   <!-- MOBILE BOTTOM NAVIGATION BAR -->
-  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#161D1A]/95 backdrop-blur-sm border-t border-gray-200 dark:border-[#24302B] pb-safe" aria-label="Mobile Navigation">
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-[#181D1B] border-t border-[#D9DDD9] dark:border-[#2B3330] pb-safe" aria-label="Mobile Navigation">
     <div class="grid grid-cols-5">
       <button data-nav="home" onclick="App.switchTab('home')" class="mobile-nav-btn is-active"><span data-i18n="navHome">হোম</span></button>
       <button data-nav="services" onclick="App.switchTab('services')" class="mobile-nav-btn"><span data-i18n="navServices">সেবাসমূহ</span></button>
@@ -959,59 +980,59 @@
   </nav>
 
   <!-- EMERGENCY SOS MODAL -->
-  <div id="sosModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] rounded-2xl max-w-lg w-full p-6 shadow-dropdown space-y-4 max-h-[90vh] overflow-y-auto">
+  <div id="sosModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] rounded max-w-lg w-full p-6 shadow-dropdown space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-editorial text-xl font-bold text-red-600 dark:text-red-400">জরুরি SOS ডিসপ্যাচ</h3>
-        <button onclick="App.closeSosModal()" class="w-8 h-8 rounded-lg hover:bg-gray-100 dark:hover:bg-[#0E1311] font-bold">✕</button>
+        <h3 class="text-lg font-bold text-[#C81E1E] dark:text-red-400">জরুরি SOS ডিসপ্যাচ</h3>
+        <button onclick="App.closeSosModal()" class="w-8 h-8 rounded hover:bg-[#F4F5F4] dark:hover:bg-[#111413] font-bold">✕</button>
       </div>
       <div class="flex gap-2">
-        <input id="emergencyQueryInput" type="text" placeholder="যেমন: আগুন, অ্যাম্বুলেন্স, ঘুষ, গ্যাস লিকেজ..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-        <button onclick="Services.dispatchEmergency()" class="px-4 py-2.5 rounded-xl bg-red-600 text-white text-sm font-bold">খুঁজুন</button>
+        <input id="emergencyQueryInput" type="text" placeholder="যেমন: আগুন, অ্যাম্বুলেন্স, ঘুষ, গ্যাস লিকেজ..." class="flex-1 px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+        <button onclick="Services.dispatchEmergency()" class="px-4 py-2 rounded bg-[#C81E1E] text-white text-sm font-bold">খুঁজুন</button>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button onclick="Services.dispatchEmergency('police')" class="quick-chip">পুলিশ ৯৯৯</button>
-        <button onclick="Services.dispatchEmergency('fire')" class="quick-chip">ফায়ার ১৬১৬৩</button>
-        <button onclick="Services.dispatchEmergency('ambulance')" class="quick-chip">অ্যাম্বুলেন্স ১৬২৬৩</button>
-        <button onclick="Services.dispatchEmergency('gas')" class="quick-chip">গ্যাস ১৬৪৯৬</button>
-        <button onclick="Services.dispatchEmergency('bribe')" class="quick-chip">দুদক ১০৬</button>
+        <button onclick="Services.dispatchEmergency('police')" class="px-3 py-1.5 rounded border border-[#D9DDD9] dark:border-[#2B3330] text-xs font-semibold">পুলিশ ৯৯৯</button>
+        <button onclick="Services.dispatchEmergency('fire')" class="px-3 py-1.5 rounded border border-[#D9DDD9] dark:border-[#2B3330] text-xs font-semibold">ফায়ার ১৬১৬৩</button>
+        <button onclick="Services.dispatchEmergency('ambulance')" class="px-3 py-1.5 rounded border border-[#D9DDD9] dark:border-[#2B3330] text-xs font-semibold">অ্যাম্বুলেন্স ১৬২৬৩</button>
+        <button onclick="Services.dispatchEmergency('gas')" class="px-3 py-1.5 rounded border border-[#D9DDD9] dark:border-[#2B3330] text-xs font-semibold">গ্যাস ১৬৪৯৬</button>
+        <button onclick="Services.dispatchEmergency('bribe')" class="px-3 py-1.5 rounded border border-[#D9DDD9] dark:border-[#2B3330] text-xs font-semibold">দুদক ১০৬</button>
       </div>
-      <div id="dispatchResultPanel" class="hidden p-4 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200 dark:border-red-900 space-y-3">
+      <div id="dispatchResultPanel" class="hidden p-4 rounded bg-[#FEF2F2] dark:bg-red-950/30 border border-red-200 dark:border-red-900 space-y-3">
         <div>
-          <span id="dispUnitBadge" class="text-[11px] font-mono font-bold text-red-600"></span>
+          <span id="dispUnitBadge" class="text-[11px] font-mono font-bold text-[#C81E1E]"></span>
           <h4 id="dispUnitName" class="font-bold text-base"></h4>
-          <p id="dispUnitDesc" class="text-xs text-gray-600 dark:text-gray-300"></p>
+          <p id="dispUnitDesc" class="text-xs text-[#525A55] dark:text-[#B4BCB8]"></p>
         </div>
-        <ul id="dispChecklist" class="list-disc pl-5 text-xs space-y-1 text-gray-700 dark:text-gray-300"></ul>
+        <ul id="dispChecklist" class="list-disc pl-5 text-xs space-y-1 text-[#374151] dark:text-[#D1D5DB]"></ul>
         <div class="flex gap-2">
-          <a id="dispCallLink" href="tel:999" class="flex-1 text-center py-2.5 rounded-xl bg-red-600 text-white text-sm font-bold">কল করুন (<span id="dispCallNumber">999</span>)</a>
-          <a id="dispSmsLink" href="sms:999" class="px-4 py-2.5 rounded-xl bg-white dark:bg-[#161D1A] border border-gray-300 dark:border-[#24302B] text-sm font-semibold">SMS</a>
+          <a id="dispCallLink" href="tel:999" class="flex-1 text-center py-2 rounded bg-[#C81E1E] text-white text-sm font-bold">কল করুন (<span id="dispCallNumber">999</span>)</a>
+          <a id="dispSmsLink" href="sms:999" class="px-4 py-2 rounded bg-white dark:bg-[#181D1B] border border-[#C5CBC7] dark:border-[#2B3330] text-sm font-semibold">SMS</a>
         </div>
       </div>
     </div>
   </div>
 
   <!-- CITIZEN AUTH MODAL -->
-  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-[#161D1A] border border-gray-200 dark:border-[#24302B] rounded-2xl max-w-md w-full p-6 shadow-dropdown space-y-4">
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#181D1B] border border-[#D9DDD9] dark:border-[#2B3330] rounded max-w-md w-full p-6 shadow-dropdown space-y-4">
       <div class="flex items-center justify-between">
-        <h3 id="authModalTitle" class="font-editorial text-xl font-bold">নাগরিক লগইন</h3>
-        <button onclick="App.closeAuthModal()" class="w-8 h-8 rounded-lg hover:bg-gray-100 dark:hover:bg-[#0E1311] font-bold">✕</button>
+        <h3 id="authModalTitle" class="text-lg font-bold">নাগরিক লগইন</h3>
+        <button onclick="App.closeAuthModal()" class="w-8 h-8 rounded hover:bg-[#F4F5F4] dark:hover:bg-[#111413] font-bold">✕</button>
       </div>
       <form onsubmit="App.submitAuthForm(event)" class="space-y-3">
         <div id="authSignupFields" class="hidden space-y-3">
-          <input id="authName" type="text" placeholder="আপনার পূর্ণ নাম" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-          <select id="authDistrict" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm">
+          <input id="authName" type="text" placeholder="আপনার পূর্ণ নাম" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+          <select id="authDistrict" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm">
             <option>ঢাকা</option><option>চট্টগ্রাম</option><option>সিলেট</option><option>রাজশাহী</option><option>খুলনা</option><option>বরিশাল</option><option>রংপুর</option><option>ময়মনসিংহ</option>
           </select>
         </div>
-        <input id="authIdentifier" type="text" required placeholder="মোবাইল নম্বর (01XXXXXXXXX) অথবা ইমেইল" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-        <input id="authPassword" type="password" required minlength="6" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#24302B] bg-[#F6F7F5] dark:bg-[#0E1311] text-sm" />
-        <p id="errAuthGlobal" class="hidden text-xs text-red-600 font-semibold"></p>
-        <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-sm font-bold shadow-soft transition">লগইন করুন</button>
+        <input id="authIdentifier" type="text" required placeholder="মোবাইল নম্বর (01XXXXXXXXX) অথবা ইমেইল" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+        <input id="authPassword" type="password" required minlength="6" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" class="w-full px-3.5 py-2 rounded border border-[#C5CBC7] dark:border-[#2B3330] bg-[#F4F5F4] dark:bg-[#111413] text-sm" />
+        <p id="errAuthGlobal" class="hidden text-xs text-[#C81E1E] font-semibold"></p>
+        <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded bg-[#006A4E] hover:bg-[#00513B] text-white text-sm font-bold">লগইন করুন</button>
       </form>
       <div class="text-center pt-1">
-        <button id="authModeToggleBtn" type="button" onclick="App.toggleAuthMode()" class="text-xs font-semibold text-civic-primary dark:text-emerald-400 hover:underline">নতুন ব্যবহারকারী? অ্যাকাউন্ট তৈরি করুন</button>
+        <button id="authModeToggleBtn" type="button" onclick="App.toggleAuthMode()" class="text-xs font-semibold text-[#006A4E] dark:text-[#4ADE80] hover:underline">নতুন ব্যবহারকারী? অ্যাকাউন্ট তৈরি করুন</button>
       </div>
     </div>
   </div>
@@ -1022,11 +1043,7 @@
   <!-- KEYBOARD SHORTCUTS -->
   <script>
     document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (window.App?.switchTab) App.switchTab('home');
-        setTimeout(() => document.getElementById('heroSearchInput')?.focus(), 60);
-      } else if (e.key === 'Escape') {
+      if (e.key === 'Escape') {
         if (window.App?.closeSosModal) App.closeSosModal();
         if (window.App?.closeAuthModal) App.closeAuthModal();
       }
