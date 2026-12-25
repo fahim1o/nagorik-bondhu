@@ -1104,6 +1104,129 @@ const Services = {
     App.toast(isBn ? `অভিযোগ দাখিল হয়েছে (${tid}) · +৩০ পয়েন্ট` : `Complaint submitted (${tid}) · +30 pts`);
   },
 
+  getComplaintTrackingMeta(c) {
+    const isBn = Store.state.lang === 'bn';
+    const status = c.status || 'Submitted';
+    const lvl = c.emergencyLevel || 'Medium';
+
+    // Default SLA days based on AI emergency priority (unless admin set custom estimatedDays)
+    const defaultDays = lvl === 'Critical' ? 2 : lvl === 'High' ? 3 : lvl === 'Medium' ? 5 : 7;
+    const totalDays = Math.max(1, parseInt(c.estimatedDays, 10) || defaultDays);
+
+    let elapsed = 0;
+    if (c.date) {
+      const dt = new Date(c.date);
+      if (!isNaN(dt.getTime())) {
+        elapsed = Math.max(0, Math.floor((Date.now() - dt.getTime()) / (1000 * 60 * 60 * 24)));
+      }
+    }
+    const remaining = Math.max(0, totalDays - elapsed);
+
+    let step = 1;
+    let stageLabel = isBn ? 'দাখিলকৃত (দপ্তরে যাচাইয়ের অপেক্ষায়)' : 'Submitted (Awaiting Authority Review)';
+    if (status === 'Submitted' && c.adminRemark) {
+      step = 2;
+      stageLabel = isBn ? 'যাচাইকৃত ও দপ্তরে প্রেরিত' : 'Verified & Assigned to Department';
+    } else if (status === 'In Progress') {
+      step = 3;
+      stageLabel = isBn ? 'ফিল্ড টিম মাঠে কাজ করছে' : 'Field Team Working on Site';
+    } else if (status === 'Resolved') {
+      step = 4;
+      stageLabel = isBn ? 'সমাধান সম্পন্ন ও যাচাইকৃত' : 'Resolved & Verified';
+    } else if (status === 'Rejected') {
+      step = 0;
+      stageLabel = isBn ? 'বাতিল / পুনঃযাচাই প্রয়োজন' : 'Rejected / Needs Review';
+    }
+
+    let etaText = '';
+    if (status === 'Resolved') {
+      etaText = isBn ? '✅ নির্ধারিত সময়ের মধ্যে সমাধান সম্পন্ন' : '✅ Resolution Completed';
+    } else if (status === 'Rejected') {
+      etaText = isBn ? '❌ প্রশাসনের মন্তব্য দেখুন' : '❌ See official remark';
+    } else if (remaining === 0 && elapsed > 0) {
+      etaText = isBn
+        ? `⏳ আনুমানিক সময়: ${totalDays} দিন · আজই সমাধানের লক্ষ্য (অগ্রাধিকার)`
+        : `⏳ Est. ${totalDays} days · Due today (High Priority)`;
+    } else {
+      etaText = isBn
+        ? `⏳ আনুমানিক লাগবে: ${totalDays} দিন (বাকি ~${remaining || totalDays} দিন)`
+        : `⏳ Est. ${totalDays} days (~${remaining || totalDays}d remaining)`;
+    }
+
+    return { step, stageLabel, etaText, totalDays, remaining };
+  },
+
+  buildComplaintTrackerHtml(c) {
+    const isBn = Store.state.lang === 'bn';
+    const esc = Validator.escapeHtml;
+    const meta = this.getComplaintTrackingMeta(c);
+    const steps = isBn
+      ? ['দাখিল', 'যাচাই', 'কাজ চলমান', 'সমাধান']
+      : ['Submitted', 'Verified', 'In Progress', 'Resolved'];
+
+    if (meta.step === 0) {
+      return `
+        <div class="p-2.5 rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-[11px] font-bold text-civic-crimson dark:text-red-300">
+          ❌ ${esc(meta.stageLabel)}
+        </div>`;
+    }
+
+    return `
+      <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-1 text-[11px]">
+          <span class="font-bold text-slate-700 dark:text-slate-200">📍 ${isBn ? 'বর্তমান পর্যায়:' : 'Stage:'} <span class="text-civic-primary dark:text-emerald-400">${esc(meta.stageLabel)}</span></span>
+          <span class="font-mono font-bold ${meta.step === 4 ? 'text-civic-primary dark:text-emerald-400' : 'text-amber-700 dark:text-amber-300'}">${esc(meta.etaText)}</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          ${steps.map((st, idx) => {
+            const active = idx + 1 <= meta.step;
+            const current = idx + 1 === meta.step;
+            return `
+              <div class="text-center">
+                <div class="h-1.5 rounded-full ${active ? 'bg-civic-primary' : 'bg-slate-200 dark:bg-slate-800'} ${current && meta.step < 4 ? 'animate-pulse' : ''}"></div>
+                <span class="block text-[10px] mt-1 font-semibold ${active ? 'text-civic-primary dark:text-emerald-400' : 'text-slate-400'}">${st}</span>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  },
+
+  async trackComplaintById() {
+    const isBn = Store.state.lang === 'bn';
+    const esc = Validator.escapeHtml;
+    const raw = (document.getElementById('compTrackInput')?.value || '').trim().toUpperCase();
+    const out = document.getElementById('compTrackResult');
+    if (!out) return;
+    if (!raw) {
+      out.classList.add('hidden');
+      return App.toast(isBn ? 'অনুগ্রহ করে ট্র্যাকিং আইডি লিখুন।' : 'Please enter a Tracking ID.', 'warn');
+    }
+
+    let rec = (Store.state.complaints || []).find(c => String(c.id).toUpperCase() === raw);
+    if (!rec && window.IS_FIREBASE_CONFIGURED && window.fbDb) {
+      try {
+        const doc = await window.fbDb.collection('complaints').doc(raw).get();
+        if (doc.exists) rec = { id: doc.id, ...doc.data() };
+      } catch (_) {}
+    }
+
+    if (!rec) {
+      out.className = 'p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-xs font-bold text-civic-crimson dark:text-red-300 flex items-center justify-between';
+      out.innerHTML = `<span>🔍 ${isBn ? `আইডি "${esc(raw)}" খুঁজে পাওয়া যায়নি।` : `Tracking ID "${esc(raw)}" not found.`}</span><button type="button" onclick="document.getElementById('compTrackResult').classList.add('hidden')" class="px-1.5">✕</button>`;
+      return;
+    }
+
+    out.className = 'p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 space-y-2';
+    out.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-mono text-xs font-extrabold text-civic-primary dark:text-emerald-300">📦 ${esc(rec.id)} · ${esc(rec.area)}, ${esc(rec.district)}</span>
+        <button type="button" onclick="document.getElementById('compTrackResult').classList.add('hidden')" class="text-xs font-bold text-slate-500">✕</button>
+      </div>
+      ${this.buildComplaintTrackerHtml(rec)}
+      ${rec.adminRemark ? `<p class="text-xs text-slate-700 dark:text-slate-300"><strong>${isBn ? 'প্রশাসনের মন্তব্য:' : 'Official Remark:'}</strong> ${esc(rec.adminRemark)}</p>` : ''}
+    `;
+  },
+
   renderMyComplaintsList() {
     const isBn = Store.state.lang === 'bn';
     const esc = Validator.escapeHtml;
@@ -1152,6 +1275,7 @@ const Services = {
           </div>
         </div>
         <p class="font-bold text-sm">${esc(c.area)}, ${esc(c.district)} — <span class="font-normal text-slate-500">${esc(c.department)}</span></p>
+        ${this.buildComplaintTrackerHtml(c)}
         <p class="text-xs text-slate-600 dark:text-slate-400 whitespace-pre-line line-clamp-3">${esc(c.draft)}</p>
         ${(c.photoData || c.afterPhotoData) ? `
           <div class="grid ${c.photoData && c.afterPhotoData ? 'grid-cols-2' : 'grid-cols-1'} gap-2 pt-1">

@@ -271,6 +271,7 @@ const FULL_BN_TO_EN = {
   "দোকানে চাওয়া দাম (টাকা)": "Shop Asked Price (BDT)",
   "বাজার / দোকানের নাম ও এলাকা": "Market / Shop Name & Area",
   "🚨 ১ ক্লিকে ভোক্তা অধিকার (১৬১২১) অভিযোগ করুন": "🚨 1-Click Report to DNCRP (16121)",
+  "🔍 ট্র্যাক": "🔍 Track",
   "🚌 BRTA বাস ভাড়া যাচাইকারী": "🚌 BRTA Bus Fare Verifier",
   "ঢাকা ও চট্টগ্রাম মহানগর (৳২.৪২ / কি.মি.)": "Dhaka & Chattogram Metro (BDT 2.42 / km)",
   "দূরপাল্লার বাস (৳২.১২ / কি.মি.)": "Long-Distance Bus (BDT 2.12 / km)",
@@ -313,6 +314,7 @@ const FULL_BN_TO_EN = {
 };
 
 const FULL_BN_PLACEHOLDERS = {
+  "ট্র্যাকিং আইডি দিন (যেমন: NB-2026-5020)": "Enter Tracking ID (e.g. NB-2026-5020)",
   "সমস্যার সংক্ষিপ্ত শিরোনাম": "Short issue title",
   "আয়তন (বর্গফুট)": "Area (Sq.Ft)",
   "সাইনবোর্ড (বর্গফুট)": "Signboard (Sq.Ft)",

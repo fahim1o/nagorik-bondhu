@@ -467,6 +467,7 @@ const AdminApp = {
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
           <input id="rm-${esc(c.id)}" type="text" value="${esc(c.adminRemark || '')}" placeholder="Official remark visible to citizen..." class="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs" />
+          <input id="eta-${esc(c.id)}" type="number" min="1" max="30" value="${c.estimatedDays || ''}" placeholder="Est. Days" title="Estimated days to resolve" class="w-24 px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono" />
           <button onclick="AdminApp.saveComplaintUpdate('${esc(c.id)}')" class="px-4 py-2 rounded-lg bg-civic-primary hover:bg-civic-dark text-white text-xs font-bold shrink-0">Save Update</button>
           <button onclick="AdminApp.deleteDoc('complaints', '${esc(c.id)}')" class="px-3 py-2 rounded-lg border border-red-300 dark:border-red-900 text-civic-crimson text-xs font-bold shrink-0">Delete</button>
         </div>
@@ -526,6 +527,10 @@ const AdminApp = {
         updatedAt: new Date().toISOString(),
         reviewedBy: this.profile.email
       };
+      const etaVal = parseInt(document.getElementById(`eta-${id}`)?.value || '', 10);
+      if (!isNaN(etaVal) && etaVal >= 1 && etaVal <= 30) {
+        payload.estimatedDays = etaVal;
+      }
       if (this.pendingAfterPhotos[id]) {
         payload.afterPhotoData = this.pendingAfterPhotos[id];
       }

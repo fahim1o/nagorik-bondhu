@@ -174,11 +174,6 @@
           </div>
         </button>
 
-        <button onclick="App.switchTab('market')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
-          <span class="text-2xl">🛒</span>
-          <h3 data-i18n="cardMarketTitle" class="font-bold text-base">বাজারদর ও সিন্ডিকেট রিপোর্ট</h3>
-          <p data-i18n="cardMarketDesc" class="text-xs text-slate-500">চাল, ডাল, তেল, পেঁয়াজ, ডিমের সরকারি/TCB দাম যাচাই ও ১ ক্লিকে ১৬১২১ অভিযোগ।</p>
-        </button>
         <button onclick="App.switchTab('leaderboard')" class="service-card text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
           <span class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-xl flex items-center justify-center shrink-0">🏆</span>
           <div>
@@ -251,6 +246,11 @@
           <span class="text-2xl">🚌</span>
           <h3 data-i18n="cardCommuteTitle" class="font-bold text-base">বাস ভাড়া ও নিরাপদ যাত্রা</h3>
           <p data-i18n="cardCommuteDesc" class="text-xs text-slate-500">BRTA আনুষ্ঠানিক ভাড়া যাচাই ও GPS লোকেশন SOS SMS।</p>
+        </button>
+        <button onclick="App.switchTab('market')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+          <span class="text-2xl">🛒</span>
+          <h3 data-i18n="cardMarketTitle" class="font-bold text-base">বাজারদর ও সিন্ডিকেট রিপোর্ট</h3>
+          <p data-i18n="cardMarketDesc" class="text-xs text-slate-500">চাল, ডাল, তেল, পেঁয়াজ, ডিমের সরকারি/TCB দাম যাচাই ও ১ ক্লিকে ১৬১২১ অভিযোগ।</p>
         </button>
         <button onclick="App.switchTab('leaderboard')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
           <span class="text-2xl">🏆</span>
@@ -403,7 +403,12 @@
         <!-- Right: My Complaints + Quick Helpdesk -->
         <div class="lg:col-span-5 space-y-5">
           <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-3">
-            <h3 data-i18n="myComplaintsTitle" class="font-bold text-base">📋 আমার দাখিলকৃত অভিযোগ ও স্ট্যাটাস</h3>
+            <h3 data-i18n="myComplaintsTitle" class="font-bold text-base">📋 আমার দাখিলকৃত অভিযোগ ও লাইভ ট্র্যাকিং</h3>
+            <div class="flex gap-2">
+              <input id="compTrackInput" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();Services.trackComplaintById();}" placeholder="ট্র্যাকিং আইডি দিন (যেমন: NB-2026-5020)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono" />
+              <button type="button" onclick="Services.trackComplaintById()" class="px-3.5 py-2 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-xs font-bold shrink-0 transition">🔍 ট্র্যাক</button>
+            </div>
+            <div id="compTrackResult" class="hidden"></div>
             <div id="myComplaintsTrackList" class="space-y-3"></div>
           </div>
 

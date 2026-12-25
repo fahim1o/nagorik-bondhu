@@ -411,6 +411,7 @@ const App = {
             <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-200 dark:bg-slate-800">${Validator.escapeHtml(c.status)}</span>
           </div>
           <p class="font-semibold">${Validator.escapeHtml(c.area)}, ${Validator.escapeHtml(c.district)}</p>
+          ${typeof Services.buildComplaintTrackerHtml === 'function' ? Services.buildComplaintTrackerHtml(c) : ''}
           ${(c.photoData && c.afterPhotoData) ? `
             <div class="grid grid-cols-2 gap-2 pt-1">
               <div><span class="text-[10px] font-bold text-red-600">${isBn ? 'আগে (Before)' : 'Before'}</span><img src="${c.photoData}" class="h-20 w-full rounded-lg object-cover border cursor-pointer" onclick="window.open(this.src,'_blank')" /></div>
