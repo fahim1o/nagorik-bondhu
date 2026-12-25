@@ -1575,21 +1575,110 @@ const Services = {
     document.getElementById('rentOutputBox').classList.remove('hidden');
   },
 
-  applyBrtaPreset() {
-    const val = document.getElementById('brtaPreset')?.value || '';
-    if (!val) return;
-    const [rate, km] = val.split('|');
-    const cityEl = document.getElementById('brtaCity');
-    const kmEl = document.getElementById('brtaKm');
-    if (cityEl && rate) cityEl.value = rate;
-    if (kmEl && km) kmEl.value = km;
+  BD_PLACES: {
+    // Dhaka Metro & Suburbs
+    'ঢাকা': { lat: 23.8103, lng: 90.4125, metro: true },
+    'মিরপুর-১০': { lat: 23.8069, lng: 90.3687, metro: true },
+    'মিরপুর-১': { lat: 23.7956, lng: 90.3537, metro: true },
+    'মিরপুর-১২': { lat: 23.8283, lng: 90.3642, metro: true },
+    'ফার্মগেট': { lat: 23.7561, lng: 90.3872, metro: true },
+    'শাহবাগ': { lat: 23.7389, lng: 90.3958, metro: true },
+    'গুলিস্তান': { lat: 23.7250, lng: 90.4119, metro: true },
+    'মতিঝিল': { lat: 23.7330, lng: 90.4172, metro: true },
+    'উত্তরা': { lat: 23.8759, lng: 90.3795, metro: true },
+    'এয়ারপোর্ট': { lat: 23.8513, lng: 90.4080, metro: true },
+    'মহাখালী': { lat: 23.7776, lng: 90.4054, metro: true },
+    'গুলশান': { lat: 23.7925, lng: 90.4078, metro: true },
+    'বনানী': { lat: 23.7937, lng: 90.4066, metro: true },
+    'বাড্ডা': { lat: 23.7805, lng: 90.4267, metro: true },
+    'রামপুরা': { lat: 23.7612, lng: 90.4208, metro: true },
+    'ধানমন্ডি': { lat: 23.7461, lng: 90.3742, metro: true },
+    'মোহাম্মদপুর': { lat: 23.7662, lng: 90.3589, metro: true },
+    'গাবতলী': { lat: 23.7837, lng: 90.3442, metro: true },
+    'সায়দাবাদ': { lat: 23.7161, lng: 90.4292, metro: true },
+    'যাত্রাবাড়ী': { lat: 23.7104, lng: 90.4349, metro: true },
+    'সাভার': { lat: 23.8583, lng: 90.2667, metro: true },
+    'আশুলিয়া': { lat: 23.8975, lng: 90.3210, metro: true },
+    'গাজীপুর': { lat: 23.9999, lng: 90.4203, metro: false },
+    'নারায়ণগঞ্জ': { lat: 23.6238, lng: 90.5000, metro: false },
+    // Major Bangladesh Districts (All Divisions)
+    'চট্টগ্রাম': { lat: 22.3569, lng: 91.7832, metro: false },
+    'কক্সবাজার': { lat: 21.4272, lng: 92.0058, metro: false },
+    'সিলেট': { lat: 24.8949, lng: 91.8687, metro: false },
+    'রাজশাহী': { lat: 24.3745, lng: 88.6042, metro: false },
+    'খুলনা': { lat: 22.8456, lng: 89.5403, metro: false },
+    'বরিশাল': { lat: 22.7010, lng: 90.3535, metro: false },
+    'রংপুর': { lat: 25.7439, lng: 89.2752, metro: false },
+    'ময়মনসিংহ': { lat: 24.7471, lng: 90.4203, metro: false },
+    'কুমিল্লা': { lat: 23.4607, lng: 91.1809, metro: false },
+    'নোয়াখালী': { lat: 22.8696, lng: 91.0994, metro: false },
+    'ফেনী': { lat: 23.0159, lng: 91.3976, metro: false },
+    'বগুড়া': { lat: 24.8465, lng: 89.3773, metro: false },
+    'যশোর': { lat: 23.1634, lng: 89.2182, metro: false },
+    'দিনাজপুর': { lat: 25.6279, lng: 88.6332, metro: false },
+    'টাঙ্গাইল': { lat: 24.2513, lng: 89.9167, metro: false },
+    'ফরিদপুর': { lat: 23.6070, lng: 89.8429, metro: false },
+    'পাবনা': { lat: 24.0064, lng: 89.2372, metro: false },
+    'নরসিংদী': { lat: 23.9322, lng: 90.7151, metro: false },
+    'কিশোরগঞ্জ': { lat: 24.4449, lng: 90.7766, metro: false },
+    'ব্রাহ্মণবাড়িয়া': { lat: 23.9571, lng: 91.1119, metro: false },
+    'চাঁদপুর': { lat: 23.2333, lng: 90.6713, metro: false },
+    'কুষ্টিয়া': { lat: 23.9013, lng: 89.1205, metro: false },
+    'সাতক্ষীরা': { lat: 22.7185, lng: 89.0705, metro: false },
+    'সিরাজগঞ্জ': { lat: 24.4534, lng: 89.7007, metro: false },
+    'হবিগঞ্জ': { lat: 24.3740, lng: 91.4155, metro: false },
+    'মৌলভীবাজার': { lat: 24.4829, lng: 91.7774, metro: false },
+    'পটুয়াখালী': { lat: 22.3596, lng: 90.3299, metro: false },
+    'জামালপুর': { lat: 24.9375, lng: 89.9378, metro: false }
+  },
+
+  initBrtaPlacesDatalist() {
+    const dl = document.getElementById('bdPlacesList');
+    if (!dl || dl.children.length > 0) return;
+    dl.innerHTML = Object.keys(this.BD_PLACES).map(name => `<option value="${name}"></option>`).join('');
+  },
+
+  setQuickRoute(from, to) {
+    const fEl = document.getElementById('brtaFrom');
+    const tEl = document.getElementById('brtaTo');
+    if (fEl) fEl.value = from;
+    if (tEl) tEl.value = to;
+    this.onRoutePlaceInput();
+  },
+
+  swapBrtaRoute() {
+    const fEl = document.getElementById('brtaFrom');
+    const tEl = document.getElementById('brtaTo');
+    if (!fEl || !tEl) return;
+    const tmp = fEl.value;
+    fEl.value = tEl.value;
+    tEl.value = tmp;
+    this.onRoutePlaceInput();
+  },
+
+  onRoutePlaceInput() {
+    const from = (document.getElementById('brtaFrom')?.value || '').trim();
+    const to = (document.getElementById('brtaTo')?.value || '').trim();
+    const p1 = this.BD_PLACES[from];
+    const p2 = this.BD_PLACES[to];
+
+    if (p1 && p2 && from !== to) {
+      const straightKm = this.haversine(p1.lat, p1.lng, p2.lat, p2.lng) / 1000;
+      const roadFactor = (p1.metro && p2.metro) ? 1.28 : 1.24;
+      const estKm = Math.max(2, Math.round(straightKm * roadFactor));
+      const kmEl = document.getElementById('brtaKm');
+      const cityEl = document.getElementById('brtaCity');
+      if (kmEl) kmEl.value = estKm;
+      if (cityEl) cityEl.value = (p1.metro && p2.metro) ? '2.42' : '2.12';
+    }
     this.calcBrtaFare();
   },
 
   reportBusOvercharge(official, charged, diff, km) {
     const isBn = Store.state.lang === 'bn';
-    const presetVal = document.getElementById('brtaPreset')?.value || '';
-    const routeName = presetVal ? presetVal.split('|')[2] : `${km} কি.মি. রুট`;
+    const from = (document.getElementById('brtaFrom')?.value || '').trim();
+    const to = (document.getElementById('brtaTo')?.value || '').trim();
+    const routeName = (from && to) ? `${from} → ${to}` : `${km} কি.মি. রুট`;
     App.switchTab('complaints');
     const catEl = document.getElementById('compCategory');
     const descEl = document.getElementById('compDesc');
@@ -1604,10 +1693,13 @@ const Services = {
   },
 
   calcBrtaFare() {
+    this.initBrtaPlacesDatalist();
     const rate = parseFloat(document.getElementById('brtaCity')?.value) || 2.42;
     const km = Math.max(0, parseFloat(document.getElementById('brtaKm')?.value) || 0);
     const charged = Math.max(0, parseFloat(document.getElementById('brtaCharged')?.value) || 0);
     const halfPass = Boolean(document.getElementById('brtaHalfPass')?.checked);
+    const from = (document.getElementById('brtaFrom')?.value || '').trim();
+    const to = (document.getElementById('brtaTo')?.value || '').trim();
     const minFare = rate === 2.32 ? 8 : 10;
 
     let official = Math.max(minFare, Math.round(km * rate));
@@ -1615,26 +1707,36 @@ const Services = {
     const diff = charged - official;
     const isBn = Store.state.lang === 'bn';
 
-    // Load saved trusted SOS contact if input is empty
+    const pill = document.getElementById('brtaRouteTypePill');
+    if (pill) {
+      pill.textContent = rate === 2.12
+        ? (isBn ? '🛣️ দূরপাল্লার রুট' : '🛣️ Inter-District')
+        : (isBn ? '🏙️ মহানগর রুট' : '🏙️ Metro Route');
+    }
+
     const sosInp = document.getElementById('sosContact');
     if (sosInp && !sosInp.value && Store.state.trustedSosContact) {
       sosInp.value = Store.state.trustedSosContact;
     }
 
+    const routeLabel = (from && to) ? `${Validator.escapeHtml(from)} → ${Validator.escapeHtml(to)}` : (isBn ? 'নির্বাচিত রুট' : 'Selected Route');
     const box = document.getElementById('brtaResultBox');
     if (!box) return;
     box.innerHTML = `
-      <div class="flex items-center justify-between gap-2">
-        <p class="font-bold text-sm">${isBn ? 'BRTA নির্ধারিত আনুষ্ঠানিক ভাড়া' : 'BRTA Official Fare'}${halfPass ? (isBn ? ' (হাফ পাস)' : ' (Half Pass)') : ''}:</p>
-        <span class="font-mono text-lg font-extrabold text-civic-primary dark:text-emerald-400">৳${official}</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/80 dark:border-slate-800">
+        <div>
+          <p class="text-xs text-slate-500 font-semibold">${routeLabel} · <span class="font-mono">${km} ${isBn ? 'কি.মি.' : 'km'}</span></p>
+          <p class="font-bold text-sm mt-0.5">${isBn ? 'BRTA নির্ধারিত আনুষ্ঠানিক ভাড়া' : 'BRTA Official Fare'}${halfPass ? (isBn ? ' (হাফ পাস)' : ' (Half Pass)') : ''}</p>
+        </div>
+        <span class="font-mono text-2xl font-extrabold text-civic-primary dark:text-emerald-400">৳${official}</span>
       </div>
       <p class="text-xs sm:text-sm ${diff > 0 ? 'text-civic-crimson font-bold' : 'text-civic-primary font-semibold'}">
         ${diff > 0
-          ? (isBn ? `⚠️ অতিরিক্ত আদায়: ৳${diff} — ভোক্তা অধিকার (১৬১২১) বা BRTA (১৬১০৭)-তে অভিযোগ করুন।` : `⚠️ Overcharged by BDT ${diff} — Report to DNCRP (16121) or BRTA (16107).`)
-          : (isBn ? '✅ ভাড়া সরকারি নির্ধারিত সীমার মধ্যে আছে।' : '✅ Fare is within the official BRTA limit.')}
+          ? (isBn ? `⚠️ আপনার থেকে ৳${diff} বেশি নেওয়া হয়েছে! ভোক্তা অধিকার (১৬১২১) বা BRTA (১৬১০৭)-তে অভিযোগ করতে পারেন।` : `⚠️ Overcharged by BDT ${diff}! Report to DNCRP (16121) or BRTA (16107).`)
+          : (isBn ? '✅ ভাড়া সরকারি নির্ধারিত সীমার মধ্যেই আছে।' : '✅ Fare is within the official BRTA limit.')}
       </p>
       ${diff > 0 ? `
-        <div class="pt-2 flex flex-wrap items-center gap-2">
+        <div class="pt-1 flex flex-wrap items-center gap-2">
           <button type="button" onclick="Services.reportBusOvercharge(${official}, ${charged}, ${diff}, ${km})" class="px-3 py-1.5 rounded-lg bg-civic-crimson hover:bg-red-800 text-white text-xs font-bold transition">📝 ${isBn ? 'অভিযোগ ফর্মে রিপোর্ট করুন' : 'Report in Complaint Form'}</button>
           <a href="tel:16107" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono font-bold">📞 BRTA 16107</a>
           <a href="tel:16121" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono font-bold">📞 16121</a>
