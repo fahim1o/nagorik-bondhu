@@ -183,6 +183,8 @@ const Chatbot = {
 
   _cachedVoices: [],
   _isSpeaking: false,
+  _activeAudio: null,
+  _ttsQueueCancelled: false,
 
   loadVoices() {
     if (!('speechSynthesis' in window)) return [];
@@ -191,43 +193,53 @@ const Chatbot = {
     return this._cachedVoices;
   },
 
-  pickHumanVoice(preferBangla) {
-    const voices = this.loadVoices();
-    if (!voices.length) return null;
-
-    if (preferBangla) {
-      const bnVoices = voices.filter(v => /^bn/i.test(v.lang) || /bengali|bangla/i.test(v.name));
-      // 1. Prioritize Natural / Neural / Online / Google Bangla (Bangladesh first, then India)
-      const best =
-        bnVoices.find(v => /bn[-_]?bd/i.test(v.lang) && /natural|neural|online|google|nabanita|pradeep/i.test(v.name)) ||
-        bnVoices.find(v => /natural|neural|online|google|tanishaa|bashkar/i.test(v.name)) ||
-        bnVoices.find(v => /bn[-_]?bd/i.test(v.lang)) ||
-        bnVoices[0];
-      if (best) return best;
-    } else {
-      const enVoices = voices.filter(v => /^en/i.test(v.lang));
-      const best =
-        enVoices.find(v => /natural|neural|online|google/i.test(v.name) && /en[-_]?us|en[-_]?gb/i.test(v.lang)) ||
-        enVoices.find(v => /google|natural|samantha|aria|jenny/i.test(v.name)) ||
-        enVoices[0];
-      if (best) return best;
+  stopSpeaking() {
+    this._ttsQueueCancelled = true;
+    this._isSpeaking = false;
+    if (this._activeAudio) {
+      try {
+        this._activeAudio.pause();
+        this._activeAudio.currentTime = 0;
+      } catch (_) {}
+      this._activeAudio = null;
     }
-    return null;
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
   },
 
-  speakText(rawText) {
-    if (!('speechSynthesis' in window)) {
-      return App.toast('Voice playback not supported in this browser.', 'warn');
+  chunkTextForTts(text, maxLen = 175) {
+    const parts = text.split(/(?<=[।.!?\n])\s+/);
+    const chunks = [];
+    let current = '';
+    for (const p of parts) {
+      const s = p.trim();
+      if (!s) continue;
+      if ((current + ' ' + s).trim().length <= maxLen) {
+        current = (current + ' ' + s).trim();
+      } else {
+        if (current) chunks.push(current);
+        if (s.length <= maxLen) {
+          current = s;
+        } else {
+          for (let i = 0; i < s.length; i += maxLen) {
+            chunks.push(s.slice(i, i + maxLen));
+          }
+          current = '';
+        }
+      }
     }
+    if (current) chunks.push(current);
+    return chunks;
+  },
 
-    // Toggle stop if already speaking
-    if (this._isSpeaking || window.speechSynthesis.speaking) {
-      window.speechSynthesis.cancel();
-      this._isSpeaking = false;
+  async speakText(rawText) {
+    // Toggle stop if already playing
+    if (this._isSpeaking) {
+      this.stopSpeaking();
       return;
     }
 
-    // Strip markdown, emojis, URLs, and extra symbols so it sounds like natural human speech
     const clean = String(rawText || '')
       .replace(/https?:\/\/\S+/gi, '')
       .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
@@ -236,24 +248,45 @@ const Chatbot = {
       .trim();
     if (!clean) return;
 
-    const isBanglaText = /[\u0980-\u09FF]/.test(clean) || (Store.state?.lang || 'bn') === 'bn';
-    const utter = new SpeechSynthesisUtterance(clean);
-    utter.lang = isBanglaText ? 'bn-BD' : 'en-US';
-    utter.rate = isBanglaText ? 0.95 : 0.98;
-    utter.pitch = 1.0;
+    const isBangla = /[\u0980-\u09FF]/.test(clean);
+    const tl = isBangla ? 'bn' : 'en';
+    const chunks = this.chunkTextForTts(clean, 175);
 
-    const chosen = this.pickHumanVoice(isBanglaText);
-    if (chosen) {
-      utter.voice = chosen;
-      utter.lang = chosen.lang;
+    this._ttsQueueCancelled = false;
+    this._isSpeaking = true;
+
+    try {
+      for (const chunk of chunks) {
+        if (this._ttsQueueCancelled) break;
+        const url = `/api/tts?tl=${tl}&q=${encodeURIComponent(chunk)}`;
+        await new Promise((resolve, reject) => {
+          const audio = new Audio(url);
+          this._activeAudio = audio;
+          audio.playbackRate = 1.02;
+          audio.onended = () => resolve();
+          audio.onerror = () => reject(new Error('Audio playback failed'));
+          audio.play().catch(reject);
+        });
+      }
+      this._isSpeaking = false;
+      this._activeAudio = null;
+      return;
+    } catch (_) {
+      this._activeAudio = null;
     }
 
-    utter.onstart = () => { this._isSpeaking = true; };
-    utter.onend = () => { this._isSpeaking = false; };
-    utter.onerror = () => { this._isSpeaking = false; };
-
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utter);
+    // Fallback to browser speechSynthesis only if /api/tts fails
+    if (!this._ttsQueueCancelled && 'speechSynthesis' in window) {
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = isBangla ? 'bn-BD' : 'en-US';
+      utter.rate = 0.95;
+      utter.onend = () => { this._isSpeaking = false; };
+      utter.onerror = () => { this._isSpeaking = false; };
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    } else {
+      this._isSpeaking = false;
+    }
   },
 
   copyText(rawText) {
