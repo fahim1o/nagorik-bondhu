@@ -1577,65 +1577,118 @@ const Services = {
 
   BD_PLACES: {
     // Dhaka Metro & Suburbs
-    'ঢাকা': { lat: 23.8103, lng: 90.4125, metro: true },
-    'মিরপুর-১০': { lat: 23.8069, lng: 90.3687, metro: true },
-    'মিরপুর-১': { lat: 23.7956, lng: 90.3537, metro: true },
-    'মিরপুর-১২': { lat: 23.8283, lng: 90.3642, metro: true },
-    'ফার্মগেট': { lat: 23.7561, lng: 90.3872, metro: true },
-    'শাহবাগ': { lat: 23.7389, lng: 90.3958, metro: true },
-    'গুলিস্তান': { lat: 23.7250, lng: 90.4119, metro: true },
-    'মতিঝিল': { lat: 23.7330, lng: 90.4172, metro: true },
-    'উত্তরা': { lat: 23.8759, lng: 90.3795, metro: true },
-    'এয়ারপোর্ট': { lat: 23.8513, lng: 90.4080, metro: true },
-    'মহাখালী': { lat: 23.7776, lng: 90.4054, metro: true },
-    'গুলশান': { lat: 23.7925, lng: 90.4078, metro: true },
-    'বনানী': { lat: 23.7937, lng: 90.4066, metro: true },
-    'বাড্ডা': { lat: 23.7805, lng: 90.4267, metro: true },
-    'রামপুরা': { lat: 23.7612, lng: 90.4208, metro: true },
-    'ধানমন্ডি': { lat: 23.7461, lng: 90.3742, metro: true },
-    'মোহাম্মদপুর': { lat: 23.7662, lng: 90.3589, metro: true },
-    'গাবতলী': { lat: 23.7837, lng: 90.3442, metro: true },
-    'সায়দাবাদ': { lat: 23.7161, lng: 90.4292, metro: true },
-    'যাত্রাবাড়ী': { lat: 23.7104, lng: 90.4349, metro: true },
-    'সাভার': { lat: 23.8583, lng: 90.2667, metro: true },
-    'আশুলিয়া': { lat: 23.8975, lng: 90.3210, metro: true },
-    'গাজীপুর': { lat: 23.9999, lng: 90.4203, metro: false },
-    'নারায়ণগঞ্জ': { lat: 23.6238, lng: 90.5000, metro: false },
+    'ঢাকা': { en: 'Dhaka', aliases: 'dhaka dhk', lat: 23.8103, lng: 90.4125, metro: true },
+    'মিরপুর-১০': { en: 'Mirpur-10', aliases: 'mirpur 10 mirpur10', lat: 23.8069, lng: 90.3687, metro: true },
+    'মিরপুর-১': { en: 'Mirpur-1', aliases: 'mirpur 1 mirpur1', lat: 23.7956, lng: 90.3537, metro: true },
+    'মিরপুর-১২': { en: 'Mirpur-12', aliases: 'mirpur 12 mirpur12 pallabi', lat: 23.8283, lng: 90.3642, metro: true },
+    'ফার্মগেট': { en: 'Farmgate', aliases: 'farmgate farm gate', lat: 23.7561, lng: 90.3872, metro: true },
+    'শাহবাগ': { en: 'Shahbagh', aliases: 'shahbag shahbagh du', lat: 23.7389, lng: 90.3958, metro: true },
+    'গুলিস্তান': { en: 'Gulistan', aliases: 'gulistan', lat: 23.7250, lng: 90.4119, metro: true },
+    'মতিঝিল': { en: 'Motijheel', aliases: 'motijheel motijhil', lat: 23.7330, lng: 90.4172, metro: true },
+    'উত্তরা': { en: 'Uttara', aliases: 'uttara abdullahpur azampur', lat: 23.8759, lng: 90.3795, metro: true },
+    'এয়ারপোর্ট': { en: 'Airport', aliases: 'airport bimanbondor', lat: 23.8513, lng: 90.4080, metro: true },
+    'মহাখালী': { en: 'Mohakhali', aliases: 'mohakhali', lat: 23.7776, lng: 90.4054, metro: true },
+    'গুলশান': { en: 'Gulshan', aliases: 'gulshan', lat: 23.7925, lng: 90.4078, metro: true },
+    'বনানী': { en: 'Banani', aliases: 'banani', lat: 23.7937, lng: 90.4066, metro: true },
+    'বাড্ডা': { en: 'Badda', aliases: 'badda rampura', lat: 23.7805, lng: 90.4267, metro: true },
+    'রামপুরা': { en: 'Rampura', aliases: 'rampura banasree', lat: 23.7612, lng: 90.4208, metro: true },
+    'ধানমন্ডি': { en: 'Dhanmondi', aliases: 'dhanmondi dmd science lab', lat: 23.7461, lng: 90.3742, metro: true },
+    'মোহাম্মদপুর': { en: 'Mohammadpur', aliases: 'mohammadpur mdpur', lat: 23.7662, lng: 90.3589, metro: true },
+    'গাবতলী': { en: 'Gabtoli', aliases: 'gabtoli gabtali', lat: 23.7837, lng: 90.3442, metro: true },
+    'সায়দাবাদ': { en: 'Sayedabad', aliases: 'sayedabad saidabad', lat: 23.7161, lng: 90.4292, metro: true },
+    'যাত্রাবাড়ী': { en: 'Jatrabari', aliases: 'jatrabari', lat: 23.7104, lng: 90.4349, metro: true },
+    'সাভার': { en: 'Savar', aliases: 'savar hemayetpur', lat: 23.8583, lng: 90.2667, metro: true },
+    'আশুলিয়া': { en: 'Ashulia', aliases: 'ashulia baipail zirani', lat: 23.8975, lng: 90.3210, metro: true },
+    'গাজীপুর': { en: 'Gazipur', aliases: 'gazipur tongi joydebpur', lat: 23.9999, lng: 90.4203, metro: false },
+    'নারায়ণগঞ্জ': { en: 'Narayanganj', aliases: 'narayanganj chashara', lat: 23.6238, lng: 90.5000, metro: false },
     // Major Bangladesh Districts (All Divisions)
-    'চট্টগ্রাম': { lat: 22.3569, lng: 91.7832, metro: false },
-    'কক্সবাজার': { lat: 21.4272, lng: 92.0058, metro: false },
-    'সিলেট': { lat: 24.8949, lng: 91.8687, metro: false },
-    'রাজশাহী': { lat: 24.3745, lng: 88.6042, metro: false },
-    'খুলনা': { lat: 22.8456, lng: 89.5403, metro: false },
-    'বরিশাল': { lat: 22.7010, lng: 90.3535, metro: false },
-    'রংপুর': { lat: 25.7439, lng: 89.2752, metro: false },
-    'ময়মনসিংহ': { lat: 24.7471, lng: 90.4203, metro: false },
-    'কুমিল্লা': { lat: 23.4607, lng: 91.1809, metro: false },
-    'নোয়াখালী': { lat: 22.8696, lng: 91.0994, metro: false },
-    'ফেনী': { lat: 23.0159, lng: 91.3976, metro: false },
-    'বগুড়া': { lat: 24.8465, lng: 89.3773, metro: false },
-    'যশোর': { lat: 23.1634, lng: 89.2182, metro: false },
-    'দিনাজপুর': { lat: 25.6279, lng: 88.6332, metro: false },
-    'টাঙ্গাইল': { lat: 24.2513, lng: 89.9167, metro: false },
-    'ফরিদপুর': { lat: 23.6070, lng: 89.8429, metro: false },
-    'পাবনা': { lat: 24.0064, lng: 89.2372, metro: false },
-    'নরসিংদী': { lat: 23.9322, lng: 90.7151, metro: false },
-    'কিশোরগঞ্জ': { lat: 24.4449, lng: 90.7766, metro: false },
-    'ব্রাহ্মণবাড়িয়া': { lat: 23.9571, lng: 91.1119, metro: false },
-    'চাঁদপুর': { lat: 23.2333, lng: 90.6713, metro: false },
-    'কুষ্টিয়া': { lat: 23.9013, lng: 89.1205, metro: false },
-    'সাতক্ষীরা': { lat: 22.7185, lng: 89.0705, metro: false },
-    'সিরাজগঞ্জ': { lat: 24.4534, lng: 89.7007, metro: false },
-    'হবিগঞ্জ': { lat: 24.3740, lng: 91.4155, metro: false },
-    'মৌলভীবাজার': { lat: 24.4829, lng: 91.7774, metro: false },
-    'পটুয়াখালী': { lat: 22.3596, lng: 90.3299, metro: false },
-    'জামালপুর': { lat: 24.9375, lng: 89.9378, metro: false }
+    'চট্টগ্রাম': { en: 'Chattogram', aliases: 'chattogram chittagong ctg', lat: 22.3569, lng: 91.7832, metro: false },
+    'কক্সবাজার': { en: "Cox's Bazar", aliases: 'cox coxs bazar coxsbazar', lat: 21.4272, lng: 92.0058, metro: false },
+    'সিলেট': { en: 'Sylhet', aliases: 'sylhet', lat: 24.8949, lng: 91.8687, metro: false },
+    'রাজশাহী': { en: 'Rajshahi', aliases: 'rajshahi raj', lat: 24.3745, lng: 88.6042, metro: false },
+    'খুলনা': { en: 'Khulna', aliases: 'khulna', lat: 22.8456, lng: 89.5403, metro: false },
+    'বরিশাল': { en: 'Barishal', aliases: 'barishal barisal', lat: 22.7010, lng: 90.3535, metro: false },
+    'রংপুর': { en: 'Rangpur', aliases: 'rangpur', lat: 25.7439, lng: 89.2752, metro: false },
+    'ময়মনসিংহ': { en: 'Mymensingh', aliases: 'mymensingh', lat: 24.7471, lng: 90.4203, metro: false },
+    'কুমিল্লা': { en: 'Cumilla', aliases: 'cumilla comilla', lat: 23.4607, lng: 91.1809, metro: false },
+    'নোয়াখালী': { en: 'Noakhali', aliases: 'noakhali maijdee sonaimuri', lat: 22.8696, lng: 91.0994, metro: false },
+    'ফেনী': { en: 'Feni', aliases: 'feni', lat: 23.0159, lng: 91.3976, metro: false },
+    'বগুড়া': { en: 'Bogura', aliases: 'bogura bogra', lat: 24.8465, lng: 89.3773, metro: false },
+    'যশোর': { en: 'Jashore', aliases: 'jashore jessore', lat: 23.1634, lng: 89.2182, metro: false },
+    'দিনাজপুর': { en: 'Dinajpur', aliases: 'dinajpur', lat: 25.6279, lng: 88.6332, metro: false },
+    'টাঙ্গাইল': { en: 'Tangail', aliases: 'tangail', lat: 24.2513, lng: 89.9167, metro: false },
+    'ফরিদপুর': { en: 'Faridpur', aliases: 'faridpur', lat: 23.6070, lng: 89.8429, metro: false },
+    'পাবনা': { en: 'Pabna', aliases: 'pabna', lat: 24.0064, lng: 89.2372, metro: false },
+    'নরসিংদী': { en: 'Narsingdi', aliases: 'narsingdi', lat: 23.9322, lng: 90.7151, metro: false },
+    'কিশোরগঞ্জ': { en: 'Kishoreganj', aliases: 'kishoreganj', lat: 24.4449, lng: 90.7766, metro: false },
+    'ব্রাহ্মণবাড়িয়া': { en: 'Brahmanbaria', aliases: 'brahmanbaria bbaria', lat: 23.9571, lng: 91.1119, metro: false },
+    'চাঁদপুর': { en: 'Chandpur', aliases: 'chandpur', lat: 23.2333, lng: 90.6713, metro: false },
+    'কুষ্টিয়া': { en: 'Kushtia', aliases: 'kushtia', lat: 23.9013, lng: 89.1205, metro: false },
+    'সাতক্ষীরা': { en: 'Satkhira', aliases: 'satkhira', lat: 22.7185, lng: 89.0705, metro: false },
+    'সিরাজগঞ্জ': { en: 'Sirajganj', aliases: 'sirajganj', lat: 24.4534, lng: 89.7007, metro: false },
+    'হবিগঞ্জ': { en: 'Habiganj', aliases: 'habiganj', lat: 24.3740, lng: 91.4155, metro: false },
+    'মৌলভীবাজার': { en: 'Moulvibazar', aliases: 'moulvibazar srimangal', lat: 24.4829, lng: 91.7774, metro: false },
+    'পটুয়াখালী': { en: 'Patuakhali', aliases: 'patuakhali kuakata', lat: 22.3596, lng: 90.3299, metro: false },
+    'জামালপুর': { en: 'Jamalpur', aliases: 'jamalpur', lat: 24.9375, lng: 89.9378, metro: false }
   },
 
   initBrtaPlacesDatalist() {
-    const dl = document.getElementById('bdPlacesList');
-    if (!dl || dl.children.length > 0) return;
-    dl.innerHTML = Object.keys(this.BD_PLACES).map(name => `<option value="${name}"></option>`).join('');
+    // Replaced native datalist with instant bilingual custom autocomplete
+  },
+
+  findBdPlace(raw) {
+    const q = String(raw || '').trim().toLowerCase();
+    if (!q) return null;
+    if (this.BD_PLACES[raw.trim()]) return { key: raw.trim(), ...this.BD_PLACES[raw.trim()] };
+    for (const [bn, info] of Object.entries(this.BD_PLACES)) {
+      if (bn.toLowerCase() === q || info.en.toLowerCase() === q) return { key: bn, ...info };
+      if (info.aliases.split(' ').includes(q)) return { key: bn, ...info };
+    }
+    return null;
+  },
+
+  openPlaceSuggest(which) {
+    const inp = document.getElementById(which === 'from' ? 'brtaFrom' : 'brtaTo');
+    const box = document.getElementById(which === 'from' ? 'brtaFromSuggest' : 'brtaToSuggest');
+    if (!inp || !box) return;
+
+    const q = (inp.value || '').trim().toLowerCase();
+    const isBn = Store.state.lang === 'bn';
+    const esc = Validator.escapeHtml;
+
+    const entries = Object.entries(this.BD_PLACES).filter(([bn, info]) => {
+      if (!q) return true;
+      return bn.toLowerCase().includes(q) ||
+        info.en.toLowerCase().includes(q) ||
+        info.aliases.toLowerCase().includes(q);
+    }).slice(0, 10);
+
+    if (!entries.length) {
+      box.innerHTML = `<div class="px-3.5 py-2.5 text-xs text-slate-500">${isBn ? 'নিজের মতো জায়গার নাম ও দূরত্ব (কি.মি.) লিখে যাচাই করুন।' : 'Custom place — enter distance (km) below to calculate.'}</div>`;
+    } else {
+      box.innerHTML = entries.map(([bn, info]) => {
+        const display = isBn ? `${bn} (${info.en})` : `${info.en} (${bn})`;
+        const valToSet = isBn ? bn : info.en;
+        const safeVal = valToSet.replace(/'/g, "\'");
+        const tag = info.metro
+          ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 font-bold">${isBn ? 'মহানগর' : 'Metro'}</span>`
+          : `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">${isBn ? 'জেলা' : 'District'}</span>`;
+        return `<button type="button" onmousedown="Services.pickPlaceSuggest('${which}', '${safeVal}')" class="w-full text-left px-3.5 py-2 hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold transition"><span>${esc(display)}</span>${tag}</button>`;
+      }).join('');
+    }
+    box.classList.remove('hidden');
+  },
+
+  closePlaceSuggest(which) {
+    const box = document.getElementById(which === 'from' ? 'brtaFromSuggest' : 'brtaToSuggest');
+    if (box) box.classList.add('hidden');
+  },
+
+  pickPlaceSuggest(which, value) {
+    const inp = document.getElementById(which === 'from' ? 'brtaFrom' : 'brtaTo');
+    if (inp) inp.value = value;
+    this.closePlaceSuggest(which);
+    this.onRoutePlaceInput();
   },
 
   setQuickRoute(from, to) {
@@ -1643,6 +1696,8 @@ const Services = {
     const tEl = document.getElementById('brtaTo');
     if (fEl) fEl.value = from;
     if (tEl) tEl.value = to;
+    this.closePlaceSuggest('from');
+    this.closePlaceSuggest('to');
     this.onRoutePlaceInput();
   },
 
@@ -1656,13 +1711,14 @@ const Services = {
     this.onRoutePlaceInput();
   },
 
-  onRoutePlaceInput() {
+  onRoutePlaceInput(which = null) {
+    if (which) this.openPlaceSuggest(which);
     const from = (document.getElementById('brtaFrom')?.value || '').trim();
     const to = (document.getElementById('brtaTo')?.value || '').trim();
-    const p1 = this.BD_PLACES[from];
-    const p2 = this.BD_PLACES[to];
+    const p1 = this.findBdPlace(from);
+    const p2 = this.findBdPlace(to);
 
-    if (p1 && p2 && from !== to) {
+    if (p1 && p2 && p1.key !== p2.key) {
       const straightKm = this.haversine(p1.lat, p1.lng, p2.lat, p2.lng) / 1000;
       const roadFactor = (p1.metro && p2.metro) ? 1.28 : 1.24;
       const estKm = Math.max(2, Math.round(straightKm * roadFactor));

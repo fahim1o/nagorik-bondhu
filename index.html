@@ -762,20 +762,33 @@
             <span id="brtaRouteTypePill" class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold text-civic-primary dark:text-emerald-300">মহানগর রুট</span>
           </div>
 
-          <!-- From ⇄ To Human Route Picker (Type anything OR pick from all BD places) -->
+          <!-- From ⇄ To Human Route Picker (Custom Instant Bilingual Autocomplete) -->
           <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/90 dark:border-slate-800 space-y-2.5">
             <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2 items-end">
-              <div>
+              <div class="relative">
                 <label for="brtaFrom" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">🟢 কোথা থেকে (শুরু)</label>
-                <input id="brtaFrom" list="bdPlacesList" type="text" value="মিরপুর-১০" oninput="Services.onRoutePlaceInput()" placeholder="যেমন: মিরপুর-১০, ঢাকা, সাভার..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold" />
+                <input id="brtaFrom" type="text" autocomplete="off" value="মিরপুর-১০"
+                  onfocus="Services.openPlaceSuggest('from')"
+                  onclick="Services.openPlaceSuggest('from')"
+                  oninput="Services.onRoutePlaceInput('from')"
+                  onblur="setTimeout(() => Services.closePlaceSuggest('from'), 150)"
+                  placeholder="বাংলা বা English: Mirpur, Dhaka, Savar..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold" />
+                <div id="brtaFromSuggest" class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl divide-y divide-slate-100 dark:divide-slate-800"></div>
               </div>
               <button type="button" onclick="Services.swapBrtaRoute()" title="রুট অদল-বদল করুন" class="h-10 w-10 mx-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-civic-primary hover:text-civic-primary flex items-center justify-center text-base font-bold transition shadow-xs">⇄</button>
-              <div>
+              <div class="relative">
                 <label for="brtaTo" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">🔴 কোথায় যাবেন (গন্তব্য)</label>
-                <input id="brtaTo" list="bdPlacesList" type="text" value="ফার্মগেট" oninput="Services.onRoutePlaceInput()" placeholder="যেমন: ফার্মগেট, চট্টগ্রাম, নোয়াখালী..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold" />
+                <input id="brtaTo" type="text" autocomplete="off" value="ফার্মগেট"
+                  onfocus="Services.openPlaceSuggest('to')"
+                  onclick="Services.openPlaceSuggest('to')"
+                  oninput="Services.onRoutePlaceInput('to')"
+                  onblur="setTimeout(() => Services.closePlaceSuggest('to'), 150)"
+                  placeholder="বাংলা বা English: Farmgate, Ctg, Noakhali..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold" />
+                <div id="brtaToSuggest" class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 max-h-56 overflow-y-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl divide-y divide-slate-100 dark:divide-slate-800"></div>
               </div>
             </div>
-            <datalist id="bdPlacesList"></datalist>
 
             <!-- Quick Tap Popular Route Chips -->
             <div class="flex flex-wrap items-center gap-1.5 pt-1">
