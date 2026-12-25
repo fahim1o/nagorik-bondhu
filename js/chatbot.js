@@ -34,23 +34,23 @@ const Chatbot = {
     const root = document.createElement('div');
     root.id = 'bondhuChatRoot';
     root.innerHTML = `
-      <button id="bondhuChatFab" onclick="Chatbot.toggle()" aria-label="Open Bondhu AI Assistant"
+      <button id="bondhuChatFab" onclick="Chatbot.toggle()" aria-label="Open Nagorik AI Assistant"
         class="fixed bottom-20 lg:bottom-6 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-full bg-civic-primary hover:bg-civic-dark text-white font-bold text-sm shadow-xl border-2 border-white/20 transition transform hover:scale-105">
         <span class="relative flex h-2.5 w-2.5">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-200"></span>
         </span>
         <span>🤖</span>
-        <span id="bondhuFabLabel">বন্ধু AI</span>
+        <span id="bondhuFabLabel">নাগরিক AI</span>
       </button>
 
       <div id="bondhuChatPanel" class="hidden fixed bottom-24 lg:bottom-20 right-3 sm:right-5 z-50 w-[calc(100vw-1.5rem)] max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden" style="height:min(580px, 80vh);">
         <!-- Header -->
         <div class="px-4 py-3 bg-civic-primary text-white flex items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2.5">
-            <img src="/assets/logo.png" alt="Bondhu AI" class="w-8 h-8 rounded-xl object-contain bg-white/10 p-0.5 shrink-0" />
+            <img src="/assets/logo.png" alt="Nagorik AI" class="w-8 h-8 rounded-xl object-contain bg-white/10 p-0.5 shrink-0" />
             <div>
-              <p id="bondhuHeaderTitle" class="font-extrabold text-sm leading-tight">বন্ধু AI (Bondhu AI)</p>
+              <p id="bondhuHeaderTitle" class="font-extrabold text-sm leading-tight">নাগরিক AI (Nagorik AI)</p>
               <p id="bondhuHeaderSub" class="text-[11px] text-emerald-100 leading-tight">ভয়েস · ছবি · GPS · স্মার্ট চ্যাট</p>
             </div>
           </div>
@@ -147,8 +147,8 @@ const Chatbot = {
   syncLanguageUI() {
     const isBn = (Store.state?.lang || 'bn') === 'bn';
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-    set('bondhuFabLabel', isBn ? 'বন্ধু AI' : 'Bondhu AI');
-    set('bondhuHeaderTitle', isBn ? 'বন্ধু AI (Bondhu AI)' : 'Bondhu AI Assistant');
+    set('bondhuFabLabel', isBn ? 'নাগরিক AI' : 'Nagorik AI');
+    set('bondhuHeaderTitle', isBn ? 'নাগরিক AI (Nagorik AI)' : 'Nagorik AI Assistant');
     set('bondhuHeaderSub', isBn ? 'ভয়েস · ছবি · GPS · স্মার্ট চ্যাট' : 'Voice · Photo · GPS · Smart Chat');
     set('bondhuSendBtn', isBn ? 'পাঠান' : 'Send');
     set('bondhuVoiceStatus', isBn ? '🎤 শুনছি... কথা বলা শেষে ⏹️ ক্লিক করুন' : '🎤 Listening... Click ⏹️ when done');
@@ -170,8 +170,8 @@ const Chatbot = {
     const isBn = (Store.state?.lang || 'bn') === 'bn';
     this.appendBotMessage(
       isBn
-        ? 'হ্যালো! আমি **বন্ধু AI** 👋 আপনার সাথে স্বাভাবিকভাবে কথা বলতে, সরকারি সেবার তথ্য দিতে এবং 🎤 ভয়েস বা 📷 ছবির মাধ্যমে দ্রুত নাগরিক অভিযোগ দাখিল করতে আমি সবসময় প্রস্তুত। বলুন, কীভাবে সাহায্য করতে পারি?'
-        : 'Hello! I am **Bondhu AI** 👋 Ask me anything naturally, use 🎤 voice, or send a 📷 photo to report civic issues in seconds. How can I help you today?'
+        ? 'আসসালামু আলাইকুম / হ্যালো! 👋 আমি **নাগরিক AI**, আপনার স্মার্ট নাগরিক সহায়ক। যেকোনো সমস্যা, সরকারি সেবা, জরুরি হেল্পলাইন বা অভিযোগ দাখিল—মন খুলে বলুন, আমি সাথেই আছি! 😊'
+        : 'Hello! 👋 I am **Nagorik AI**, your friendly smart civic assistant. Tell me any issue, ask about govt services, or attach a 📷 photo—I am right here to help! 😊'
     );
   },
 
@@ -839,7 +839,7 @@ const Chatbot = {
           this.renderBotRichResponse(data, photo);
           return;
         }
-        if (data?.reason) console.warn('Bondhu AI fallback:', data.reason);
+        if (data?.reason) console.warn('Nagorik AI fallback:', data.reason);
       }
       const fb = this.localSmartFallback(text, Boolean(photo));
       this.history.push({ role: 'bot', text: fb.reply });
@@ -963,16 +963,16 @@ const Chatbot = {
       district: d.district || 'ঢাকা',
       area: areaText,
       status: 'Submitted',
-      draft: d.description || 'Submitted via Bondhu AI Chat',
+      draft: d.description || 'Submitted via Nagorik AI Chat',
       photoData: d.photo,
       emergencyLevel: em.level || 'Medium',
       emergencyScore: em.score || 55,
-      emergencyReason: em.immediateAction || 'Submitted via Bondhu AI',
-      emergencySource: 'Bondhu AI',
+      emergencyReason: em.immediateAction || 'Submitted via Nagorik AI',
+      emergencySource: 'Nagorik AI',
       adminRemark: ''
     });
 
-    Store.addActivity(`${me.name} বন্ধু AI চ্যাট থেকে সরাসরি অভিযোগ দাখিল করেছেন (+৩০)।`, `${me.name} submitted a complaint via Bondhu AI (+30 pts).`);
+    Store.addActivity(`${me.name} নাগরিক AI চ্যাট থেকে সরাসরি অভিযোগ দাখিল করেছেন (+৩০)।`, `${me.name} submitted a complaint via Nagorik AI (+30 pts).`);
     Store.awardPoints(30, 'complaints', 'm_comp');
     App.renderDashboardKPIs();
     Services.renderMyComplaintsList();
@@ -1008,7 +1008,7 @@ const Chatbot = {
     }
     Services.analyzeComplaintEmergency();
     this.toggle();
-    App.toast(isBn ? '✨ বন্ধু AI অভিযোগ ফর্ম অটো-ফিল করে দিয়েছে!' : '✨ Bondhu AI auto-filled your complaint form!');
+    App.toast(isBn ? '✨ নাগরিক AI অভিযোগ ফর্ম অটো-ফিল করে দিয়েছে!' : '✨ Nagorik AI auto-filled your complaint form!');
   },
 
   appendUserMessage(text, photo) {
@@ -1054,7 +1054,7 @@ const Chatbot = {
       const div = document.createElement('div');
       div.id = id;
       div.className = 'flex justify-start';
-      div.innerHTML = `<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-2 text-xs text-slate-500 animate-pulse">⚡ বন্ধু AI লিখছে...</div>`;
+      div.innerHTML = `<div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-2 text-xs text-slate-500 animate-pulse">⚡ নাগরিক AI লিখছে...</div>`;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
     }

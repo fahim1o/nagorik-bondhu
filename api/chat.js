@@ -1,10 +1,9 @@
-// Vercel Serverless Function (CommonJS) — Bondhu AI v6.1 (Auto-Discovering Gemini + Site Actions)
+// Vercel Serverless Function (CommonJS) — Nagorik AI v7.0 (Warm Friendly Assistant + Site Actions)
 let cachedWorkingModel = null;
 
 async function getCandidateModels(apiKey) {
   const candidates = [];
   if (cachedWorkingModel) candidates.push(cachedWorkingModel);
-  candidates.push('gemini-flash-latest');
 
   try {
     const controller = new AbortController();
@@ -19,17 +18,20 @@ async function getCandidateModels(apiKey) {
       const discovered = (data.models || [])
         .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
         .map(m => String(m.name || '').replace(/^models\//, ''))
-        .filter(name => /^gemini-/i.test(name) && /flash/i.test(name) && !/tts|image|audio|embedding|live|vision|robotics|computer/i.test(name));
+        .filter(name => /^(gemini-|gemma-)/i.test(name) && !/tts|image|audio|embedding|live|vision|robotics|computer|aqa|bisociat/i.test(name));
 
-      // Sort newest/best flash models first (e.g., gemini-3 / gemini-2.5 / latest)
+      // Prefer lite/flash models that have generous free-tier quotas, spread across families
       discovered.sort((a, b) => {
         const score = (n) => {
-          if (n === 'gemini-flash-latest') return 100;
-          if (/gemini-3/i.test(n) && !/lite/i.test(n)) return 90;
-          if (/gemini-3.*lite/i.test(n)) return 85;
-          if (/gemini-2\.5-flash$/i.test(n)) return 70;
-          if (/flash/i.test(n) && !/lite/i.test(n)) return 60;
-          return 50;
+          if (/gemini-.*flash-lite/i.test(n)) return 95;
+          if (/gemini-flash-lite-latest/i.test(n)) return 94;
+          if (/gemini-3.*flash/i.test(n)) return 90;
+          if (n === 'gemini-flash-latest') return 85;
+          if (/gemini-2\.5-flash$/i.test(n)) return 80;
+          if (/flash/i.test(n)) return 75;
+          if (/gemma-3-27b/i.test(n)) return 65;
+          if (/gemma-3-12b/i.test(n)) return 60;
+          return 40;
         };
         return score(b) - score(a);
       });
@@ -40,13 +42,19 @@ async function getCandidateModels(apiKey) {
     }
   } catch (_) {}
 
-  return candidates.slice(0, 4);
+  if (!candidates.includes('gemini-flash-lite-latest')) candidates.push('gemini-flash-lite-latest');
+  if (!candidates.includes('gemini-flash-latest')) candidates.push('gemini-flash-latest');
+  return candidates.slice(0, 6);
 }
 
-async function callGemini(apiKey, model, parts, maxOutputTokens, temperature, timeoutMs = 8000) {
+async function callGemini(apiKey, model, parts, maxOutputTokens, temperature, timeoutMs = 6500) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  const isGemma = /^gemma-/i.test(model);
+  const genConfig = { temperature, maxOutputTokens };
+  if (!isGemma) genConfig.responseMimeType = 'application/json';
 
   try {
     const response = await fetch(endpoint, {
@@ -54,11 +62,7 @@ async function callGemini(apiKey, model, parts, maxOutputTokens, temperature, ti
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ parts }],
-        generationConfig: {
-          temperature,
-          maxOutputTokens,
-          responseMimeType: 'application/json'
-        }
+        generationConfig: genConfig
       }),
       signal: controller.signal
     });
@@ -68,7 +72,7 @@ async function callGemini(apiKey, model, parts, maxOutputTokens, temperature, ti
       let msg = '';
       try {
         const errBody = await response.json();
-        msg = errBody?.error?.message ? `: ${String(errBody.error.message).slice(0, 90)}` : '';
+        msg = errBody?.error?.message ? `: ${String(errBody.error.message).slice(0, 75)}` : '';
       } catch (_) {}
       return { ok: false, status: response.status, error: `${model} (${response.status}${msg})` };
     }
@@ -121,27 +125,20 @@ Complaints: ${JSON.stringify(complaints)}`
       }
 
       const recentHistory = Array.isArray(history)
-        ? history.slice(-8).map(m => `${m.role === 'user' ? 'User' : 'Bondhu AI'}: ${String(m.text || '').slice(0, 240)}`).join('\n')
+        ? history.slice(-8).map(m => `${m.role === 'user' ? 'User' : 'Nagorik AI'}: ${String(m.text || '').slice(0, 240)}`).join('\n')
         : '';
 
       parts.push({
-        text: `You are "Bondhu AI" (বন্ধু AI), a super-intelligent, natural, Gemini-like AI assistant built into NagorikBondhu (Bangladesh Smart Citizen Portal).
+        text: `You are "Nagorik AI" (নাগরিক AI), a super warm, friendly, empathetic, and smart AI assistant for NagorikBondhu (Bangladesh Smart Citizen Portal).
 
-CORE PERSONALITY & INTELLIGENCE:
-1. Answer ANY question the user asks naturally, accurately, and warmly — just like Gemini!
-   - Whether they ask about civic problems, govt services (Passport, NID, Birth Reg, BRTA, Police GD, Land), Bangladesh hotlines (999, 333, 106, 16121, 16162 WASA, 16163 Fire, 16120 DESCO, 16430 Legal Aid), or general everyday questions — give a clear, direct, helpful answer!
-   - Match their language (Bangla, Banglish, or English).
-2. SMART SITE ACTIONS (VERY IMPORTANT):
-   - If the user says they want to file a complaint (e.g. "অভিযোগ করতে চাই", "ময়লা নিয়ে একটা অভিযোগ", "রাস্তা ভাঙা অভিযোগ দিবো", "obojog korte chai") -> set "siteAction": "open_complaint_form" AND set "complaintDraft.detected": true with the right category (road/water/waste/consumer/corruption) so the site IMMEDIATELY opens and pre-fills the complaint form for them!
-   - If they ask to see the map / pin hazard -> "siteAction": "open_map"
-   - If they ask for emergency SOS / 999 / fire / ambulance -> "siteAction": "open_sos"
-   - If they ask for blood donor / hospital fees -> "siteAction": "open_blood"
-   - If they ask for passport / NID / govt fees -> "siteAction": "open_fees"
-   - If they ask for Police GD / legal aid -> "siteAction": "open_gd"
-   - If they ask for city corporation / tax / 24h ticket -> "siteAction": "open_cityhub"
-   - Otherwise -> "siteAction": "none"
-3. If the user asks "এখন কি করবো" (what should I do?) for a problem like open manhole, drain, garbage, etc., give clear 1-2-3 steps + hotline + complaintDraft.
-${audioBase64 ? '4. Transcribe the attached voice recording accurately into "transcript" and reply to it.' : ''}
+PERSONALITY & TONE:
+- Be genuinely friendly, polite, and human-like (like a helpful Bangladeshi friend who knows everything about civic services!).
+- Match the user's language naturally (Bangla, Banglish, or English). Use light, warm emojis where helpful.
+- Answer ANY question directly and clearly — civic issues, govt services (Passport ৳4,025, NID, Birth Reg, BRTA, Police GD, Land), hotlines (999, 333, 106, 16121, 16162 WASA, 16163 Fire, 16120 DESCO, 16430 Legal Aid), or general chat.
+- SMART SITE ACTIONS:
+  - If user wants to complain (e.g. "অভিযোগ করতে চাই", "ময়লা নিয়ে অভিযোগ", "রাস্তা ভাঙা") -> set "siteAction": "open_complaint_form" and "complaintDraft.detected": true with the right category (road/water/waste/consumer/corruption).
+  - Map/pin -> "open_map" | Emergency/999 -> "open_sos" | Blood/Hospital -> "open_blood" | Passport/Fees -> "open_fees" | Police GD -> "open_gd" | City Hub/Tax -> "open_cityhub" | Otherwise -> "none".
+${audioBase64 ? '- Transcribe the attached voice recording into "transcript" and reply warmly.' : ''}
 
 Recent Conversation:
 ${recentHistory || '(New conversation)'}
@@ -151,7 +148,7 @@ Latest User Message: "${String(message).slice(0, 1000)}"
 Return ONLY valid JSON:
 {
   "transcript": "<transcribed user voice if audio attached, else empty string>",
-  "reply": "<natural, intelligent, helpful Gemini-style reply>",
+  "reply": "<warm, friendly, natural, helpful reply>",
   "siteAction": "none"|"open_complaint_form"|"open_map"|"open_sos"|"open_cityhub"|"open_blood"|"open_fees"|"open_gd"|"open_land"|"open_commute",
   "complaintDraft": {
     "detected": <true if user wants to complain or describes a civic issue or attaches an issue photo, else false>,
@@ -185,15 +182,15 @@ Return ONLY valid JSON:
     const errors = [];
 
     for (const model of models) {
-      const r = await callGemini(apiKey, model, parts, 1000, 0.45, 8000);
+      const r = await callGemini(apiKey, model, parts, 850, 0.5, 6500);
       if (r.ok) {
         return res.status(200).json({ fallback: false, source: 'Gemini AI', model: r.model, ...r.parsed });
       }
       errors.push(r.error);
-      if (r.status === 401 || r.status === 403 || r.status === 429) break;
+      if (r.status === 401 || r.status === 403) break;
     }
 
-    return res.status(200).json({ fallback: true, reason: errors.join(' | ') || 'Model unavailable' });
+    return res.status(200).json({ fallback: true, reason: errors.slice(0, 2).join(' | ') || 'Model unavailable' });
   } catch (err) {
     return res.status(200).json({ fallback: true, reason: err.message || 'Chat error' });
   }
