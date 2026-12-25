@@ -54,7 +54,7 @@ const Services = {
 
   // --- AUTO AI EMERGENCY SEVERITY DETECTOR ---
   analyzeComplaintEmergency() {
-    const desc = (document.getElementById('compDesc')?.value || '').toLowerCase();
+    const desc = (document.getElementById('compDesc')?.value || '').normalize('NFC').toLowerCase();
     const cat = document.getElementById('compCategory')?.value || 'road';
     const isBn = Store.state.lang === 'bn';
     const banner = document.getElementById('aiEmergencyBanner');
@@ -215,6 +215,8 @@ const Services = {
       btn.innerHTML = `<span>⏳</span><span>${isBn ? 'AI বিশ্লেষণ চলছে...' : 'Analyzing...'}</span>`;
     }
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
     try {
       const resp = await fetch('/api/analyze', {
         method: 'POST',
@@ -225,8 +227,10 @@ const Services = {
           district,
           area,
           imageBase64: this.pendingComplaintPhoto || ''
-        })
+        }),
+        signal: controller.signal
       });
+      clearTimeout(timer);
 
       let fallbackReason = '';
       if (resp.ok) {
@@ -258,6 +262,7 @@ const Services = {
       }
       return localRes;
     } catch (_) {
+      clearTimeout(timer);
       return this.analyzeComplaintEmergency();
     } finally {
       if (btn) {

@@ -1,50 +1,52 @@
-// Vercel Serverless Function (CommonJS) — Bondhu AI v5.2 (Auto-Model Discovery + Actionable Advisor)
-async function callGemini(apiKey, model, parts, maxOutputTokens, temperature) {
+// Vercel Serverless Function (CommonJS) — Bondhu AI v6.0 (Fast Gemini + Smart Site Actions)
+async function callGemini(apiKey, model, parts, maxOutputTokens, temperature, timeoutMs = 7500) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts }],
-      generationConfig: {
-        temperature,
-        maxOutputTokens,
-        responseMimeType: 'application/json'
-      }
-    })
-  });
-  if (!response.ok) {
-    let msg = '';
-    try {
-      const errBody = await response.json();
-      msg = errBody?.error?.message ? `: ${String(errBody.error.message).slice(0, 80)}` : '';
-    } catch (_) {}
-    return { ok: false, status: response.status, error: `${model} (${response.status}${msg})` };
-  }
-  const data = await response.json();
-  const rawParts = data?.candidates?.[0]?.content?.parts || [];
-  const rawText = rawParts.map(p => p.text || '').join('\n').trim();
-  const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-  if (!jsonMatch) return { ok: false, status: 200, error: `${model} (no JSON)` };
-  try {
-    return { ok: true, model, parsed: JSON.parse(jsonMatch[0]) };
-  } catch (_) {
-    return { ok: false, status: 200, error: `${model} (bad JSON)` };
-  }
-}
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-async function discoverFlashModel(apiKey, tried) {
+  const genConfig = {
+    temperature,
+    maxOutputTokens,
+    responseMimeType: 'application/json'
+  };
+  if (/2\.5/.test(model)) {
+    genConfig.thinkingConfig = { thinkingBudget: 0 };
+  }
+
   try {
-    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
-    if (!resp.ok) return null;
-    const data = await resp.json();
-    const list = (data.models || [])
-      .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-      .map(m => String(m.name || '').replace(/^models\//, ''))
-      .filter(name => /gemini/i.test(name) && /flash/i.test(name) && !/tts|image|audio|embedding|live/i.test(name) && !tried.includes(name));
-    return list[0] || null;
-  } catch (_) {
-    return null;
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts }],
+        generationConfig: genConfig
+      }),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+
+    if (!response.ok) {
+      let msg = '';
+      try {
+        const errBody = await response.json();
+        msg = errBody?.error?.message ? `: ${String(errBody.error.message).slice(0, 80)}` : '';
+      } catch (_) {}
+      return { ok: false, status: response.status, error: `${model} (${response.status}${msg})` };
+    }
+
+    const data = await response.json();
+    const rawParts = data?.candidates?.[0]?.content?.parts || [];
+    const rawText = rawParts.map(p => p.text || '').join('\n').trim();
+    const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) return { ok: false, status: 200, error: `${model} (no JSON)` };
+    try {
+      return { ok: true, model, parsed: JSON.parse(jsonMatch[0]) };
+    } catch (_) {
+      return { ok: false, status: 200, error: `${model} (bad JSON)` };
+    }
+  } catch (err) {
+    clearTimeout(timer);
+    return { ok: false, status: 408, error: `${model} (${err.name === 'AbortError' ? 'timeout' : err.message})` };
   }
 }
 
@@ -82,16 +84,23 @@ Complaints: ${JSON.stringify(complaints)}`
         : '';
 
       parts.push({
-        text: `You are "Bondhu AI" (বন্ধু AI), an intelligent, warm, practical assistant for NagorikBondhu (Bangladesh Smart Citizen Portal).
+        text: `You are "Bondhu AI" (বন্ধু AI), a super-intelligent, natural, Gemini-like AI assistant built into NagorikBondhu (Bangladesh Smart Citizen Portal).
 
-CRITICAL BEHAVIOR RULES:
-1. ALWAYS answer the user's exact question directly with clear, practical, step-by-step guidance!
-   - If the user asks "আমার এখানে ম্যানহোলের ঢাকনা উঠে গেছে এখন কি করবো" (or any typo like "ডাক না" for "ঢাকনা"), immediately give 2-3 clear safety + reporting steps (mark the open manhole with a stick/red cloth to prevent accidents, call 999 or City Corporation hotline, and submit via NagorikBondhu) AND set complaintDraft.detected = true and emergency.detected = true (Critical).
-   - If the user asks "এই সমস্যা হলে কী করবো?" for drain/waterlogging, garbage, broken road, streetlight, live wire, gas leak, bribery, overcharging, passport, NID, birth certificate, or police GD — give the EXACT steps, right hotline number (999, 333, 106, 16121, 16162 WASA, 16163 Fire, 16120 DESCO, 16430 Legal Aid), and how to report it here.
-2. NEVER mistake "এখন কি করবো" / "কি করবো" (what should I do?) for "তুমি কেমন আছো / কি করো?" (how are you?).
-3. Match the user's language (Bangla, Banglish, or English). Be concise, warm, and super helpful.
-4. Only set complaintDraft.detected = true when the user mentions a specific civic problem or attaches an issue photo.
-${audioBase64 ? '5. Listen to the attached voice recording, transcribe it accurately into "transcript", and reply naturally to it.' : ''}
+CORE PERSONALITY & INTELLIGENCE:
+1. Answer ANY question the user asks naturally, accurately, and warmly — just like Gemini!
+   - Whether they ask about civic problems, govt services (Passport, NID, Birth Reg, BRTA, Police GD, Land), Bangladesh hotlines (999, 333, 106, 16121, 16162 WASA, 16163 Fire, 16120 DESCO, 16430 Legal Aid), or general everyday questions — give a clear, direct, helpful answer!
+   - Match their language (Bangla, Banglish, or English).
+2. SMART SITE ACTIONS (VERY IMPORTANT):
+   - If the user says they want to file a complaint (e.g. "অভিযোগ করতে চাই", "ময়লা নিয়ে একটা অভিযোগ", "রাস্তা ভাঙা অভিযোগ দিবো", "obojog korte chai") -> set "siteAction": "open_complaint_form" AND set "complaintDraft.detected": true with the right category (road/water/waste/consumer/corruption) so the site IMMEDIATELY opens and pre-fills the complaint form for them!
+   - If they ask to see the map / pin hazard -> "siteAction": "open_map"
+   - If they ask for emergency SOS / 999 / fire / ambulance -> "siteAction": "open_sos"
+   - If they ask for blood donor / hospital fees -> "siteAction": "open_blood"
+   - If they ask for passport / NID / govt fees -> "siteAction": "open_fees"
+   - If they ask for Police GD / legal aid -> "siteAction": "open_gd"
+   - If they ask for city corporation / tax / 24h ticket -> "siteAction": "open_cityhub"
+   - Otherwise -> "siteAction": "none"
+3. If the user asks "এখন কি করবো" (what should I do?) for a problem like open manhole, drain, garbage, etc., give clear 1-2-3 steps + hotline + complaintDraft.
+${audioBase64 ? '4. Transcribe the attached voice recording accurately into "transcript" and reply to it.' : ''}
 
 Recent Conversation:
 ${recentHistory || '(New conversation)'}
@@ -101,16 +110,17 @@ Latest User Message: "${String(message).slice(0, 1000)}"
 Return ONLY valid JSON:
 {
   "transcript": "<transcribed user voice if audio attached, else empty string>",
-  "reply": "<helpful, direct, step-by-step conversational reply>",
+  "reply": "<natural, intelligent, helpful Gemini-style reply>",
+  "siteAction": "none"|"open_complaint_form"|"open_map"|"open_sos"|"open_cityhub"|"open_blood"|"open_fees"|"open_gd"|"open_land"|"open_commute",
   "complaintDraft": {
-    "detected": <true ONLY if user described a concrete civic issue like broken road/garbage/drain/manhole/bribe/streetlight/waterlogging OR attached an issue photo, else false>,
+    "detected": <true if user wants to complain or describes a civic issue or attaches an issue photo, else false>,
     "district": "<ঢাকা|চট্টগ্রাম|রাজশাহী|খুলনা|সিলেট|বরিশাল|রংপুর|ময়মনসিংহ>",
     "category": "<road|water|waste|consumer|corruption>",
     "area": "<extracted area/road or empty>",
     "description": "<clean 1-2 sentence issue description>"
   },
   "emergency": {
-    "detected": <true ONLY if photo attached or concrete urgent hazard mentioned, else false>,
+    "detected": <true if photo attached or urgent hazard mentioned, else false>,
     "level": "Critical"|"High"|"Medium"|"Low",
     "score": <10-99>,
     "recommendedDept": "<DNCC/DSCC, WASA (16162), DESCO (16120), Fire Service (16163), Police (999), ACC (106)>",
@@ -130,25 +140,16 @@ Return ONLY valid JSON:
       }
     }
 
-    const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest'];
+    const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
     const errors = [];
 
     for (const model of models) {
-      const r = await callGemini(apiKey, model, parts, 1200, 0.4);
+      const r = await callGemini(apiKey, model, parts, 700, 0.45, 7500);
       if (r.ok) {
         return res.status(200).json({ fallback: false, source: 'Gemini AI', model: r.model, ...r.parsed });
       }
       errors.push(r.error);
-      if (r.status === 401 || r.status === 403) break;
-    }
-
-    const discovered = await discoverFlashModel(apiKey, models);
-    if (discovered) {
-      const r = await callGemini(apiKey, discovered, parts, 1200, 0.4);
-      if (r.ok) {
-        return res.status(200).json({ fallback: false, source: 'Gemini AI', model: r.model, ...r.parsed });
-      }
-      errors.push(r.error);
+      if (r.status === 401 || r.status === 403 || r.status === 429) break;
     }
 
     return res.status(200).json({ fallback: true, reason: errors.join(' | ') || 'Model unavailable' });

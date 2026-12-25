@@ -614,13 +614,13 @@ const Chatbot = {
   // Natural, problem-aware conversational fallback if Gemini API is offline/rate-limited
   localSmartFallback(text, hasPhoto) {
     const isBn = (Store.state?.lang || 'bn') === 'bn';
-    const q = (text || '').toLowerCase().trim();
+    const q = (text || '').normalize('NFC').replace(/\u09AF\u09BC/g, 'য়').replace(/\u09A1\u09BC/g, 'ড়').replace(/\u09A2\u09BC/g, 'ঢ়').toLowerCase().trim();
 
     // 1. Check concrete civic issues & "what should I do" questions FIRST (never hijack with small talk!)
     const isManhole = /ম্যানহোল|manhole|ঢাকনা|ডাক\s*না|ঢাক\s*না|dhakna/.test(q);
     const isFireGasElec = /আগুন|fire|গ্যাস|gas|বিদ্যুতের তার|live wire|শক|কারেন্ট|current|বিদ্যুৎ|bidyut|ট্রান্সফরমার/.test(q);
     const isDrainWater = /ড্রেন|drain|জলাবদ্ধ|jolaboddho|পানি জমে|পানি নেই|pani|water|ওয়াসা|wasa|উপচে/.test(q);
-    const isWasteDengue = /ময়লা|moyla|বর্জ্য|borjo|আবর্জনা|ডাস্টবিন|garbage|waste|ডেঙ্গু|dengue|মশা|mosha|ফগিং|fogging|দুর্গন্ধ/.test(q);
+    const isWasteDengue = /ময়লা|ময়লা|moyla|বর্জ্য|borjo|আবর্জনা|ডাস্টবিন|garbage|waste|ডেঙ্গু|dengue|মশা|mosha|ফগিং|fogging|দুর্গন্ধ/.test(q);
     const isRoadLight = /রাস্তা|rasta|road|গর্ত|gorto|pothole|ভাঙা|ভাঙ্গা|সড়কবাতি|লাইট|bati|light|streetlight|ফুটপাত/.test(q);
     const isCorruption = /ঘুষ|ghush|দুর্নীতি|durniti|bribe|চাঁদা|অনিয়ম/.test(q);
     const isConsumer = /দাম বেশি|অতিরিক্ত দাম|overcharge|ভেজাল|মেয়াদোত্তীর্ণ|ভোক্তা|price/.test(q);
@@ -762,7 +762,16 @@ const Chatbot = {
     if (!hasPhoto && q.length < 32 && !/(করবো|করব|করা উচিত|korbo|kikorbo|সমস্যা|problem)/.test(q) && /(kemon acho|kmn acho|ki koro|কেমন আছ|কেমন আছেন|কি করো|কী করো)/.test(q)) {
       return { reply: isBn ? 'আমি ভালো আছি, আর আপনার সাহায্য করার জন্যই এখানে আছি! 😊 আপনার এলাকার কোনো সমস্যা বা সরকারি সেবা নিয়ে কিছু জানতে চান?' : 'Doing great and ready to help! 😊 What can I assist you with today?' };
     }
-    if (!hasPhoto && /(problem ache|somossa|সমস্যা আছে|অভিযোগ আছে|অভিযোগ জানাবো|অভিযোগ করবো|ovijog|help me)/.test(q) && q.length < 48) {
+    if (!hasPhoto && /(অভিযোগ|ovijog|obojog|obhijog|complain|problem ache|somossa|সমস্যা আছে)/.test(q)) {
+      return {
+        reply: isBn
+          ? 'অবশ্যই! আমি আপনার জন্য **অভিযোগ ফর্ম** খুলে দিয়েছি। এলাকার নাম, সমস্যার বিবরণ ও একটি ছবি দিয়ে সহজেই দাখিল করতে পারবেন!'
+          : 'Sure! I have opened the **Complaint Form** for you. Just fill in the area, details, and attach a photo!',
+        siteAction: 'open_complaint_form',
+        complaintDraft: { detected: true, district: 'ঢাকা', category: 'road', area: '', description: text }
+      };
+    }
+    if (false) {
       return { reply: isBn ? 'অবশ্যই! কোন এলাকায় (যেমন: মিরপুর ১০, উত্তরা) এবং কী সমস্যা—ম্যানহোল, রাস্তা, ড্রেন, ময়লা নাকি ঘুষ? সংক্ষেপে বলুন বা 📷 ছবি দিন, আমি সমাধান ও অভিযোগ ফর্ম রেডি করে দিচ্ছি।' : 'Sure! Which area (e.g. Mirpur 10, Uttara) and what issue—manhole, road, drain, waste, or bribery? Tell me briefly or attach a 📷 photo.' };
     }
     if (!hasPhoto && /^(thanks|thank you|ধন্যবাদ|tnx|thnx)[\s!?.]*$/i.test(q)) {
@@ -805,7 +814,7 @@ const Chatbot = {
     const lang = Store.state?.lang || 'bn';
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
+    const timer = setTimeout(() => controller.abort(), 12000);
 
     try {
       const resp = await fetch('/api/chat', {
@@ -830,6 +839,7 @@ const Chatbot = {
           this.renderBotRichResponse(data, photo);
           return;
         }
+        if (data?.reason) console.warn('Bondhu AI fallback:', data.reason);
       }
       const fb = this.localSmartFallback(text, Boolean(photo));
       this.history.push({ role: 'bot', text: fb.reply });
@@ -885,6 +895,40 @@ const Chatbot = {
     }
 
     this.appendBotMessage(data.reply || '', extraHtml);
+    if (data.siteAction && data.siteAction !== 'none') {
+      this.executeSiteAction(data.siteAction, data.complaintDraft || null, attachedPhoto || null);
+    }
+  },
+
+  executeSiteAction(action, draft, photo) {
+    if (action === 'open_complaint_form') {
+      App.switchTab('complaints');
+      if (draft) {
+        const distEl = document.getElementById('compDistrict');
+        const catEl = document.getElementById('compCategory');
+        const areaEl = document.getElementById('compArea');
+        const descEl = document.getElementById('compDesc');
+        if (distEl && draft.district && Array.from(distEl.options).some(o => o.value === draft.district)) distEl.value = draft.district;
+        if (catEl && draft.category && Array.from(catEl.options).some(o => o.value === draft.category)) catEl.value = draft.category;
+        if (areaEl && draft.area) areaEl.value = draft.area;
+        if (descEl && draft.description) descEl.value = draft.description;
+      }
+      if (photo) {
+        Services.pendingComplaintPhoto = photo;
+        const prevImg = document.getElementById('compPhotoPreviewImg');
+        const prevWrap = document.getElementById('compPhotoPreviewWrap');
+        if (prevImg) prevImg.src = photo;
+        if (prevWrap) prevWrap.classList.remove('hidden');
+      }
+      Services.analyzeComplaintEmergency();
+    } else if (action === 'open_map') App.switchTab('map');
+    else if (action === 'open_sos') App.openSosModal();
+    else if (action === 'open_cityhub') App.switchTab('cityhub');
+    else if (action === 'open_blood') App.switchTab('health');
+    else if (action === 'open_fees') App.switchTab('fees');
+    else if (action === 'open_gd') App.switchTab('legal');
+    else if (action === 'open_land') App.switchTab('land');
+    else if (action === 'open_commute') App.switchTab('commute');
   },
 
   async directSubmitFromChat() {
