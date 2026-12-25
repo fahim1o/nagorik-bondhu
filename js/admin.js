@@ -7,6 +7,7 @@
 const AdminApp = {
   profile: null,
   activeSection: 'overview',
+  pendingAfterPhotos: {},
   unsubs: [],
   data: {
     complaints: [],
@@ -440,7 +441,25 @@ const AdminApp = {
         </div>
         ${c.emergencyReason ? `<p class="text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 px-3 py-2 rounded-lg border border-amber-200 dark:border-amber-900">🤖 ${esc(c.emergencySource || 'AI')}: ${esc(c.emergencyReason)}</p>` : ''}
         <p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-950 p-3 rounded-lg whitespace-pre-line">${esc(c.draft)}</p>
-        ${c.photoData ? `<div><img src="${c.photoData}" alt="Attached evidence" class="h-36 w-auto rounded-xl border border-slate-200 dark:border-slate-700 object-cover cursor-pointer" onclick="window.open(this.src, '_blank')" /></div>` : ''}
+        <div class="flex flex-wrap items-start gap-3">
+          ${c.photoData ? `
+            <div class="space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 text-[10px] font-bold">📷 Before (অভিযোগের ছবি)</span>
+              <img src="${c.photoData}" alt="Before photo" class="h-32 w-auto rounded-xl border border-slate-200 dark:border-slate-700 object-cover cursor-pointer block" onclick="window.open(this.src, '_blank')" />
+            </div>` : ''}
+          ${(this.pendingAfterPhotos[c.id] || c.afterPhotoData) ? `
+            <div class="space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">✅ After (সমাধানের প্রমাণ)</span>
+              <img src="${this.pendingAfterPhotos[c.id] || c.afterPhotoData}" alt="After photo" class="h-32 w-auto rounded-xl border-2 border-emerald-400 object-cover cursor-pointer block" onclick="window.open(this.src, '_blank')" />
+            </div>` : ''}
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold cursor-pointer hover:bg-emerald-100 transition">
+            <span>📸 Upload After Photo (সমাধানের ছবি)</span>
+            <input type="file" accept="image/*" onchange="AdminApp.handleAfterPhoto('${esc(c.id)}', event)" class="hidden" />
+          </label>
+          ${this.pendingAfterPhotos[c.id] ? `<span class="text-emerald-600 font-bold">✓ Ready to save</span>` : ''}
+        </div>
         <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
           <span class="text-slate-400 font-semibold">Quick Action:</span>
           <button type="button" onclick="AdminApp.quickActionComplaint('${esc(c.id)}', 'In Progress', 'ফিল্ড টিম পাঠানো হয়েছে, সংস্কার কাজ চলমান।')" class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 font-bold hover:bg-blue-100 transition">⚡ Dispatch Team</button>
@@ -456,12 +475,17 @@ const AdminApp = {
 
   async quickActionComplaint(id, status, remark) {
     try {
-      await window.fbDb.collection('complaints').doc(id).update({
+      const payload = {
         status,
         adminRemark: remark,
         updatedAt: new Date().toISOString(),
         reviewedBy: this.profile.email
-      });
+      };
+      if (this.pendingAfterPhotos[id]) {
+        payload.afterPhotoData = this.pendingAfterPhotos[id];
+      }
+      await window.fbDb.collection('complaints').doc(id).update(payload);
+      delete this.pendingAfterPhotos[id];
       await this.logAudit('QUICK_UPDATE_COMPLAINT', 'complaints', id, `Status=${status}; Remark=${remark}`);
       await this.syncPublicStats();
       this.toast(`Complaint ${id} → ${status}`);
@@ -470,16 +494,43 @@ const AdminApp = {
     }
   },
 
+  handleAfterPhoto(id, event) {
+    const file = event.target?.files?.[0];
+    if (!file || !file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 640;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        this.pendingAfterPhotos[id] = canvas.toDataURL('image/jpeg', 0.72);
+        this.renderComplaints();
+        this.toast('After photo attached! Click "Save Update" or "Mark Resolved" to publish.');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  },
+
   async saveComplaintUpdate(id) {
     const status = document.getElementById(`st-${id}`)?.value;
     const adminRemark = Validator.cleanText(document.getElementById(`rm-${id}`)?.value, 400);
     try {
-      await window.fbDb.collection('complaints').doc(id).update({
+      const payload = {
         status,
         adminRemark,
         updatedAt: new Date().toISOString(),
         reviewedBy: this.profile.email
-      });
+      };
+      if (this.pendingAfterPhotos[id]) {
+        payload.afterPhotoData = this.pendingAfterPhotos[id];
+      }
+      await window.fbDb.collection('complaints').doc(id).update(payload);
+      delete this.pendingAfterPhotos[id];
       await this.logAudit('UPDATE_COMPLAINT', 'complaints', id, `Status=${status}; Remark=${adminRemark}`);
       await this.syncPublicStats();
       this.toast(`Complaint ${id} updated to ${status}.`);

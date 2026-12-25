@@ -7,6 +7,7 @@
 const App = {
   activeTab: 'home',
   authMode: 'login',
+  deferredPwaPrompt: null,
 
   init() {
     Store.load();
@@ -15,15 +16,18 @@ const App = {
     this.applyLanguage();
     this.initAuthListener();
     this.bindSearchEvents();
+    this.initPwa();
 
     // Render all modules cleanly
     Services.renderGovtFees();
     Services.renderBloodDonors();
     Services.convertLand();
     Services.calcBrtaFare();
+    if (typeof Services.renderMarketPrices === 'function') Services.renderMarketPrices();
     Services.renderCityHub();
     Services.renderLeaderboard();
     Services.renderMyComplaintsList();
+    if (typeof Services.renderMarketPrices === 'function') Services.renderMarketPrices();
     this.renderDashboardKPIs();
     this.updateHeaderUserUI();
     this.switchTab('home');
@@ -120,7 +124,7 @@ const App = {
     if (target) target.classList.remove('hidden');
 
     // Map sub-pages to "services" highlight in nav
-    const servicePages = ['services', 'cityhub', 'health', 'fees', 'legal', 'land', 'commute', 'leaderboard'];
+    const servicePages = ['services', 'cityhub', 'health', 'fees', 'legal', 'land', 'commute', 'market', 'leaderboard'];
     const navKey = servicePages.includes(tabId) ? 'services' : tabId;
 
     document.querySelectorAll('.desktop-nav-link').forEach(btn => {
@@ -138,6 +142,7 @@ const App = {
     if (tabId === 'complaints') Services.renderMyComplaintsList();
     if (tabId === 'leaderboard') Services.renderLeaderboard();
     if (tabId === 'health') Services.renderBloodDonors();
+    if (tabId === 'market') Services.renderMarketPrices();
     if (tabId === 'profile') this.renderProfile();
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -406,6 +411,11 @@ const App = {
             <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-200 dark:bg-slate-800">${Validator.escapeHtml(c.status)}</span>
           </div>
           <p class="font-semibold">${Validator.escapeHtml(c.area)}, ${Validator.escapeHtml(c.district)}</p>
+          ${(c.photoData && c.afterPhotoData) ? `
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div><span class="text-[10px] font-bold text-red-600">${isBn ? 'আগে (Before)' : 'Before'}</span><img src="${c.photoData}" class="h-20 w-full rounded-lg object-cover border cursor-pointer" onclick="window.open(this.src,'_blank')" /></div>
+              <div><span class="text-[10px] font-bold text-emerald-600">${isBn ? '✅ সমাধানের পর (After)' : '✅ After'}</span><img src="${c.afterPhotoData}" class="h-20 w-full rounded-lg object-cover border-2 border-emerald-400 cursor-pointer" onclick="window.open(this.src,'_blank')" /></div>
+            </div>` : ''}
           ${c.adminRemark ? `<p class="text-xs text-civic-primary dark:text-emerald-400">💬 ${Validator.escapeHtml(c.adminRemark)}</p>` : ''}
         </div>`).join('') : `<p class="text-sm text-slate-500">${isBn ? 'কোনো অভিযোগ এখনো দাখিল করা হয়নি।' : 'No complaints submitted yet.'}</p>`;
     }
@@ -469,6 +479,31 @@ const App = {
     const html = document.documentElement;
     html.classList.remove('font-scale-100', 'font-scale-112', 'font-scale-125');
     html.classList.add(`font-scale-${Store.state.fontScale || '112'}`);
+  },
+
+  // --- PWA INSTALL & OFFLINE SERVICE WORKER ---
+  initPwa() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      this.deferredPwaPrompt = e;
+      document.getElementById('pwaInstallBtn')?.classList.remove('hidden');
+    });
+    window.addEventListener('appinstalled', () => {
+      this.deferredPwaPrompt = null;
+      document.getElementById('pwaInstallBtn')?.classList.add('hidden');
+      this.toast(Store.state.lang === 'bn' ? '🎉 নাগরিকবন্ধু অ্যাপ ইনস্টল হয়েছে!' : '🎉 NagorikBondhu App installed!');
+    });
+  },
+
+  async installPwa() {
+    if (!this.deferredPwaPrompt) return;
+    this.deferredPwaPrompt.prompt();
+    await this.deferredPwaPrompt.userChoice.catch(() => {});
+    this.deferredPwaPrompt = null;
+    document.getElementById('pwaInstallBtn')?.classList.add('hidden');
   },
 
   toast(msg, type = 'ok') {

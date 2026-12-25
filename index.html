@@ -12,6 +12,9 @@
   <script src="/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#047857" />
+  <link rel="apple-touch-icon" href="/assets/logo.png" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body class="text-slate-900 dark:text-slate-100 antialiased selection:bg-emerald-200 dark:selection:bg-emerald-900">
@@ -48,6 +51,7 @@
           <button onclick="App.setFontScale(125)" class="px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800" title="Large text">A+</button>
         </div>
 
+        <button id="pwaInstallBtn" onclick="App.installPwa()" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition" title="Install App">📲 <span class="hidden sm:inline">App</span></button>
         <button id="langToggleBtn" onclick="App.toggleLanguage()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-civic-primary transition">EN</button>
         <button id="themeToggleBtn" onclick="App.toggleTheme()" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-sm hover:border-civic-primary transition" aria-label="Toggle Theme">🌙</button>
 
@@ -145,7 +149,7 @@
       </div>
 
       <!-- Compact More Tools Row -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <button onclick="App.switchTab('land')" class="service-card text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
           <span class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-xl flex items-center justify-center shrink-0">📐</span>
           <div>
@@ -162,6 +166,19 @@
           </div>
         </button>
 
+        <button onclick="App.switchTab('market')" class="service-card text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
+          <span class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-xl flex items-center justify-center shrink-0">🛒</span>
+          <div>
+            <h4 data-i18n="cardMarketTitle" class="font-bold text-sm">বাজারদর ও সিন্ডিকেট রিপোর্ট</h4>
+            <p data-i18n="cardMarketDesc" class="text-xs text-slate-500">TCB দর যাচাই ও ১৬১২১ অভিযোগ</p>
+          </div>
+        </button>
+
+        <button onclick="App.switchTab('market')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
+          <span class="text-2xl">🛒</span>
+          <h3 data-i18n="cardMarketTitle" class="font-bold text-base">বাজারদর ও সিন্ডিকেট রিপোর্ট</h3>
+          <p data-i18n="cardMarketDesc" class="text-xs text-slate-500">চাল, ডাল, তেল, পেঁয়াজ, ডিমের সরকারি/TCB দাম যাচাই ও ১ ক্লিকে ১৬১২১ অভিযোগ।</p>
+        </button>
         <button onclick="App.switchTab('leaderboard')" class="service-card text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
           <span class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-xl flex items-center justify-center shrink-0">🏆</span>
           <div>
@@ -860,6 +877,41 @@
             </div>
             <a href="tel:999" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-civic-crimson text-white text-xs font-bold transition">📞 সরাসরি জাতীয় জরুরি সেবা ৯৯৯ কল করুন</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SUB-PAGE: MARKET PRICE VERIFIER & SYNDICATE REPORT ===================== -->
+    <section id="tab-market" class="tab-panel hidden space-y-5">
+      <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-bold text-civic-primary dark:text-emerald-400 hover:underline">← সকল সেবায় ফিরে যান</button>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-extrabold">🛒 নিত্যপণ্যের সরকারি / TCB বাজারদর</h2>
+              <p class="text-xs text-slate-500">দোকানে নির্ধারিত দামের চেয়ে বেশি চাইলে ১ ক্লিকে ভোক্তা অধিকার (১৬১২১)-এ অভিযোগ করুন।</p>
+            </div>
+            <a href="tel:16121" class="px-3 py-1.5 rounded-xl bg-civic-crimson text-white text-xs font-bold">📞 ১৬১২১</a>
+          </div>
+          <div id="marketPriceGrid" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-3 h-fit">
+          <h3 class="font-bold text-base">⚖️ অতিরিক্ত দাম যাচাই ও সিন্ডিকেট রিপোর্ট</h3>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">পণ্য নির্বাচন করুন</label>
+            <select id="marketItemSelect" onchange="Services.checkMarketOvercharge()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">দোকানে চাওয়া দাম (টাকা)</label>
+            <input id="marketAskedPrice" type="number" oninput="Services.checkMarketOvercharge()" placeholder="যেমন: ৯৫" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">বাজার / দোকানের নাম ও এলাকা</label>
+            <input id="marketShopName" type="text" placeholder="যেমন: মিরপুর-১০ কাঁচাবাজার, দোকান ১২" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+          </div>
+          <div id="marketCheckOutput"></div>
+          <button type="button" onclick="Services.reportMarketSyndicate()" class="w-full py-2.5 rounded-xl bg-civic-crimson hover:bg-red-800 text-white text-sm font-bold shadow-sm transition">🚨 ১ ক্লিকে ভোক্তা অধিকার (১৬১২১) অভিযোগ করুন</button>
         </div>
       </div>
     </section>

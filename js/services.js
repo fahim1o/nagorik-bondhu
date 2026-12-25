@@ -1153,7 +1153,19 @@ const Services = {
         </div>
         <p class="font-bold text-sm">${esc(c.area)}, ${esc(c.district)} — <span class="font-normal text-slate-500">${esc(c.department)}</span></p>
         <p class="text-xs text-slate-600 dark:text-slate-400 whitespace-pre-line line-clamp-3">${esc(c.draft)}</p>
-        ${c.photoData ? `<img src="${c.photoData}" alt="Complaint evidence" class="h-28 w-auto rounded-lg border border-slate-200 dark:border-slate-700 object-cover cursor-pointer" onclick="window.open(this.src, '_blank')" />` : ''}
+        ${(c.photoData || c.afterPhotoData) ? `
+          <div class="grid ${c.photoData && c.afterPhotoData ? 'grid-cols-2' : 'grid-cols-1'} gap-2 pt-1">
+            ${c.photoData ? `
+              <div class="space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 text-[10px] font-bold">${isBn ? 'আগে (Before)' : 'Before'}</span>
+                <img src="${c.photoData}" alt="Before photo" class="h-28 w-full rounded-lg border border-slate-200 dark:border-slate-700 object-cover cursor-pointer" onclick="window.open(this.src, '_blank')" />
+              </div>` : ''}
+            ${c.afterPhotoData ? `
+              <div class="space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">${isBn ? '✅ সমাধানের পর (After)' : '✅ After Resolution'}</span>
+                <img src="${c.afterPhotoData}" alt="After photo" class="h-28 w-full rounded-lg border-2 border-emerald-400 object-cover cursor-pointer" onclick="window.open(this.src, '_blank')" />
+              </div>` : ''}
+          </div>` : ''}
         ${c.adminRemark ? `<div class="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-xs"><strong>${isBn ? 'প্রশাসনের আপডেট:' : 'Official Update:'}</strong> ${esc(c.adminRemark)}</div>` : `<p class="text-[11px] text-slate-400">${isBn ? 'প্রশাসন যাচাই করার পর এখানে অফিসিয়াল মন্তব্য দেখা যাবে।' : 'Official remarks will appear here once reviewed by administration.'}</p>`}
       </div>`).join('');
   },
@@ -1872,6 +1884,104 @@ const Services = {
     App.renderProfile();
     this.renderLeaderboard();
     App.toast(Store.state.lang === 'bn' ? 'প্রোফাইল হালনাগাদ হয়েছে।' : 'Profile updated.');
+  },
+
+
+  // --- MARKET PRICE VERIFIER & SYNDICATE REPORT (TCB / DNCRP 16121) ---
+  renderMarketPrices() {
+    const isBn = Store.state.lang === 'bn';
+    const esc = Validator.escapeHtml;
+    const grid = document.getElementById('marketPriceGrid');
+    const sel = document.getElementById('marketItemSelect');
+    const list = NBData.MARKET_PRICES || [];
+
+    if (sel && sel.options.length !== list.length) {
+      sel.innerHTML = list.map(it =>
+        `<option value="${esc(it.id)}">${esc(isBn ? it.nameBn : it.nameEn)} (৳${it.minPrice}–৳${it.maxPrice})</option>`
+      ).join('');
+    } else if (sel) {
+      const cur = sel.value;
+      sel.innerHTML = list.map(it =>
+        `<option value="${esc(it.id)}" ${it.id === cur ? 'selected' : ''}>${esc(isBn ? it.nameBn : it.nameEn)} (৳${it.minPrice}–৳${it.maxPrice})</option>`
+      ).join('');
+    }
+
+    if (grid) {
+      grid.innerHTML = list.map(it => `
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-sm text-slate-900 dark:text-slate-100">${esc(isBn ? it.nameBn : it.nameEn)}</p>
+            <p class="text-xs text-slate-500">${isBn ? 'সরকারি / TCB নির্ধারিত দর' : 'Official / TCB Reference Price'}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 font-mono font-bold text-xs">৳${it.minPrice} – ৳${it.maxPrice}</span>
+            <button type="button" onclick="Services.quickSelectMarketItem('${esc(it.id)}')" class="block mt-1 ml-auto text-[11px] font-bold text-civic-crimson hover:underline">${isBn ? 'বেশি দাম? রিপোর্ট →' : 'Overcharged? Report →'}</button>
+          </div>
+        </div>`).join('');
+    }
+    this.checkMarketOvercharge();
+  },
+
+  quickSelectMarketItem(itemId) {
+    const sel = document.getElementById('marketItemSelect');
+    const inp = document.getElementById('marketAskedPrice');
+    if (sel) sel.value = itemId;
+    this.checkMarketOvercharge();
+    if (inp) {
+      inp.focus();
+      inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  },
+
+  checkMarketOvercharge() {
+    const isBn = Store.state.lang === 'bn';
+    const itemId = document.getElementById('marketItemSelect')?.value;
+    const asked = parseFloat(document.getElementById('marketAskedPrice')?.value) || 0;
+    const out = document.getElementById('marketCheckOutput');
+    if (!out) return;
+    const item = (NBData.MARKET_PRICES || []).find(x => x.id === itemId) || NBData.MARKET_PRICES[0];
+    if (!item) return;
+
+    if (!asked) {
+      out.innerHTML = `<p class="text-xs text-slate-500">${isBn ? `নির্ধারিত সরকারি দর: <strong>৳${item.minPrice} – ৳${item.maxPrice}</strong>। দোকানে চাওয়া দাম লিখুন।` : `Official range: <strong>BDT ${item.minPrice} – ${item.maxPrice}</strong>. Enter the shop's asked price.`}</p>`;
+      return;
+    }
+
+    const diff = asked - item.maxPrice;
+    if (diff > 0) {
+      out.innerHTML = `
+        <div class="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 space-y-1.5">
+          <p class="text-sm font-extrabold text-civic-crimson dark:text-red-300">🚨 ${isBn ? `অতিরিক্ত দাম: ৳${diff} বেশি চাওয়া হচ্ছে!` : `Overcharged by BDT ${diff}!`}</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300">${isBn ? `TCB সর্বোচ্চ দর ৳${item.maxPrice}, কিন্তু দোকানি চেয়েছে ৳${asked}। ভোক্তা অধিকার আইন, ২০০৯ অনুযায়ী অভিযোগ প্রমাণিত হলে জরিমানার ২৫% আপনি পুরস্কার পাবেন।` : `TCB max price is BDT ${item.maxPrice}, shop asked BDT ${asked}. Under Consumer Rights Act 2009, you can report to DNCRP (16121).`}</p>
+        </div>`;
+    } else {
+      out.innerHTML = `
+        <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <p class="text-sm font-bold text-civic-primary dark:text-emerald-300">✅ ${isBn ? `দামটি নির্ধারিত সীমার (৳${item.minPrice}–৳${item.maxPrice}) মধ্যেই আছে।` : `Price is within the official TCB range (BDT ${item.minPrice}–${item.maxPrice}).`}</p>
+        </div>`;
+    }
+  },
+
+  reportMarketSyndicate() {
+    const isBn = Store.state.lang === 'bn';
+    const itemId = document.getElementById('marketItemSelect')?.value;
+    const asked = document.getElementById('marketAskedPrice')?.value || '';
+    const shop = Validator.cleanText(document.getElementById('marketShopName')?.value, 140) || (isBn ? 'স্থানীয় বাজার' : 'Local Market');
+    const item = (NBData.MARKET_PRICES || []).find(x => x.id === itemId) || NBData.MARKET_PRICES[0];
+
+    App.switchTab('complaints');
+    const catEl = document.getElementById('compCategory');
+    const areaEl = document.getElementById('compArea');
+    const descEl = document.getElementById('compDesc');
+    if (catEl) catEl.value = 'consumer';
+    if (areaEl) areaEl.value = shop;
+    if (descEl && item) {
+      descEl.value = isBn
+        ? `বাজার/দোকান: ${shop}। পণ্য: ${item.nameBn}। সরকারি/TCB নির্ধারিত সর্বোচ্চ দাম ৳${item.maxPrice}, কিন্তু দোকানি অতিরিক্ত দাম (৳${asked || item.maxPrice + 15}) দাবি করছে। ভোক্তা অধিকার (১৬১২১) অনুযায়ী দ্রুত ব্যবস্থা নেওয়ার অনুরোধ জানাচ্ছি।`
+        : `Market/Shop: ${shop}. Item: ${item.nameEn}. Official TCB max price is BDT ${item.maxPrice}, but shop is overcharging (BDT ${asked || item.maxPrice + 15}). Requesting immediate DNCRP (16121) enforcement.`;
+    }
+    this.analyzeComplaintEmergency();
+    App.toast(isBn ? '✨ ভোক্তা অধিকার (১৬১২১) অভিযোগ ফর্ম অটো-ফিল হয়েছে!' : '✨ DNCRP (16121) complaint form auto-filled!');
   },
 
   downloadText(filename, content) {

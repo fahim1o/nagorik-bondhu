@@ -189,6 +189,18 @@ const NBData = {
     }
   ],
 
+  MARKET_PRICES: [
+    { id: 'mp_rice', nameBn: 'মিনিকেট চাল (১ কেজি)', nameEn: 'Miniket Rice (1 kg)', unitBn: 'কেজি', unitEn: 'kg', minPrice: 68, maxPrice: 75, cat: 'essential' },
+    { id: 'mp_coarse', nameBn: 'মোটা চাল / স্বর্ণা (১ কেজি)', nameEn: 'Coarse Rice / Swarna (1 kg)', unitBn: 'কেজি', unitEn: 'kg', minPrice: 52, maxPrice: 56, cat: 'essential' },
+    { id: 'mp_oil', nameBn: 'বোতলজাত সয়াবিন তেল (১ লিটার)', nameEn: 'Bottled Soybean Oil (1 Litre)', unitBn: 'লিটার', unitEn: 'L', minPrice: 163, maxPrice: 167, cat: 'essential' },
+    { id: 'mp_dal', nameBn: 'মসুর ডাল (১ কেজি)', nameEn: 'Red Lentil / Masoor Dal (1 kg)', unitBn: 'কেজি', unitEn: 'kg', minPrice: 110, maxPrice: 130, cat: 'essential' },
+    { id: 'mp_onion', nameBn: 'দেশি পেঁয়াজ (১ কেজি)', nameEn: 'Local Onion (1 kg)', unitBn: 'কেজি', unitEn: 'kg', minPrice: 70, maxPrice: 85, cat: 'vegetable' },
+    { id: 'mp_potato', nameBn: 'আলু (১ কেজি)', nameEn: 'Potato (1 kg)', unitBn: 'কেজি', unitEn: 'kg', minPrice: 45, maxPrice: 55, cat: 'vegetable' },
+    { id: 'mp_egg', nameBn: 'ফার্মের মুরগির ডিম (১ হালি / ৪টি)', nameEn: 'Farm Eggs (4 pcs / Hali)', unitBn: 'হালি', unitEn: '4 pcs', minPrice: 48, maxPrice: 52, cat: 'protein' },
+    { id: 'mp_chicken', nameBn: 'ব্রয়লার মুরগি (১ কেজি)', nameEn: 'Broiler Chicken (1 kg)', unitBn: 'কেজি', unitEn: 'kg', minPrice: 175, maxPrice: 195, cat: 'protein' },
+    { id: 'mp_sugar', nameBn: 'চিনি (১ কেজি)', nameEn: 'Sugar (1 kg)', unitBn: 'কেজি', unitEn: 'kg', minPrice: 125, maxPrice: 135, cat: 'essential' }
+  ],
+
   HOSPITAL_FEES: [
     { test: 'CBC (Complete Blood Count)', fee: '৳১৫০', hospitals: 'DMCH, Suhrawardy, Kurmitola' },
     { test: 'Digital Chest X-Ray', fee: '৳২০০', hospitals: 'DMCH, Suhrawardy, Kurmitola' },
@@ -211,6 +223,7 @@ const NBData = {
     { id: 's_brta', tab: 'commute', titleBn: 'BRTA বাস ভাড়া যাচাই ও GPS SOS', titleEn: 'BRTA Bus Fare Checker & GPS SOS', catBn: 'যাতায়াত', catEn: 'Commute', keys: 'brta bus fare commute sos gps বাস ভাড়া যাতায়াত অতিরিক্ত ভাড়া' },
     { id: 's_map', tab: 'map', titleBn: 'স্মার্ট সমস্যা মানচিত্র (পিন ও আপভোট)', titleEn: 'Live Civic Issue Map', catBn: 'মানচিত্র', catEn: 'Map', keys: 'map hazard pin location মানচিত্র ম্যাপ পিন গর্ত জলাবদ্ধতা' },
     { id: 's_lb', tab: 'leaderboard', titleBn: 'নাগরিক লিডারবোর্ড, সাপ্তাহিক মিশন ও কুইজ', titleEn: 'Civic Leaderboard, Missions & Daily Quiz', catBn: 'কমিউনিটি', catEn: 'Community', keys: 'leaderboard mission quiz points kudos rank লিডারবোর্ড মিশন কুইজ পয়েন্ট র‍্যাংক' },
+    { id: 's_market', tab: 'market', titleBn: 'বাজারদর যাচাইকারী ও সিন্ডিকেট রিপোর্ট (১৬১২১)', titleEn: 'Market Price Verifier & Syndicate Report (16121)', catBn: 'বাজারদর', catEn: 'Market Price', keys: 'market price bazar bazar-dor tcb চাল ডাল তেল পেঁয়াজ ডিম মুরগি সিন্ডিকেট ভোক্তা অধিকার 16121 overcharge rice oil egg onion' },
     { id: 's_sos', action: 'sos', titleBn: 'তাৎক্ষণিক জরুরি SOS ডিসপ্যাচ (৯৯৯ / ফায়ার / দুদক)', titleEn: 'Emergency SOS Dispatch (999 / Fire / ACC)', catBn: 'জরুরি', catEn: 'Emergency', keys: 'sos 999 fire ambulance police bribe gas emergency আগুন ফায়ার পুলিশ অ্যাম্বুলেন্স গ্যাস ঘুষ ৯৯৯ ১৬১৬৩' }
   ]
 };

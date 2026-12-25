@@ -1,0 +1,24 @@
+{
+  "name": "নাগরিকবন্ধু (NagorikBondhu) — Smart Citizen Portal",
+  "short_name": "নাগরিকবন্ধু",
+  "description": "বাংলাদেশের ১২ সিটি কর্পোরেশন ও ৬৪ জেলার নাগরিক সেবা, জরুরি ৯৯৯ SOS, অভিযোগ ট্র্যাকার ও বাজারদর যাচাইকারী।",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#047857",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
