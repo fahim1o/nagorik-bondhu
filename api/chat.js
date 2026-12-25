@@ -1,4 +1,53 @@
-// Vercel Serverless Function (CommonJS) — Bondhu AI v5.0 (Actionable Civic Advisor + Vision + Voice)
+// Vercel Serverless Function (CommonJS) — Bondhu AI v5.2 (Auto-Model Discovery + Actionable Advisor)
+async function callGemini(apiKey, model, parts, maxOutputTokens, temperature) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts }],
+      generationConfig: {
+        temperature,
+        maxOutputTokens,
+        responseMimeType: 'application/json'
+      }
+    })
+  });
+  if (!response.ok) {
+    let msg = '';
+    try {
+      const errBody = await response.json();
+      msg = errBody?.error?.message ? `: ${String(errBody.error.message).slice(0, 80)}` : '';
+    } catch (_) {}
+    return { ok: false, status: response.status, error: `${model} (${response.status}${msg})` };
+  }
+  const data = await response.json();
+  const rawParts = data?.candidates?.[0]?.content?.parts || [];
+  const rawText = rawParts.map(p => p.text || '').join('\n').trim();
+  const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+  if (!jsonMatch) return { ok: false, status: 200, error: `${model} (no JSON)` };
+  try {
+    return { ok: true, model, parsed: JSON.parse(jsonMatch[0]) };
+  } catch (_) {
+    return { ok: false, status: 200, error: `${model} (bad JSON)` };
+  }
+}
+
+async function discoverFlashModel(apiKey, tried) {
+  try {
+    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    const list = (data.models || [])
+      .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+      .map(m => String(m.name || '').replace(/^models\//, ''))
+      .filter(name => /gemini/i.test(name) && /flash/i.test(name) && !/tts|image|audio|embedding|live/i.test(name) && !tried.includes(name));
+    return list[0] || null;
+  } catch (_) {
+    return null;
+  }
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store');
@@ -81,27 +130,28 @@ Return ONLY valid JSON:
       }
     }
 
-    const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
-    let lastErr = '';
+    const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest'];
+    const errors = [];
+
     for (const model of models) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: { temperature: 0.4, maxOutputTokens: 550, responseMimeType: 'application/json' }
-        })
-      });
-      if (!response.ok) { lastErr = `${model} (${response.status})`; continue; }
-      const data = await response.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-      if (!jsonMatch) { lastErr = `${model} (invalid JSON)`; continue; }
-      const parsed = JSON.parse(jsonMatch[0]);
-      return res.status(200).json({ fallback: false, source: 'Gemini AI', model, ...parsed });
+      const r = await callGemini(apiKey, model, parts, 1200, 0.4);
+      if (r.ok) {
+        return res.status(200).json({ fallback: false, source: 'Gemini AI', model: r.model, ...r.parsed });
+      }
+      errors.push(r.error);
+      if (r.status === 401 || r.status === 403) break;
     }
-    return res.status(200).json({ fallback: true, reason: lastErr || 'Model unavailable' });
+
+    const discovered = await discoverFlashModel(apiKey, models);
+    if (discovered) {
+      const r = await callGemini(apiKey, discovered, parts, 1200, 0.4);
+      if (r.ok) {
+        return res.status(200).json({ fallback: false, source: 'Gemini AI', model: r.model, ...r.parsed });
+      }
+      errors.push(r.error);
+    }
+
+    return res.status(200).json({ fallback: true, reason: errors.join(' | ') || 'Model unavailable' });
   } catch (err) {
     return res.status(200).json({ fallback: true, reason: err.message || 'Chat error' });
   }

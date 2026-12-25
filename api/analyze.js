@@ -1,4 +1,53 @@
-// Vercel Serverless Function (CommonJS) — Ultra-Fast Multimodal AI Emergency Detector (v15)
+// Vercel Serverless Function (CommonJS) — Ultra-Fast Multimodal AI Emergency Detector (v17)
+async function callGemini(apiKey, model, parts, maxOutputTokens, temperature) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts }],
+      generationConfig: {
+        temperature,
+        maxOutputTokens,
+        responseMimeType: 'application/json'
+      }
+    })
+  });
+  if (!response.ok) {
+    let msg = '';
+    try {
+      const errBody = await response.json();
+      msg = errBody?.error?.message ? `: ${String(errBody.error.message).slice(0, 80)}` : '';
+    } catch (_) {}
+    return { ok: false, status: response.status, error: `${model} (${response.status}${msg})` };
+  }
+  const data = await response.json();
+  const rawParts = data?.candidates?.[0]?.content?.parts || [];
+  const rawText = rawParts.map(p => p.text || '').join('\n').trim();
+  const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+  if (!jsonMatch) return { ok: false, status: 200, error: `${model} (no JSON)` };
+  try {
+    return { ok: true, model, parsed: JSON.parse(jsonMatch[0]) };
+  } catch (_) {
+    return { ok: false, status: 200, error: `${model} (bad JSON)` };
+  }
+}
+
+async function discoverFlashModel(apiKey, tried) {
+  try {
+    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    const list = (data.models || [])
+      .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+      .map(m => String(m.name || '').replace(/^models\//, ''))
+      .filter(name => /gemini/i.test(name) && /flash/i.test(name) && !/tts|image|audio|embedding|live/i.test(name) && !tried.includes(name));
+    return list[0] || null;
+  } catch (_) {
+    return null;
+  }
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store');
@@ -20,7 +69,7 @@ Carefully inspect the attached photo (if provided) and the text description.
 IMPORTANT VISUAL SEVERITY RULES:
 - Open/missing manhole cover, exposed live electric wire, fire, gas leak, collapsed road/bridge -> "Critical" (score 85-98)
 - Severely clogged/overflowing drain, waterlogged/flooded street, large garbage dump blocking road/drain, major pothole -> "High" (score 68-84)
-- Moderate garbage pile, broken streetlight, minor road damage, bad odor -> "Medium" (score 40-65)
+- Moderate garbage pile, broken streetlight, minor road damage, bad odor, mosquito breeding -> "Medium" (score 40-65)
 - Minor cosmetic issue -> "Low" (score 15-39)
 If a photo is provided, base your assessment primarily on what you actually see in the photo, even if the text is generic.
 
@@ -43,42 +92,58 @@ Return ONLY valid JSON:
       if (match) parts.push({ inline_data: { mime_type: match[1], data: match[2] } });
     }
 
-    const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
-    let lastErr = '';
+    const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest'];
+    const errors = [];
 
     for (const model of models) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: { temperature: 0.15, maxOutputTokens: 380, responseMimeType: 'application/json' }
-        })
-      });
-      if (!response.ok) { lastErr = `${model} (${response.status})`; continue; }
-      const data = await response.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-      if (!jsonMatch) { lastErr = `${model} (invalid JSON)`; continue; }
-      const parsed = JSON.parse(jsonMatch[0]);
-      const allowed = ['Critical', 'High', 'Medium', 'Low'];
-      const allowedCats = ['road', 'water', 'waste', 'consumer', 'corruption'];
-      return res.status(200).json({
-        fallback: false,
-        source: 'Gemini AI',
-        model,
-        level: allowed.includes(parsed.level) ? parsed.level : 'Medium',
-        score: Math.max(10, Math.min(99, parseInt(parsed.score, 10) || 55)),
-        detectedCategory: allowedCats.includes(parsed.detectedCategory) ? parsed.detectedCategory : category,
-        reasonBn: String(parsed.reasonBn || '').slice(0, 300),
-        reasonEn: String(parsed.reasonEn || '').slice(0, 300),
-        recommendedDept: String(parsed.recommendedDept || '').slice(0, 80),
-        immediateActionBn: String(parsed.immediateActionBn || '').slice(0, 220),
-        immediateActionEn: String(parsed.immediateActionEn || '').slice(0, 220)
-      });
+      const r = await callGemini(apiKey, model, parts, 1200, 0.15);
+      if (r.ok) {
+        const parsed = r.parsed;
+        const allowed = ['Critical', 'High', 'Medium', 'Low'];
+        const allowedCats = ['road', 'water', 'waste', 'consumer', 'corruption'];
+        return res.status(200).json({
+          fallback: false,
+          source: 'Gemini AI',
+          model: r.model,
+          level: allowed.includes(parsed.level) ? parsed.level : 'Medium',
+          score: Math.max(10, Math.min(99, parseInt(parsed.score, 10) || 55)),
+          detectedCategory: allowedCats.includes(parsed.detectedCategory) ? parsed.detectedCategory : category,
+          reasonBn: String(parsed.reasonBn || '').slice(0, 300),
+          reasonEn: String(parsed.reasonEn || '').slice(0, 300),
+          recommendedDept: String(parsed.recommendedDept || '').slice(0, 80),
+          immediateActionBn: String(parsed.immediateActionBn || '').slice(0, 220),
+          immediateActionEn: String(parsed.immediateActionEn || '').slice(0, 220)
+        });
+      }
+      errors.push(r.error);
+      if (r.status === 401 || r.status === 403) break;
     }
-    return res.status(200).json({ fallback: true, reason: lastErr || 'Model unavailable' });
+
+    const discovered = await discoverFlashModel(apiKey, models);
+    if (discovered) {
+      const r = await callGemini(apiKey, discovered, parts, 1200, 0.15);
+      if (r.ok) {
+        const parsed = r.parsed;
+        const allowed = ['Critical', 'High', 'Medium', 'Low'];
+        const allowedCats = ['road', 'water', 'waste', 'consumer', 'corruption'];
+        return res.status(200).json({
+          fallback: false,
+          source: 'Gemini AI',
+          model: r.model,
+          level: allowed.includes(parsed.level) ? parsed.level : 'Medium',
+          score: Math.max(10, Math.min(99, parseInt(parsed.score, 10) || 55)),
+          detectedCategory: allowedCats.includes(parsed.detectedCategory) ? parsed.detectedCategory : category,
+          reasonBn: String(parsed.reasonBn || '').slice(0, 300),
+          reasonEn: String(parsed.reasonEn || '').slice(0, 300),
+          recommendedDept: String(parsed.recommendedDept || '').slice(0, 80),
+          immediateActionBn: String(parsed.immediateActionBn || '').slice(0, 220),
+          immediateActionEn: String(parsed.immediateActionEn || '').slice(0, 220)
+        });
+      }
+      errors.push(r.error);
+    }
+
+    return res.status(200).json({ fallback: true, reason: errors.join(' | ') || 'Model unavailable' });
   } catch (err) {
     return res.status(200).json({ fallback: true, reason: err.message || 'Analysis error' });
   }

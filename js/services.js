@@ -80,7 +80,7 @@ const Services = {
       'পানি নেই', 'no water', 'ড্রেন', 'drain', 'ড্রেন উপচে', 'overflow', 'পানি জমে', 'ভাঙ্গা', 'গর্ত', 'অবৈধ', 'illegal'
     ];
     const mediumWords = [
-      'ময়লা', 'বর্জ্য', 'garbage', 'waste', 'সড়কবাতি', 'streetlight', 'ফগিং', 'fogging', 'অতিরিক্ত দাম', 'overcharge',
+      'ময়লা', 'বর্জ্য', 'garbage', 'waste', 'সড়কবাতি', 'streetlight', 'মশা', 'mosha', 'mosquito', 'ফগিং', 'fogging', 'অতিরিক্ত দাম', 'overcharge',
       'ভেজাল', 'adulterated', 'দুর্গন্ধ', 'smell', 'ফুটপাত', 'footpath'
     ];
 
