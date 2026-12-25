@@ -19,8 +19,30 @@
 </head>
 <body class="text-slate-900 dark:text-slate-100 antialiased selection:bg-emerald-200 dark:selection:bg-emerald-900">
 
-  <!-- TOP HEADER (Clean 4-item navigation) -->
-  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+  <!-- SOVEREIGN GOVTECH UTILITY STRIP -->
+  <div class="bg-[#022c22] text-emerald-50 text-[11px] sm:text-xs border-b border-emerald-900/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 truncate">
+        <span class="relative flex h-2 w-2 shrink-0">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500 ring-1 ring-emerald-300"></span>
+        </span>
+        <span data-i18n="govStripTitle" class="font-semibold tracking-wide truncate">বাংলাদেশ জাতীয় নাগরিক সেবা পোর্টাল · স্মার্ট বাংলাদেশ</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-3 font-mono text-[11px] text-emerald-200/95 shrink-0">
+        <a href="tel:999" class="hover:text-white transition">🚨 ৯৯৯</a>
+        <span class="opacity-40">·</span>
+        <a href="tel:333" class="hover:text-white transition">📞 ৩৩৩</a>
+        <span class="opacity-40">·</span>
+        <a href="tel:106" class="hover:text-white transition">⚖️ দুদক ১০৬</a>
+        <span class="opacity-40">·</span>
+        <a href="tel:16121" class="hover:text-white transition">🛒 ১৬১২১</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP HEADER (Sovereign Editorial 4-item Navigation) -->
+  <header class="sticky top-0 z-40 bg-white/92 dark:bg-slate-900/92 backdrop-blur-md border-b-2 border-civic-primary/80 dark:border-emerald-700/70 shadow-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
       <button onclick="App.switchTab('home')" class="flex items-center gap-2.5 text-left group">
@@ -68,143 +90,245 @@
 
     <!-- ===================== TAB 1: HOME ===================== -->
     <section id="tab-home" class="tab-panel space-y-8">
-      <!-- Clean Hero with Universal Search & Emergency SOS -->
-      <div class="hero-surface rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-card">
-        <div class="max-w-3xl mx-auto text-center space-y-4">
-          <span data-i18n="heroBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-civic-primary/20 text-civic-primary dark:text-emerald-300 text-xs font-bold">১২ সিটি কর্পোরেশন · ৬৪ জেলা</span>
-          <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">বাংলাদেশের সকল নাগরিক সেবা, এখন এক প্ল্যাটফর্মে</h1>
-          <p data-i18n="heroSub" class="text-sm sm:text-base text-slate-600 dark:text-slate-400">জরুরি সাহায্য, অভিযোগ দাখিল, সিটি টিকিট, সরকারি ফি ও রক্তদাতা খুঁজুন সহজেই।</p>
-
-          <!-- Universal Search Bar -->
-          <div class="relative max-w-2xl mx-auto pt-2 text-left">
-            <div class="flex items-center bg-slate-50 dark:bg-slate-950 border-2 border-slate-200 dark:border-slate-700 focus-within:border-civic-primary rounded-2xl px-4 py-2.5 shadow-sm transition">
-              <span class="text-slate-400 mr-2.5 text-lg">🔍</span>
-              <input id="heroSearchInput" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="খুঁজুন: পাসপোর্ট ফি, ৯৯৯, জিডি, রক্তদাতা, ভাড়া, ম্যাপ..." class="w-full bg-transparent text-sm sm:text-base focus:outline-none placeholder:text-slate-400" />
-            </div>
-            <div id="heroSearchResults" class="hidden absolute left-0 right-0 top-full mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl overflow-hidden z-30"></div>
+      <!-- Photographic Hero Carousel (Sovereign Editorial GovTech) -->
+      <div class="space-y-3">
+        <div id="heroCarouselWrap" class="hero-carousel rounded-3xl border border-emerald-900/20 dark:border-slate-800 px-5 py-8 sm:px-10 sm:py-12">
+          <!-- Auto-Fading Real Bangladesh Landmark Slides -->
+          <div id="heroSlidesLayer" class="hero-slides-layer" aria-hidden="true">
+            <img src="/assets/bd-heritage.jpg" onerror="this.src='/assets/hero-banner.png'" alt="বাংলাদেশ জেলা প্রশাসন ও ঐতিহ্যবাহী স্থাপনা" class="hero-slide is-active" data-caption="🏛️ জেলা প্রশাসন ও ঐতিহ্যবাহী স্থাপনা · নাগরিক সেবা পোর্টাল" />
+            <img src="/assets/bd-cityscape.jpg" onerror="this.src='/assets/hero-banner.png'" alt="আধুনিক ঢাকা ও স্মার্ট অবকাঠামো" class="hero-slide" data-caption="🌆 আধুনিক ঢাকা · স্মার্ট বাংলাদেশ অবকাঠামো" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/National_Parliament_of_Bangladesh_%28Jatiya_Sangsad_Bhaban%29.jpg/1280px-National_Parliament_of_Bangladesh_%28Jatiya_Sangsad_Bhaban%29.jpg" onerror="this.src='/assets/hero-banner.png'" alt="জাতীয় সংসদ ভবন" class="hero-slide" data-caption="🏛️ জাতীয় সংসদ ভবন · বাংলাদেশ জাতীয় তথ্য বাতায়ন" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Padma_Multipurpose_Bridge.jpg/1280px-Padma_Multipurpose_Bridge.jpg" onerror="this.src='/assets/hero-banner.png'" alt="পদ্মা বহুমুখী সেতু" class="hero-slide" data-caption="🌉 পদ্মা বহুমুখী সেতু · সংযুক্ত বাংলাদেশ" />
+            <img src="/assets/hero-banner.png" alt="জাতীয় স্মৃতিসৌধ ও স্মার্ট বাংলাদেশ" class="hero-slide" data-caption="🇧🇩 জাতীয় স্মৃতিসৌধ · স্মার্ট বাংলাদেশ নাগরিক সেবা" />
           </div>
+          <!-- Calibrated Sovereign Emerald Scrim -->
+          <div class="hero-scrim" aria-hidden="true"></div>
 
-          <!-- Primary Action Buttons -->
-          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-            <button onclick="App.openSosModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-civic-crimson hover:bg-red-800 text-white text-sm font-bold shadow-sm transition">
-              <span>🚨</span><span data-i18n="sosBtn">জরুরি SOS / ৯৯৯</span>
-            </button>
-            <button onclick="App.switchTab('complaints')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-sm font-bold shadow-sm transition">
-              <span>📝</span><span data-i18n="quickComplaint">অভিযোগ দাখিল</span>
-            </button>
-            <button onclick="App.switchTab('cityhub')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold transition">
-              <span>🏙️</span><span data-i18n="quickCity">সিটি ও জেলা হাব</span>
-            </button>
-            <button onclick="App.switchTab('health')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold transition">
-              <span>🩸</span><span data-i18n="quickBlood">রক্তদাতা</span>
-            </button>
+          <!-- Foreground Editorial Content -->
+          <div class="relative z-10 max-w-3xl mx-auto text-center space-y-5">
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <span data-i18n="heroBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 dark:bg-slate-900/90 border border-emerald-200/70 dark:border-emerald-800 text-civic-primary dark:text-emerald-300 text-xs font-bold shadow-xs">১২ সিটি কর্পোরেশন · ৬৪ জেলা</span>
+              <span id="heroSlideCaption" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/65 text-emerald-50 text-[11px] font-semibold backdrop-blur-sm border border-white/15">🏛️ জেলা প্রশাসন ও ঐতিহ্যবাহী স্থাপনা · নাগরিক সেবা পোর্টাল</span>
+            </div>
+
+            <div class="space-y-2.5">
+              <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)] leading-tight">বাংলাদেশের সকল নাগরিক সেবা, এখন এক প্ল্যাটফর্মে</h1>
+              <p data-i18n="heroSub" class="text-sm sm:text-base text-emerald-50/95 font-medium max-w-2xl mx-auto drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">জরুরি সাহায্য, অভিযোগ দাখিল, সিটি টিকিট, সরকারি ফি ও রক্তদাতা খুঁজুন সহজেই।</p>
+            </div>
+
+            <!-- Elevated Universal Search Bar -->
+            <div class="relative max-w-2xl mx-auto pt-1 text-left">
+              <div class="flex items-center bg-white/97 dark:bg-slate-950/95 border-2 border-white/85 dark:border-slate-700 focus-within:border-emerald-400 rounded-2xl px-4 py-3 shadow-xl transition backdrop-blur-md">
+                <span class="text-slate-400 mr-3 text-lg">🔍</span>
+                <input id="heroSearchInput" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="খুঁজুন: পাসপোর্ট ফি, ৯৯৯, জিডি, রক্তদাতা, ভাড়া, ম্যাপ..." class="w-full bg-transparent text-sm sm:text-base text-slate-900 dark:text-white focus:outline-none placeholder:text-slate-400" />
+              </div>
+              <div id="heroSearchResults" class="hidden absolute left-0 right-0 top-full mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden z-30"></div>
+            </div>
+
+            <!-- Primary & Secondary Action CTAs -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              <button onclick="App.openSosModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-civic-crimson hover:bg-red-800 text-white text-sm font-bold shadow-lg shadow-red-950/30 transition active:scale-[0.98]">
+                <span>🚨</span><span data-i18n="sosBtn">জরুরি SOS / ৯৯৯</span>
+              </button>
+              <button onclick="App.switchTab('complaints')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-civic-primary hover:bg-civic-dark text-white text-sm font-bold shadow-lg shadow-emerald-950/30 border border-emerald-400/35 transition active:scale-[0.98]">
+                <span>📝</span><span data-i18n="quickComplaint">অভিযোগ দাখিল</span>
+              </button>
+              <button onclick="App.switchTab('cityhub')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/92 dark:bg-slate-900/90 hover:bg-white dark:hover:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm font-bold shadow-md transition active:scale-[0.98]">
+                <span>🏙️</span><span data-i18n="quickCity">সিটি ও জেলা হাব</span>
+              </button>
+              <button onclick="App.switchTab('health')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/92 dark:bg-slate-900/90 hover:bg-white dark:hover:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm font-bold shadow-md transition active:scale-[0.98]">
+                <span>🩸</span><span data-i18n="quickBlood">রক্তদাতা</span>
+              </button>
+            </div>
+
+            <!-- Carousel Controls (Prev · Indicator Dots · Next) -->
+            <div class="flex items-center justify-center gap-3 pt-1">
+              <button type="button" onclick="App.stepHeroSlide(-1)" aria-label="Previous slide" class="w-7 h-7 rounded-full bg-black/35 hover:bg-black/60 text-white text-xs font-bold flex items-center justify-center backdrop-blur-xs transition">‹</button>
+              <div id="heroSlideDots" class="flex items-center gap-1.5">
+                <button type="button" onclick="App.goHeroSlide(0)" class="hero-dot is-active" aria-label="Slide 1"></button>
+                <button type="button" onclick="App.goHeroSlide(1)" class="hero-dot" aria-label="Slide 2"></button>
+                <button type="button" onclick="App.goHeroSlide(2)" class="hero-dot" aria-label="Slide 3"></button>
+                <button type="button" onclick="App.goHeroSlide(3)" class="hero-dot" aria-label="Slide 4"></button>
+                <button type="button" onclick="App.goHeroSlide(4)" class="hero-dot" aria-label="Slide 5"></button>
+              </div>
+              <button type="button" onclick="App.stepHeroSlide(1)" aria-label="Next slide" class="w-7 h-7 rounded-full bg-black/35 hover:bg-black/60 text-white text-xs font-bold flex items-center justify-center backdrop-blur-xs transition">›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Civic Notice Strip -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 px-4 py-3 shadow-card flex flex-wrap items-center justify-between gap-2.5 text-xs">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span data-i18n="noticeLabel" class="px-2.5 py-1 rounded-lg bg-civic-primary text-white font-bold shrink-0">📢 নোটিশ</span>
+            <p data-i18n="noticeText" class="text-slate-700 dark:text-slate-300 font-medium truncate">অভিযোগ দাখিলের পর লাইভ ট্র্যাকিং ও সমাধানের Before/After ছবি এখন সরাসরি প্রোফাইলে দেখা যাবে।</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <button onclick="App.switchTab('complaints')" data-i18n="noticeTrack" class="font-bold text-civic-primary dark:text-emerald-400 hover:underline">🔍 অভিযোগ ট্র্যাক →</button>
+            <span class="text-slate-300 dark:text-slate-700">|</span>
+            <button onclick="App.switchTab('market')" data-i18n="noticeMarket" class="font-bold text-civic-crimson dark:text-red-400 hover:underline">🛒 TCB বাজারদর →</button>
           </div>
         </div>
       </div>
 
-      <!-- 6 Primary Service Cards -->
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 data-i18n="popularServices" class="text-lg sm:text-xl font-bold">জনপ্রিয় নাগরিক সেবাসমূহ</h2>
-          <button onclick="App.switchTab('services')" data-i18n="viewAllBtn" class="text-xs sm:text-sm font-bold text-civic-primary dark:text-emerald-400 hover:underline">সব দেখুন →</button>
+      <!-- BENTO GROUP 1: CIVIC & MUNICIPAL CORE -->
+      <div class="space-y-3.5">
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <p data-i18n="bentoTag1" class="text-[11px] font-bold uppercase tracking-wider text-civic-primary dark:text-emerald-400">নাগরিক ও পৌর সেবা</p>
+            <h2 data-i18n="bentoGroup1" class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">সিটি সেবা, অভিযোগ ও মানচিত্র</h2>
+          </div>
+          <button onclick="App.switchTab('services')" data-i18n="viewAllBtn" class="text-xs sm:text-sm font-bold text-civic-primary dark:text-emerald-400 hover:underline shrink-0">সব দেখুন →</button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <button onclick="App.switchTab('cityhub')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-2xl flex items-center justify-center">🏙️</div>
-            <h3 data-i18n="cardCityTitle" class="font-bold text-base">সিটি ও জেলা সেবা হাব</h3>
-            <p data-i18n="cardCityDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">১২ সিটি কর্পোরেশন, ২৪ ঘণ্টা টিকিট, ট্যাক্স, মশক নিধন ও প্রকল্প।</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button onclick="App.switchTab('cityhub')" class="service-card bento-card group text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-100 dark:border-emerald-900/60 text-2xl flex items-center justify-center">🏙️</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 text-[11px] font-bold">১২ সিটি · ৬৪ জেলা</span>
+              </div>
+              <div class="space-y-1">
+                <h3 data-i18n="cardCityTitle" class="font-bold text-base text-slate-900 dark:text-white group-hover:text-civic-primary dark:group-hover:text-emerald-300 transition">সিটি ও জেলা সেবা হাব</h3>
+                <p data-i18n="cardCityDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">১২ সিটি কর্পোরেশন, ২৪ ঘণ্টা টিকিট, ট্যাক্স, মশক নিধন ও প্রকল্প।</p>
+              </div>
+            </div>
+            <span class="bento-arrow text-xs font-bold text-civic-primary dark:text-emerald-400">প্রবেশ করুন →</span>
           </button>
 
-          <button onclick="App.switchTab('complaints')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-2xl flex items-center justify-center">📝</div>
-            <h3 data-i18n="cardCompTitle" class="font-bold text-base">অভিযোগ ও প্রতিকার</h3>
-            <p data-i18n="cardCompDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">আনুষ্ঠানিক অভিযোগ ড্রাফট, ট্র্যাকিং ও আইনি সহায়তা।</p>
+          <button onclick="App.switchTab('complaints')" class="service-card bento-card group text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-900/60 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white text-2xl flex items-center justify-center shadow-sm">📝</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-civic-primary dark:text-emerald-300 text-[11px] font-bold">✨ AI ট্রিয়াজ</span>
+              </div>
+              <div class="space-y-1">
+                <h3 data-i18n="cardCompTitle" class="font-bold text-base text-slate-900 dark:text-white group-hover:text-civic-primary dark:group-hover:text-emerald-300 transition">অভিযোগ ও প্রতিকার</h3>
+                <p data-i18n="cardCompDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">আনুষ্ঠানিক অভিযোগ ড্রাফট, ট্র্যাকিং ও আইনি সহায়তা।</p>
+              </div>
+            </div>
+            <span class="bento-arrow text-xs font-bold text-civic-primary dark:text-emerald-400">অভিযোগ করুন →</span>
           </button>
 
-          <button onclick="App.switchTab('map')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-2xl flex items-center justify-center">🗺️</div>
-            <h3 data-i18n="cardMapTitle" class="font-bold text-base">লাইভ সমস্যা মানচিত্র</h3>
-            <p data-i18n="cardMapDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">রাস্তা, বর্জ্য বা ড্রেনেজ সমস্যা ম্যাপে পিন ও আপভোট করুন।</p>
+          <button onclick="App.switchTab('map')" class="service-card bento-card group text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-900/60 text-2xl flex items-center justify-center">🗺️</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-[11px] font-bold">📍 লাইভ পিন</span>
+              </div>
+              <div class="space-y-1">
+                <h3 data-i18n="cardMapTitle" class="font-bold text-base text-slate-900 dark:text-white group-hover:text-civic-primary dark:group-hover:text-emerald-300 transition">লাইভ সমস্যা মানচিত্র</h3>
+                <p data-i18n="cardMapDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">রাস্তা, বর্জ্য বা ড্রেনেজ সমস্যা ম্যাপে পিন ও আপভোট করুন।</p>
+              </div>
+            </div>
+            <span class="bento-arrow text-xs font-bold text-civic-primary dark:text-emerald-400">মানচিত্র দেখুন →</span>
           </button>
+        </div>
+      </div>
 
-          <button onclick="App.switchTab('health')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
-            <div class="w-11 h-11 rounded-xl bg-red-50 dark:bg-red-950/40 text-2xl flex items-center justify-center">🩸</div>
+      <!-- BENTO GROUP 2: HEALTH, LEGAL & OFFICIAL RIGHTS -->
+      <div class="space-y-3.5">
+        <div>
+          <p data-i18n="bentoTag2" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">স্বাস্থ্য, অধিকার ও কাগজপত্র</p>
+          <h2 data-i18n="bentoGroup2" class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">স্বাস্থ্য, সরকারি ফি ও আইনি সহায়তা</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button onclick="App.switchTab('health')" class="service-card bento-card group text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-100 dark:border-red-900/50 text-2xl flex items-center justify-center">🩸</div>
+              <span class="bento-arrow text-slate-400 group-hover:text-civic-crimson text-sm font-bold">→</span>
+            </div>
             <h3 data-i18n="cardHealthTitle" class="font-bold text-base">স্বাস্থ্য ও রক্তদাতা</h3>
             <p data-i18n="cardHealthDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ভেরিফায়েড রক্তদাতা খুঁজুন ও সরকারি হাসপাতালের টেস্ট ফি দেখুন।</p>
           </button>
 
-          <button onclick="App.switchTab('fees')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-2xl flex items-center justify-center">🪪</div>
+          <button onclick="App.switchTab('fees')" class="service-card bento-card group text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-100 dark:border-emerald-900/50 text-2xl flex items-center justify-center">🪪</div>
+              <span class="bento-arrow text-slate-400 group-hover:text-civic-primary text-sm font-bold">→</span>
+            </div>
             <h3 data-i18n="cardFeesTitle" class="font-bold text-base">সরকারি ফি ও কাগজপত্র</h3>
             <p data-i18n="cardFeesDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">পাসপোর্ট, NID, জন্ম নিবন্ধন ও ড্রাইভিং লাইসেন্সের সরকারি ফি।</p>
           </button>
 
-          <button onclick="App.switchTab('legal')" class="service-card text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-2">
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-2xl flex items-center justify-center">⚖️</div>
+          <button onclick="App.switchTab('legal')" class="service-card bento-card group text-left p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-2xl flex items-center justify-center">⚖️</div>
+              <span class="bento-arrow text-slate-400 group-hover:text-civic-primary text-sm font-bold">→</span>
+            </div>
             <h3 data-i18n="cardLegalTitle" class="font-bold text-base">পুলিশ জিডি ও আইনি সহায়তা</h3>
             <p data-i18n="cardLegalDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">হারানো মোবাইল/NID জিডি ড্রাফট ও বিনামূল্যে আইনি হেল্পলাইন ১৬৪৩০।</p>
           </button>
         </div>
       </div>
 
-      <!-- Compact More Tools Row -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <button onclick="App.switchTab('land')" class="service-card text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
-          <span class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-xl flex items-center justify-center shrink-0">📐</span>
-          <div>
-            <h4 data-i18n="cardLandTitle" class="font-bold text-sm">জমি ও বাড়িভাড়া চুক্তি</h4>
-            <p data-i18n="cardLandDesc" class="text-xs text-slate-500">শতক-কাঠা-বিঘা ও ভাড়াটিয়া চুক্তিপত্র</p>
-          </div>
-        </button>
+      <!-- BENTO GROUP 3: DAILY SMART UTILITY TOOLS -->
+      <div class="space-y-3.5">
+        <div>
+          <p data-i18n="bentoTag3" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">দৈনন্দিন নাগরিক টুলস</p>
+          <h2 data-i18n="bentoGroup3" class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">বাজারদর, যাতায়াত, জমি ও কমিউনিটি</h2>
+        </div>
 
-        <button onclick="App.switchTab('commute')" class="service-card text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
-          <span class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-xl flex items-center justify-center shrink-0">🚌</span>
-          <div>
-            <h4 data-i18n="cardCommuteTitle" class="font-bold text-sm">বাস ভাড়া ও নিরাপদ যাত্রা</h4>
-            <p data-i18n="cardCommuteDesc" class="text-xs text-slate-500">BRTA ভাড়া যাচাই ও GPS SOS SMS</p>
-          </div>
-        </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button onclick="App.switchTab('land')" class="service-card bento-card group text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-xl flex items-center justify-center shrink-0">📐</span>
+            <div class="min-w-0">
+              <h4 data-i18n="cardLandTitle" class="font-bold text-sm truncate group-hover:text-civic-primary transition">জমি ও বাড়িভাড়া চুক্তি</h4>
+              <p data-i18n="cardLandDesc" class="text-xs text-slate-500 line-clamp-2">শতক-কাঠা-বিঘা ও ভাড়াটিয়া চুক্তিপত্র</p>
+            </div>
+          </button>
 
-        <button onclick="App.switchTab('market')" class="service-card text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
-          <span class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-xl flex items-center justify-center shrink-0">🛒</span>
-          <div>
-            <h4 data-i18n="cardMarketTitle" class="font-bold text-sm">বাজারদর ও সিন্ডিকেট রিপোর্ট</h4>
-            <p data-i18n="cardMarketDesc" class="text-xs text-slate-500">TCB দর যাচাই ও ১৬১২১ অভিযোগ</p>
-          </div>
-        </button>
+          <button onclick="App.switchTab('commute')" class="service-card bento-card group text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-xl flex items-center justify-center shrink-0">🚌</span>
+            <div class="min-w-0">
+              <h4 data-i18n="cardCommuteTitle" class="font-bold text-sm truncate group-hover:text-civic-primary transition">বাস ভাড়া ও নিরাপদ যাত্রা</h4>
+              <p data-i18n="cardCommuteDesc" class="text-xs text-slate-500 line-clamp-2">BRTA ভাড়া যাচাই ও GPS SOS SMS</p>
+            </div>
+          </button>
 
-        <button onclick="App.switchTab('leaderboard')" class="service-card text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3.5">
-          <span class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-xl flex items-center justify-center shrink-0">🏆</span>
-          <div>
-            <h4 data-i18n="cardLeaderTitle" class="font-bold text-sm">নাগরিক লিডারবোর্ড ও কুইজ</h4>
-            <p data-i18n="cardLeaderDesc" class="text-xs text-slate-500">পয়েন্ট, সাপ্তাহিক মিশন ও জেলা র‍্যাংকিং</p>
-          </div>
-        </button>
+          <button onclick="App.switchTab('market')" class="service-card bento-card group text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-xl flex items-center justify-center shrink-0">🛒</span>
+            <div class="min-w-0">
+              <h4 data-i18n="cardMarketTitle" class="font-bold text-sm truncate group-hover:text-civic-primary transition">বাজারদর ও সিন্ডিকেট রিপোর্ট</h4>
+              <p data-i18n="cardMarketDesc" class="text-xs text-slate-500 line-clamp-2">TCB দর যাচাই ও ১৬১২১ অভিযোগ</p>
+            </div>
+          </button>
+
+          <button onclick="App.switchTab('leaderboard')" class="service-card bento-card group text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-xl flex items-center justify-center shrink-0">🏆</span>
+            <div class="min-w-0">
+              <h4 data-i18n="cardLeaderTitle" class="font-bold text-sm truncate group-hover:text-civic-primary transition">নাগরিক লিডারবোর্ড ও কুইজ</h4>
+              <p data-i18n="cardLeaderDesc" class="text-xs text-slate-500 line-clamp-2">পয়েন্ট, সাপ্তাহিক মিশন ও জেলা র‍্যাংকিং</p>
+            </div>
+          </button>
+        </div>
       </div>
 
-      <!-- Live Civic Activity KPI Strip -->
-      <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-4">
+      <!-- LIVE CIVIC IMPACT & TRUST KPI STRIP -->
+      <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-card space-y-4">
         <div class="flex items-center justify-between">
-          <h2 data-i18n="kpiTitle" class="font-bold text-base sm:text-lg">আমার ও জাতীয় অভিযোগের সংক্ষিপ্ত চিত্র</h2>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-civic-primary"></span>
+            <h2 data-i18n="kpiTitle" class="font-bold text-base sm:text-lg">আমার ও জাতীয় অভিযোগের সংক্ষিপ্ত চিত্র</h2>
+          </div>
           <button onclick="App.switchTab('complaints')" data-i18n="detailsBtn" class="text-xs font-bold text-civic-primary dark:text-emerald-400 hover:underline">বিস্তারিত →</button>
         </div>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="p-4 rounded-xl bg-slate-50/90 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 border-t-4 border-t-slate-500">
             <p data-i18n="kpiTotal" class="text-xs font-semibold text-slate-500">মোট অভিযোগ</p>
-            <p id="kpiTotal" class="text-2xl font-mono font-extrabold mt-1">0</p>
+            <p id="kpiTotal" class="text-2xl sm:text-3xl font-mono font-extrabold tracking-tight mt-1">0</p>
           </div>
-          <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50">
+          <div class="p-4 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 border-t-4 border-t-amber-500">
             <p data-i18n="kpiPending" class="text-xs font-semibold text-amber-700 dark:text-amber-400">বিবেচনাধীন</p>
-            <p id="kpiPending" class="text-2xl font-mono font-extrabold text-amber-700 dark:text-amber-300 mt-1">0</p>
+            <p id="kpiPending" class="text-2xl sm:text-3xl font-mono font-extrabold tracking-tight text-amber-700 dark:text-amber-300 mt-1">0</p>
           </div>
-          <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/50">
+          <div class="p-4 rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/50 border-t-4 border-t-blue-600">
             <p data-i18n="kpiProgress" class="text-xs font-semibold text-blue-700 dark:text-blue-400">প্রক্রিয়াধীন</p>
-            <p id="kpiInProgress" class="text-2xl font-mono font-extrabold text-blue-700 dark:text-blue-300 mt-1">0</p>
+            <p id="kpiInProgress" class="text-2xl sm:text-3xl font-mono font-extrabold tracking-tight text-blue-700 dark:text-blue-300 mt-1">0</p>
           </div>
-          <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/50">
+          <div class="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/50 border-t-4 border-t-emerald-600">
             <p data-i18n="kpiResolved" class="text-xs font-semibold text-civic-primary dark:text-emerald-400">সমাধানকৃত</p>
-            <p id="kpiResolved" class="text-2xl font-mono font-extrabold text-civic-primary dark:text-emerald-300 mt-1">0</p>
+            <p id="kpiResolved" class="text-2xl sm:text-3xl font-mono font-extrabold tracking-tight text-civic-primary dark:text-emerald-300 mt-1">0</p>
           </div>
         </div>
       </div>

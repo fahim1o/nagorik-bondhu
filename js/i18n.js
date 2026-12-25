@@ -486,3 +486,39 @@ Object.assign(FULL_BN_PLACEHOLDERS, {
   "পরিবার/বন্ধুর নম্বর (খালি রাখলে 999)": "Family/Friend number (blank = 999)",
   "যেমন: প্রজাপতি বাস, ঢাকা মেট্রো ব-১১-৪৫২১": "e.g., Projapoti Bus, Dhaka Metro Ba-11-4521"
 });
+
+
+Object.assign(I18N.bn, {
+  govStripTitle: "বাংলাদেশ জাতীয় নাগরিক সেবা পোর্টাল · স্মার্ট বাংলাদেশ",
+  noticeLabel: "📢 নোটিশ",
+  noticeText: "অভিযোগ দাখিলের পর লাইভ ট্র্যাকিং ও সমাধানের Before/After ছবি এখন সরাসরি প্রোফাইলে দেখা যাবে।",
+  noticeTrack: "🔍 অভিযোগ ট্র্যাক →",
+  noticeMarket: "🛒 TCB বাজারদর →",
+  bentoTag1: "নাগরিক ও পৌর সেবা",
+  bentoGroup1: "সিটি সেবা, অভিযোগ ও মানচিত্র",
+  bentoTag2: "স্বাস্থ্য, অধিকার ও কাগজপত্র",
+  bentoGroup2: "স্বাস্থ্য, সরকারি ফি ও আইনি সহায়তা",
+  bentoTag3: "দৈনন্দিন নাগরিক টুলস",
+  bentoGroup3: "বাজারদর, যাতায়াত, জমি ও কমিউনিটি"
+});
+Object.assign(I18N.en, {
+  govStripTitle: "Bangladesh National Citizen Service Portal · Smart Bangladesh",
+  noticeLabel: "📢 Notice",
+  noticeText: "Live 4-step complaint tracking and Before/After resolution photos are now available in your profile.",
+  noticeTrack: "🔍 Track Complaint →",
+  noticeMarket: "🛒 TCB Market Prices →",
+  bentoTag1: "Civic & Municipal Core",
+  bentoGroup1: "City Hub, Complaints & Live Map",
+  bentoTag2: "Health, Rights & Documents",
+  bentoGroup2: "Blood Donors, Govt Fees & Legal Aid",
+  bentoTag3: "Daily Smart Utilities",
+  bentoGroup3: "Market Prices, Commute, Land & Community"
+});
+Object.assign(FULL_BN_TO_EN, {
+  "প্রবেশ করুন →": "Open Hub →",
+  "অভিযোগ করুন →": "File Complaint →",
+  "মানচিত্র দেখুন →": "Explore Map →",
+  "১২ সিটি · ৬৪ জেলা": "12 Cities · 64 Districts",
+  "✨ AI ট্রিয়াজ": "✨ AI Triage",
+  "📍 লাইভ পিন": "📍 Live Pins"
+});

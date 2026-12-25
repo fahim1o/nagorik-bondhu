@@ -17,6 +17,7 @@ const App = {
     this.initAuthListener();
     this.bindSearchEvents();
     this.initPwa();
+    this.initHeroCarousel();
 
     // Render all modules cleanly
     Services.renderGovtFees();
@@ -480,6 +481,50 @@ const App = {
     const html = document.documentElement;
     html.classList.remove('font-scale-100', 'font-scale-112', 'font-scale-125');
     html.classList.add(`font-scale-${Store.state.fontScale || '112'}`);
+  },
+
+
+  // --- HERO PHOTO CAROUSEL (Sovereign Editorial GovTech) ---
+  heroSlideIndex: 0,
+  heroSlideTimer: null,
+
+  initHeroCarousel() {
+    const wrap = document.getElementById('heroCarouselWrap');
+    const slides = document.querySelectorAll('#heroSlidesLayer .hero-slide');
+    if (!slides.length) return;
+
+    const start = () => {
+      if (this.heroSlideTimer) clearInterval(this.heroSlideTimer);
+      this.heroSlideTimer = setInterval(() => this.stepHeroSlide(1), 4800);
+    };
+    start();
+
+    if (wrap) {
+      wrap.addEventListener('mouseenter', () => {
+        if (this.heroSlideTimer) clearInterval(this.heroSlideTimer);
+      });
+      wrap.addEventListener('mouseleave', start);
+    }
+  },
+
+  stepHeroSlide(delta) {
+    const slides = document.querySelectorAll('#heroSlidesLayer .hero-slide');
+    if (!slides.length) return;
+    const next = (this.heroSlideIndex + delta + slides.length) % slides.length;
+    this.goHeroSlide(next);
+  },
+
+  goHeroSlide(idx) {
+    const slides = document.querySelectorAll('#heroSlidesLayer .hero-slide');
+    const dots = document.querySelectorAll('#heroSlideDots .hero-dot');
+    const cap = document.getElementById('heroSlideCaption');
+    if (!slides.length) return;
+    this.heroSlideIndex = idx;
+    slides.forEach((img, i) => img.classList.toggle('is-active', i === idx));
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+    if (cap && slides[idx]?.dataset?.caption) {
+      cap.textContent = slides[idx].dataset.caption;
+    }
   },
 
   // --- PWA INSTALL & OFFLINE SERVICE WORKER ---
