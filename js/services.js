@@ -1437,25 +1437,95 @@ const Services = {
     App.toast(isBn ? 'রক্তদাতা নিবন্ধন সম্পন্ন হয়েছে (+১০০ পয়েন্ট)!' : 'Donor registered (+100 pts)!');
   },
 
-  // --- GOVT FEES ---
+  // --- GOVT FEES (Realistic Breakdown + Saved Checklist + Report Overcharging) ---
+  toggleFeeDocCheck(key, checked) {
+    if (!Store.state.feeChecks || typeof Store.state.feeChecks !== 'object') Store.state.feeChecks = {};
+    Store.state.feeChecks[key] = Boolean(checked);
+    Store.save();
+    this.renderGovtFees();
+  },
+
+  reportFeeOvercharge(serviceTitle) {
+    const isBn = Store.state.lang === 'bn';
+    App.switchTab('complaints');
+    const catEl = document.getElementById('compCategory');
+    const descEl = document.getElementById('compDesc');
+    if (catEl) catEl.value = 'corruption';
+    if (descEl) {
+      descEl.value = isBn
+        ? `${serviceTitle} সেবার জন্য নির্ধারিত সরকারি ফির বাইরে অতিরিক্ত টাকা/ঘুষ দাবি করা হয়েছে।`
+        : `Overcharging / bribe was demanded beyond the official government fee for ${serviceTitle}.`;
+    }
+    this.analyzeComplaintEmergency();
+    App.toast(isBn ? '⚖️ অভিযোগ ফর্ম প্রস্তুত হয়েছে!' : '⚖️ Complaint form pre-filled!');
+  },
+
   renderGovtFees() {
     const isBn = Store.state.lang === 'bn';
     const esc = Validator.escapeHtml;
     const box = document.getElementById('govtFeesGrid');
     if (!box) return;
-    box.innerHTML = NBData.GOVT_FEES.map(it => `
-      <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card space-y-3 text-sm">
-        <div class="flex items-start justify-between gap-2">
-          <h3 class="font-bold text-base">${esc(isBn ? it.titleBn : it.titleEn)}</h3>
-          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 font-mono font-bold text-xs shrink-0">${esc(window.tDyn ? tDyn(it.fee) : it.fee)}</span>
+
+    const q = (document.getElementById('feeSearchInput')?.value || '').toLowerCase().trim();
+    const cat = document.getElementById('feeCatFilter')?.value || 'ALL';
+    const checks = Store.state.feeChecks || {};
+
+    const list = NBData.GOVT_FEES.filter(it => {
+      const matchCat = cat === 'ALL' || it.cat === cat;
+      const hay = `${it.titleBn} ${it.titleEn} ${it.tiersBn} ${it.tiersEn} ${it.helpline}`.toLowerCase();
+      return matchCat && (!q || hay.includes(q));
+    });
+
+    if (!list.length) {
+      box.innerHTML = `<p class="col-span-full text-sm text-slate-500 text-center py-8">${isBn ? 'কোনো সরকারি সেবা পাওয়া যায়নি।' : 'No matching government services found.'}</p>`;
+      return;
+    }
+
+    box.innerHTML = list.map(it => {
+      const docs = isBn ? it.docsBn : it.docsEn;
+      const doneCount = docs.filter((_, idx) => Boolean(checks[`${it.id}_${idx}`])).length;
+      const allReady = doneCount === docs.length && docs.length > 0;
+      const title = isBn ? it.titleBn : it.titleEn;
+      const safeTitleArg = title.replace(/'/g, "\\'");
+
+      return `
+      <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border ${allReady ? 'border-emerald-400 dark:border-emerald-700' : 'border-slate-200 dark:border-slate-800'} shadow-card flex flex-col justify-between gap-3 text-sm">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-bold text-base flex items-center gap-2"><span>${it.icon || '🪪'}</span><span>${esc(title)}</span></h3>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-civic-primary dark:text-emerald-300 font-mono font-bold text-xs shrink-0">${esc(isBn ? it.feeBn : it.feeEn)}</span>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1 text-xs">
+            <p class="font-semibold text-slate-700 dark:text-slate-200">💰 ${esc(isBn ? it.tiersBn : it.tiersEn)}</p>
+            <p class="text-slate-500 dark:text-slate-400">⏱️ ${isBn ? 'সময়সীমা:' : 'Processing:'} <strong>${esc(isBn ? it.timeBn : it.timeEn)}</strong></p>
+            <p class="text-slate-500 dark:text-slate-400">💳 ${isBn ? 'পেমেন্ট:' : 'Payment:'} ${esc(isBn ? it.paymentBn : it.paymentEn)}</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-600 dark:text-slate-400">${isBn ? 'প্রয়োজনীয় কাগজপত্র' : 'Required Documents'}</span>
+              <span class="${allReady ? 'text-civic-primary dark:text-emerald-400' : 'text-slate-500'}">${allReady ? (isBn ? '✅ সব কাগজ প্রস্তুত!' : '✅ All Ready!') : `${doneCount}/${docs.length}`}</span>
+            </div>
+            <div class="space-y-1.5">
+              ${docs.map((d, idx) => {
+                const k = `${it.id}_${idx}`;
+                const checked = Boolean(checks[k]);
+                return `<label class="flex items-start gap-2 cursor-pointer text-xs sm:text-sm ${checked ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-300'}"><input type="checkbox" ${checked ? 'checked' : ''} onchange="Services.toggleFeeDocCheck('${k}', this.checked)" class="accent-[#047857] w-4 h-4 mt-0.5 rounded shrink-0" /><span>${esc(d)}</span></label>`;
+              }).join('')}
+            </div>
+          </div>
         </div>
-        <div class="space-y-2 pt-1">
-          ${it.docs.map(d => `<label class="flex items-center gap-2.5 cursor-pointer text-slate-600 dark:text-slate-300"><input type="checkbox" class="accent-[#047857] w-4 h-4 rounded" /><span>${esc(window.tDyn ? tDyn(d) : d)}</span></label>`).join('')}
+
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="${Validator.safeUrl(it.portal)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-civic-primary hover:bg-civic-dark text-white text-xs font-bold transition">${isBn ? 'পোর্টাল ↗' : 'Portal ↗'}</a>
+            <a href="${Validator.safeUrl('tel:' + it.helpline)}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 text-slate-700 dark:text-slate-200 text-xs font-mono font-bold transition">📞 ${esc(it.helpline)}</a>
+          </div>
+          <button type="button" onclick="Services.reportFeeOvercharge('${safeTitleArg}')" class="text-[11px] font-bold text-civic-crimson hover:underline">🚨 ${isBn ? 'অতিরিক্ত টাকা চাইলে রিপোর্ট' : 'Report Overcharge'}</button>
         </div>
-        <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
-          <a href="${Validator.safeUrl(it.portal)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-civic-primary dark:text-emerald-400 hover:underline">${isBn ? 'অফিসিয়াল পোর্টাল ভিজিট করুন ↗' : 'Visit Official Portal ↗'}</a>
-        </div>
-      </div>`).join('');
+      </div>`;
+    }).join('');
   },
 
   // --- POLICE GD, LAND, RENT, BRTA & GPS SOS ---

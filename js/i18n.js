@@ -436,3 +436,17 @@ Object.assign(FULL_BN_PLACEHOLDERS, {
   "এলাকা বা নাম দিয়ে খুঁজুন (যেমন: মিরপুর, সাভার)...": "Search by area or name (e.g., Mirpur, Savar)...",
   "এলাকা / উপজেলা (যেমন: মিরপুর-১০, সাভার)": "Area / Upazila (e.g., Mirpur-10, Savar)"
 });
+
+
+Object.assign(FULL_BN_TO_EN, {
+  "দালাল এড়িয়ে সরাসরি সরকারি ফি, সময়সীমা ও প্রয়োজনীয় কাগজপত্র যাচাই করুন।": "Verify official government fees, processing times, and required documents directly—no brokers.",
+  "সব সেবা": "All Services",
+  "পরিচয় ও ভ্রমণ": "Identity & Travel",
+  "জমি ও ব্যবসা": "Land & Business",
+  "পুলিশ ও কর": "Police & Tax",
+  "🛡️ সতর্কতা: সরকারি নির্ধারিত ফির বাইরে কাউকে অতিরিক্ত টাকা বা ঘুষ দেবেন না। সর্বদা A-Challan / EkPay / ব্যাংক রসিদ নিন।": "🛡️ Notice: Never pay extra cash or bribes beyond official fees. Always use A-Challan / EkPay / Bank receipts.",
+  "📞 দুদক ১০৬": "📞 ACC 106"
+});
+Object.assign(FULL_BN_PLACEHOLDERS, {
+  "সেবা খুঁজুন (পাসপোর্ট, NID, নামজারি)...": "Search service (Passport, NID, Mutation)..."
+});

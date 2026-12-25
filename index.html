@@ -645,7 +645,27 @@
     <!-- ===================== SUB-PAGE: GOVT FEES ===================== -->
     <section id="tab-fees" class="tab-panel hidden space-y-5">
       <button onclick="App.switchTab('services')" data-i18n="backToServices" class="text-xs font-bold text-civic-primary dark:text-emerald-400 hover:underline">← সকল সেবায় ফিরে যান</button>
-      <h2 class="text-xl sm:text-2xl font-extrabold">🪪 সরকারি সেবার নির্ধারিত ফি ও চেকলিস্ট</h2>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">🪪 সরকারি সেবার নির্ধারিত ফি ও চেকলিস্ট</h2>
+          <p id="feesSubLine" class="text-xs sm:text-sm text-slate-500 mt-0.5">দালাল এড়িয়ে সরাসরি সরকারি ফি, সময়সীমা ও প্রয়োজনীয় কাগজপত্র যাচাই করুন।</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input id="feeSearchInput" type="search" oninput="Services.renderGovtFees()" placeholder="সেবা খুঁজুন (পাসপোর্ট, NID, নামজারি)..." class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm" />
+          <select id="feeCatFilter" onchange="Services.renderGovtFees()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold">
+            <option value="ALL">সব সেবা</option>
+            <option value="identity">পরিচয় ও ভ্রমণ</option>
+            <option value="land">জমি ও ব্যবসা</option>
+            <option value="police">পুলিশ ও কর</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <p class="text-amber-900 dark:text-amber-200 font-semibold">🛡️ সতর্কতা: সরকারি নির্ধারিত ফির বাইরে কাউকে অতিরিক্ত টাকা বা ঘুষ দেবেন না। সর্বদা A-Challan / EkPay / ব্যাংক রসিদ নিন।</p>
+        <a href="tel:106" class="px-3 py-1.5 rounded-lg bg-civic-crimson text-white text-xs font-bold shrink-0">📞 দুদক ১০৬</a>
+      </div>
+
       <div id="govtFeesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
